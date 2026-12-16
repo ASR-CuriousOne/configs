@@ -72,6 +72,7 @@ written unless all of them succeed (an unknown token fails the build).
 | nvim-colors / -lualine / -tokens | `~/.config/nvim/colors/ds.lua`, lualine theme, `lua/ds.lua` | `hooks/nvim.sh` (all open Neovims) |
 | btop | `~/.config/btop/themes/ds.theme` + options | `hooks/btop.sh` |
 | tmux | `~/.tmux/ds-theme.conf` (sourced by .tmux.conf) | `hooks/tmux.sh` |
+| bash | `~/.config/bash/ds-theme.sh`: prompt + ble.sh highlighting | each shell re-loads at its next prompt |
 | waybar-* | *(disabled; old bar kept as a fallback)* | SIGUSR2 |
 
 ## Template syntax
@@ -83,6 +84,7 @@ written unless all of them succeed (an unknown token fails the build).
 {{ color.bg | argb:0.8 }}          #cc05080e               (Qt / QML)
 {{ color.accent | hypr:0.93 }}     rgba(54acafed)          (Hyprland)
 {{ color.accent | rgb }}           84, 172, 175
+{{ color.accent | sgr }}           84;172;175              (ANSI truecolour)
 {{ color.accent | bare }}          54acaf
 {{ motion.fast | ms }}             150
 {{ shape.term_border | lua }}      "single"                (quoted literal)

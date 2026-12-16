@@ -123,6 +123,8 @@ def apply_filter(val, name, arg, tok):
         return val[1:]
     if name == "rgb":
         return f"{r}, {g}, {b}"
+    if name == "sgr":  # ANSI truecolour parameters: r;g;b
+        return f"{r};{g};{b}"
     a = alpha_arg(arg, tok)
     if name == "rgba":
         return f"rgba({r}, {g}, {b}, {a:g})"

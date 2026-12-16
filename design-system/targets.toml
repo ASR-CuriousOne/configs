@@ -92,3 +92,8 @@ name     = "tmux"
 template = "tmux.conf"
 output   = "~/.tmux/ds-theme.conf"          # sourced from ~/.tmux.conf
 reload   = "\"{{ meta.root }}/hooks/tmux.sh\""
+
+[[target]]
+name     = "bash"
+template = "bash-theme.sh"
+output   = "~/.config/bash/ds-theme.sh"   # sourced by ~/.bashrc (prompt + ble.sh colours)
