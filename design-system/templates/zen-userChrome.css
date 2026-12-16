@@ -74,6 +74,15 @@
 }
 .tabbrowser-tab[selected] .tab-label { color: {{ color.fg_strong }} !important; }
 
+/* essentials (the pinned icon tiles): selected = the same plain highlight as
+   tabs, no accent-tinted fill and no blurred-favicon glow around it */
+.tabbrowser-tab[zen-essential] .tab-background {
+  --zen-essential-tab-selected-bg: {{ color.surface_hi }} !important;
+  --zen-essential-tab-selected-bg-hover: {{ color.border }} !important;
+  --zen-essential-tab-hover-bg: {{ color.surface }} !important;
+}
+.tabbrowser-tab[zen-essential] .tab-background::after { display: none !important; }
+
 /* the page card: hairline border instead of a drop shadow */
 #tabbrowser-tabbox .browserStack,
 .browserSidebarContainer {

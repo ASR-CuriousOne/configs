@@ -10,6 +10,7 @@ user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 user_pref("zen.theme.accent-color", "{{ color.accent }}");
 user_pref("zen.theme.border-radius", {{ shape.radius_lg }});
 user_pref("zen.theme.content-element-separation", {{ space.sm }});
+user_pref("zen.theme.essentials-favicon-bg", false);   // no favicon glow on pinned tiles
 
 // dark everywhere: browser UI, and sites that ship a dark mode use it
 user_pref("layout.css.prefers-color-scheme.content-override", 0);
