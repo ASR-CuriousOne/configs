@@ -10,6 +10,9 @@ description = "Generated from ranni.jpg: indigo + cyan accents on indigo-tinted 
 variant     = "dark"
 wallpaper   = "wallpapers/ranni.jpg"
 generated   = true
+# accent2 is a real colour in the image (false = invented analogous hue);
+# the keyboard builds its split-complementary scheme from this
+accent2_from_image = false
 
 [palette]
 # neutrals (darkest -> lightest), tinted toward the wallpaper

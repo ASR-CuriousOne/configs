@@ -1,0 +1,35 @@
+# LED colour ranges for the OMEN four-zone keyboard.
+#
+# These LEDs do not show colours the way a screen does: green is strong, so
+# warm hues drift toward yellow (the "scarlet" FF2F0C shows as a clean
+# orange). Keyboard colours therefore come from ranges whose anchors were
+# checked by eye on the keys, never from theme hex values directly:
+#
+#   [cool]  middle zone      spring -> cyan -> azure -> fuchsia
+#   [warm]  left + right     purple -> fuchsia -> magenta -> red -> orange
+#   [white] WASD             mostly white, faintly tinted
+#
+# `omen-kbd` places a theme colour on a range by hue and blends the two
+# nearest anchors (in LED/PWM space, i.e. additive light), so any theme gets
+# an exact in-between shade; hues outside a range go to its nearer end.
+# Edit, add or remove anchors freely (increasing hue; may exceed 360 to wrap
+# past red). `omen-kbd preview` sweeps the result on the keyboard.
+#
+#   hue = "RRGGBB"    the screen hue (degrees) this LED colour stands for
+
+[cool]
+165 = "19E481"   # spring
+180 = "19E4C8"   # cyan
+210 = "195BC8"   # azure
+315 = "FF1281"   # fuchsia
+
+[warm]
+285 = "B32796"   # purple (the azure->fuchsia blend that looked good)
+315 = "FF1281"   # fuchsia
+330 = "FF0E5A"   # magenta
+355 = "FF0418"   # red: zero green (any green turns it orange), a touch of blue
+390 = "FF2F0C"   # orange (= 30°): what "scarlet" really looks like on the keys
+
+[white]
+cold    = "B3E3FF"   # cool white
+neutral = "FFD9C4"   # looks plain bright white on these LEDs (FFFFFF looks bluish)

@@ -132,6 +132,8 @@ step "Tools"
 run mkdir -p "$HOME/.local/bin"
 run ln -sfn "$HOME/.config/design-system/ds.py" "$HOME/.local/bin/ds"
 ok "ds → ~/.local/bin/ds"
+run ln -sfn "$REPO/omen-kbd/omen-kbd" "$HOME/.local/bin/omen-kbd"
+ok "omen-kbd → ~/.local/bin/omen-kbd (driver: sudo omen-kbd/install.sh)"
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) warn "~/.local/bin is not on PATH (open a new shell)";; esac
 
 if [ -d "$HOME/.tmux/plugins/tpm" ]; then

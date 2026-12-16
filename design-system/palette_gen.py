@@ -150,6 +150,7 @@ def analyse(image_path: Path) -> dict:
     if total < 1e-6:  # (near-)monochrome image: derive accents from the tint
         h1, c1 = tint_h, 0.10
         h2, c2 = (tint_h + ANALOGOUS) % 360, 0.10
+        real2 = False
     else:
         i1 = max(range(36), key=smooth.__getitem__)
         h1, c1 = refine(i1 * 10 + 5)
@@ -158,9 +159,12 @@ def analyse(image_path: Path) -> dict:
         # >= 1% of the main hue: small but vivid subjects (a rocket, a lamp) count
         if smooth[i2] >= 0.01 * smooth[i1]:
             h2, c2 = refine(i2 * 10 + 5)
+            real2 = True
         else:  # only one real colour in the image
             h2, c2 = (h1 + ANALOGOUS) % 360, c1
-    return {"tint_h": tint_h, "tint_c": tint_c, "h1": h1, "c1": c1, "h2": h2, "c2": c2}
+            real2 = False
+    return {"tint_h": tint_h, "tint_c": tint_c, "h1": h1, "c1": c1, "h2": h2, "c2": c2,
+            "real2": real2}
 
 
 # ── palette construction ─────────────────────────────────────────────────────
@@ -255,6 +259,9 @@ def generate(image_path: Path, name: str, wallpaper_ref: str) -> str:
         'variant     = "dark"',
         f'wallpaper   = "{wallpaper_ref}"',
         "generated   = true",
+        "# accent2 is a real colour in the image (false = invented analogous hue);",
+        "# the keyboard builds its split-complementary scheme from this",
+        f"accent2_from_image = {'true' if a['real2'] else 'false'}",
         "",
         "[palette]",
         "# neutrals (darkest -> lightest), tinted toward the wallpaper",

@@ -10,6 +10,9 @@ description = "Generated from StarshipAboveOcean.jpg: blue + amber accents on bl
 variant     = "dark"
 wallpaper   = "wallpapers/StarshipAboveOcean.jpg"
 generated   = true
+# accent2 is a real colour in the image (false = invented analogous hue);
+# the keyboard builds its split-complementary scheme from this
+accent2_from_image = true
 
 [palette]
 # neutrals (darkest -> lightest), tinted toward the wallpaper

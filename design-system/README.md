@@ -73,6 +73,7 @@ written unless all of them succeed (an unknown token fails the build).
 | btop | `~/.config/btop/themes/ds.theme` + options | `hooks/btop.sh` |
 | tmux | `~/.tmux/ds-theme.conf` (sourced by .tmux.conf) | `hooks/tmux.sh` |
 | bash | `~/.config/bash/ds-theme.sh`: prompt + ble.sh highlighting | each shell re-loads at its next prompt |
+| keyboard | `~/.config/omen-kbd/theme` (record of the inputs) | `omen-kbd theme`: HP OMEN zone colours (no-op elsewhere) |
 | waybar-* | *(disabled; old bar kept as a fallback)* | SIGUSR2 |
 
 ## Template syntax
@@ -98,7 +99,9 @@ Alpha arguments can be numbers or token names. Also available:
 `palette_gen.py` turns an image into a palette:
 
 1. A chroma-weighted hue histogram finds the image's most vivid dominant hue
-   (`accent`) and a clearly different second one (`accent2`).
+   (`accent`) and a clearly different second one (`accent2`). If the image
+   has only one real colour, `accent2` is an analogous neighbour hue instead,
+   and `meta.accent2_from_image = false` records that (the keyboard uses it).
 2. The neutrals (backgrounds, surfaces, text) are tinted toward the hue of the
    image's dark pixels.
 3. Lightness and chroma come from the hand-tuned fuji palette, so only hues

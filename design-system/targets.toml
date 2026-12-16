@@ -97,3 +97,12 @@ reload   = "\"{{ meta.root }}/hooks/tmux.sh\""
 name     = "bash"
 template = "bash-theme.sh"
 output   = "~/.config/bash/ds-theme.sh"   # sourced by ~/.bashrc (prompt + ble.sh colours)
+
+[[target]]
+name     = "keyboard"
+template = "omen-kbd.conf"
+output   = "~/.config/omen-kbd/theme"       # HP OMEN four-zone RGB keyboard
+# no-op on machines without the omen_kbd driver; always re-applied, so edits to
+# omen-kbd/led-colors.toml take effect on the next `ds`
+always_reload = true
+reload   = "\"$HOME/.local/bin/omen-kbd\" theme \"{{ color.accent }}\" \"{{ color.accent_alt }}\" {{ meta.accent2_source }}"

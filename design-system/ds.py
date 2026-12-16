@@ -69,6 +69,8 @@ def load_tokens() -> dict:
     flat: dict[str, object] = {}
     flat.update({f"meta.{k}": v for k, v in pal.get("meta", {}).items()})
     flat["meta.root"] = str(ROOT)
+    # "real" if accent2 was found in the wallpaper, else "invented" (used by omen-kbd)
+    flat["meta.accent2_source"] = "real" if pal.get("meta", {}).get("accent2_from_image", True) else "invented"
     # wallpaper: relative paths are resolved against this directory
     wall = pal.get("meta", {}).get("wallpaper", "")
     if wall:

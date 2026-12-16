@@ -9,6 +9,9 @@ name        = "fuji"
 description = "Night pit-lane: teal race livery, orange pit lights, cold navy asphalt"
 variant     = "dark"
 wallpaper   = "wallpapers/fuji.jpg"   # relative to the design-system dir, or absolute/~ path
+# accent2 is a real colour in the image (false = invented analogous hue);
+# the keyboard builds its split-complementary scheme from this
+accent2_from_image = true
 
 [palette]
 # neutrals, darkest -> lightest (tinted toward the wallpaper's base hue)

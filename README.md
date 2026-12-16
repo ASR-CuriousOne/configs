@@ -25,7 +25,7 @@ What it does:
 2. Symlinks each config into `$HOME`. Anything already there is moved to
    `~/.local/state/dotfiles-backup/<timestamp>/`.
 3. Creates `~/.config/hypr/machine.lua` from the example (machine-specific settings).
-4. Installs the `ds` command (`~/.local/bin/ds`) and tmux's plugin manager.
+4. Installs the `ds` and `omen-kbd` commands (`~/.local/bin/`) and tmux's plugin manager.
 5. Runs `ds` to generate every theme file.
 
 Because configs are **symlinks into this repo**, editing a live config
@@ -48,6 +48,7 @@ configs/
 ├── hypr/                    Hyprland (Lua config) + wallpaper script
 ├── quickshell/              top bar (QML)                → ~/.config/quickshell
 ├── nvim/                    Neovim (vim.pack, LSP)       → ~/.config/nvim
+├── omen-kbd/                HP OMEN RGB keyboard: kernel driver + `omen-kbd` CLI
 ├── kitty/  rofi/  wlogout/  tmux/  bash/  alacritty/
 └── waybar/                  previous bar, kept as a fallback
 ```
@@ -65,6 +66,8 @@ configs/
 | wlogout | `wlogout/layout` | `~/.config/wlogout/style.css` |
 | mako | — | `~/.config/mako/config` |
 | btop | — (btop owns `btop.conf`) | `themes/ds.theme` + 3 patched options |
+| bash | `bash/bashrc` | `~/.config/bash/ds-theme.sh` (prompt + ble.sh) |
+| keyboard | `omen-kbd/led-colors.toml` | zone colours written to the driver |
 
 Generated files start with `ds:generated — DO NOT EDIT` and name their template.
 
@@ -99,6 +102,35 @@ the image. Hand-tune one by editing its `palettes/*.toml` and removing
 `generated = true`; after that, sync won't overwrite it.
 
 Full details are in [`design-system/README.md`](design-system/README.md).
+
+### Keyboard backlight (HP OMEN four-zone RGB)
+
+`omen-kbd/` holds a small kernel module that calls the same HP BIOS WMI
+method OMEN Gaming Hub uses on Windows. It works alongside the in-kernel
+`hp_wmi` driver, so performance profiles keep working.
+
+```sh
+sudo omen-kbd/install.sh      # DKMS build, load at boot, udev rule (group wheel)
+omen-kbd get                  # current zone colours
+omen-kbd set ff2f0c           # one colour, or four (left middle right wasd)
+omen-kbd preview              # sweep the LED colour ranges on the keys
+sudo omen-kbd/install.sh --remove
+```
+
+`ds` themes the keyboard on every build:
+
+| Zone | Role | Colour |
+|---|---|---|
+| left + right | warm | the wallpaper's real warm colour, or the accent's split complement |
+| middle | cold | the theme accent |
+| WASD | bright white | faintly tinted |
+
+Screen colours look different on these LEDs: green is strong, so warm hues
+drift toward yellow. That's why theme colours aren't sent as-is. They're
+placed by hue on ranges of colours checked by eye on the keys (warm and cool
+ranges in `omen-kbd/led-colors.toml`), then blended between the nearest
+checked colours. Tune the strength settings at the top of `omen-kbd/omen-kbd`.
+On machines without this keyboard, the step does nothing.
 
 ## Keybindings (Hyprland)
 

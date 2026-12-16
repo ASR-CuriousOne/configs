@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""omen-kbd — control the HP OMEN four-zone keyboard backlight.
+
+Talks to the omen_kbd kernel module (see omen_kbd.c) through sysfs.
+Zones: 0 = left, 1 = middle, 2 = right, 3 = WASD.
+
+  omen-kbd get                      current zone colours
+  omen-kbd set RRGGBB [x3 more]     one colour for all zones, or one per zone
+  omen-kbd colors                   show the colour ranges (led-colors.toml)
+  omen-kbd preview [seconds]        sweep every range on the keyboard
+  omen-kbd theme ACCENT ACCENT2 real|invented
+                                    theme -> keyboard (used by `ds`):
+                                      middle        cold: ACCENT on the cool range
+                                      left + right  warm: ACCENT2 on the warm range
+                                                    if it is a real wallpaper
+                                                    colour, else ACCENT's split
+                                                    complement (purple side)
+                                      WASD          bright white, faintly cool-tinted
+
+Screen colours look wrong on the keys, so theme colours are never sent as-is:
+they are placed by hue on ranges of LED colours checked by eye on the
+keyboard (led-colors.toml) and blended from the nearest anchors.
+"""
+import colorsys
+import os
+import sys
+import time
+import tomllib
+from pathlib import Path
+
+SYSFS = Path("/sys/devices/platform/omen-kbd")
+LIST = Path(os.path.realpath(__file__)).parent / "led-colors.toml"
+SOFTEN = 0.12        # how far the warm/cold colours are mixed toward white
+WASD_WHITE = 0.85    # WASD: how far the cold colour is mixed toward white
+MIN_SEP = 0.25       # minimum perceived difference between WASD and the others
+SPLIT = 30           # split-complement offset for images with no real warm colour
+
+
+def die(msg: str, code: int = 1):
+    print(f"omen-kbd: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+def norm(c: str) -> str:
+    c = c.strip().lstrip("#").upper()
+    if len(c) != 6 or any(ch not in "0123456789ABCDEF" for ch in c):
+        die(f"not a colour: {c!r} (want RRGGBB)")
+    return c
+
+
+def write_zones(colors: list[str]):
+    if not SYSFS.exists():
+        die("driver not loaded (omen_kbd module)", 2)
+    try:
+        (SYSFS / "zones").write_text(" ".join(colors) + "\n")
+    except PermissionError:
+        die("no permission for /sys/devices/platform/omen-kbd/zones "
+            "(install the udev rule: omen-kbd/install.sh)", 3)
+
+
+# ── colour maths ─────────────────────────────────────────────────────────────
+
+def rgb(c: str) -> tuple[float, ...]:
+    return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def hexc(v) -> str:
+    return "".join(f"{round(255 * max(0.0, min(1.0, x))):02X}" for x in v)
+
+
+def mix(a: str, b: str, t: float) -> str:
+    """Blend two LED colours; PWM values add like light, so blend linearly."""
+    return hexc(x + (y - x) * t for x, y in zip(rgb(a), rgb(b)))
+
+
+def seen(c: str) -> tuple[float, ...]:
+    """Roughly how bright each channel *looks* (LEDs are bright at low PWM)."""
+    return tuple(v ** (1 / 2.2) for v in rgb(c))
+
+
+def separation(a: str, b: str) -> float:
+    return sum((x - y) ** 2 for x, y in zip(seen(a), seen(b))) ** 0.5
+
+
+def hue_of(c: str) -> float:
+    return colorsys.rgb_to_hsv(*rgb(c))[0] * 360
+
+
+def hue_dist(a: float, b: float) -> float:
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+# ── ranges ───────────────────────────────────────────────────────────────────
+
+def load() -> tuple[dict, dict]:
+    data = tomllib.loads(LIST.read_text())
+    ranges = {}
+    for name in ("cool", "warm"):
+        anchors = sorted((float(h), norm(c)) for h, c in data.get(name, {}).items())
+        if not anchors:
+            die(f"led-colors.toml: [{name}] needs at least one anchor")
+        ranges[name] = anchors
+    white = {k: norm(v) for k, v in data.get("white", {}).items()}
+    white.setdefault("cold", "FFFFFF")
+    white.setdefault("neutral", "FFFFFF")
+    return ranges, white
+
+
+def place(h: float, anchors) -> float:
+    """Screen hue -> position on a range (which may run past 360 and wrap);
+    hues outside it go to whichever end is nearer."""
+    lo, hi = anchors[0][0], anchors[-1][0]
+    h %= 360
+    for cand in (h, h + 360, h - 360):
+        if lo <= cand <= hi:
+            return cand
+    return lo if hue_dist(h, lo) <= hue_dist(h, hi) else hi
+
+
+def at(pos: float, anchors) -> str:
+    """LED colour at a position on a range (blend of the nearest anchors)."""
+    pos = min(max(pos, anchors[0][0]), anchors[-1][0])
+    for (h0, c0), (h1, c1) in zip(anchors, anchors[1:]):
+        if pos <= h1:
+            return mix(c0, c1, (pos - h0) / (h1 - h0) if h1 > h0 else 0)
+    return anchors[-1][1]
+
+
+def sweep(anchors, step=10):
+    pos = anchors[0][0]
+    while pos <= anchors[-1][0]:
+        yield pos, at(pos, anchors)
+        pos += step
+
+
+def swatch(c: str) -> str:
+    r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+    return f"\x1b[48;2;{r};{g};{b}m      \x1b[0m" if sys.stdout.isatty() else ""
+
+
+def scheme(accent: str, accent2: str, real: bool):
+    """Theme colours -> (warm, cold, wasd) LED colours, plus a description."""
+    ranges, white = load()
+    h1 = hue_of(accent)
+    cold_pos = place(h1, ranges["cool"])
+    # warm: the wallpaper's own second colour when it has one; otherwise the
+    # split complement on the purple side (accent + 180 - SPLIT), so warm and
+    # cold still balance and single-colour images get purples/magentas
+    warm_hue = hue_of(accent2) if real else (h1 + 180 - SPLIT) % 360
+    warm_pos = place(warm_hue, ranges["warm"])
+    cold = mix(at(cold_pos, ranges["cool"]), white["neutral"], SOFTEN)
+    warm = mix(at(warm_pos, ranges["warm"]), white["neutral"], SOFTEN)
+    # WASD: the cold colour washed almost to white; whiter still if it would
+    # otherwise look too much like the middle or the sides
+    t, base = WASD_WHITE, mix(at(cold_pos, ranges["cool"]), white["cold"], 0.5)
+    wasd = mix(base, white["neutral"], t)
+    while min(separation(wasd, cold), separation(wasd, warm)) < MIN_SEP and t < 1:
+        t = min(1.0, t + 0.05)
+        wasd = mix(base, white["neutral"], t)
+    info = (f"warm {warm} ({warm_pos % 360:.0f}°, "
+            f"{'from wallpaper' if real else 'split complement'}) left+right, "
+            f"cold {cold} ({cold_pos % 360:.0f}°) middle, wasd {wasd}")
+    return warm, cold, wasd, info
+
+
+# ── commands ─────────────────────────────────────────────────────────────────
+
+def main(argv: list[str]):
+    cmd, args = (argv[0], argv[1:]) if argv else ("get", [])
+
+    if cmd == "get":
+        if not SYSFS.exists():
+            die("driver not loaded (omen_kbd module)", 2)
+        zones = (SYSFS / "zones").read_text().split()
+        for i, (z, c) in enumerate(zip(["left", "middle", "right", "wasd"], zones)):
+            print(f"  zone{i} {z:<7} {c} {swatch(c)}")
+
+    elif cmd == "set":
+        if len(args) not in (1, 4):
+            die("set takes 1 or 4 colours")
+        write_zones([norm(c) for c in args] * (4 // len(args)))
+
+    elif cmd == "colors":
+        ranges, white = load()
+        for name, anchors in ranges.items():
+            print(f"  [{name}]")
+            for h, c in anchors:
+                print(f"    {h % 360:>4.0f}°  {c} {swatch(c)}")
+        print("  [white]")
+        for k, c in white.items():
+            print(f"    {k:<8}{c} {swatch(c)}")
+
+    elif cmd == "preview":
+        secs = float(args[0]) if args else 1.0
+        ranges, white = load()
+        steps = [(f"{name} {p % 360:>3.0f}°", c)
+                 for name, anchors in ranges.items() for p, c in sweep(anchors)]
+        steps += [(f"white {k}", c) for k, c in white.items()]
+        before = (SYSFS / "zones").read_text().split() if SYSFS.exists() else None
+        try:
+            for label, c in steps:
+                print(f"  {label:<14} {c} {swatch(c)}", flush=True)
+                write_zones([c] * 4)
+                time.sleep(secs)
+        except KeyboardInterrupt:
+            print()
+        finally:
+            if before:
+                write_zones(before)
+
+    elif cmd == "theme":
+        if len(args) != 3 or args[2] not in ("real", "invented"):
+            die("theme takes ACCENT ACCENT2 real|invented")
+        if not SYSFS.exists():
+            return 0       # not an OMEN / driver absent: nothing to do, no error
+        warm, cold, wasd, info = scheme(norm(args[0]), norm(args[1]), args[2] == "real")
+        write_zones([warm, cold, warm, wasd])
+        print(f"  keyboard: {info}")
+
+    else:
+        print(__doc__.strip())
+        return 0 if cmd in ("-h", "--help", "help") else 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
