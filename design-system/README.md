@@ -65,6 +65,7 @@ written unless all of them succeed (an unknown token fails the build).
 | tmux | `~/.tmux/ds-theme.conf` (sourced by .tmux.conf) | `hooks/tmux.sh` |
 | bash | `~/.config/bash/ds-theme.sh`: prompt + ble.sh highlighting | each shell re-loads at its next prompt |
 | yazi | `~/.config/yazi/theme.toml` | next launch |
+| cava | `~/.config/cava/config` | an open cava reloads it (`live-config`) |
 | zen-chrome / zen-content / zen-prefs | `userChrome.css`, `userContent.css`, `user.js` in the Zen profile in use | `hooks/zen.py` copies them in; CSS applies live, `user.js` at next start |
 | qt-colors / qt | `~/.config/qt6ct/colors/ds.conf` + `qt6ct.conf` (palette, font, Breeze style) | next launch of a Qt app |
 | kde-colors | `~/.local/share/color-schemes/DesignSystem.colors` | `hooks/kde.py`: copied into `kdeglobals` and selected in `dolphinrc` |

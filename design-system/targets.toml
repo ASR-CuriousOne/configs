@@ -159,3 +159,8 @@ template = "zen-user.js"
 output   = "~/.local/share/ds/zen/user.js"
 always_reload = true
 reload   = "python3 \"{{ meta.root }}/hooks/zen.py\" \"$HOME/.local/share/ds/zen/user.js\""
+
+[[target]]
+name     = "cava"
+template = "cava.conf"
+output   = "~/.config/cava/config"             # live-config: open cava reloads itself
