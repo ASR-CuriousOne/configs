@@ -63,13 +63,14 @@
   --zen-grain-alpha: 0 !important;
 }
 
-/* tabs: raised surface when selected, accent bar like the bar's workspaces */
+/* tabs: raised surface when selected, no outline */
 .tabbrowser-tab:hover .tab-background {
   background: {{ color.surface }} !important;
 }
 .tabbrowser-tab[selected] .tab-background {
   background: {{ color.surface_hi }} !important;
-  box-shadow: inset 2px 0 0 {{ color.accent }} !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 .tabbrowser-tab[selected] .tab-label { color: {{ color.fg_strong }} !important; }
 

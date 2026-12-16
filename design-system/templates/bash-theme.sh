@@ -6,6 +6,26 @@
 #   brackets/user@host = muted, directory = accent, $ = secondary accent
 PS1='\[\e[38;2;{{ color.fg_faint | sgr }}m\][\[\e[38;2;{{ color.fg_muted | sgr }}m\]\u@\h \[\e[1;38;2;{{ color.accent | sgr }}m\]\W\[\e[0;38;2;{{ color.fg_faint | sgr }}m\]]\[\e[38;2;{{ color.accent_alt | sgr }}m\]\$\[\e[0m\] '
 
+# ── ls / tree colours: the same file-type colours as Yazi ───────────────────
+#   folders = accent, links = hint, programs = success, images/media/archives/
+#   documents = their syntax colours. Truecolour, so they follow every theme.
+_ds_img='png jpg jpeg gif webp bmp svg ico tif tiff avif heic xcf'
+_ds_media='mp4 mkv webm mov avi m4v mp3 flac ogg opus wav m4a aac'
+_ds_arc='zip tar gz tgz xz zst bz2 7z rar lz4 lzma deb rpm pkg.tar.zst iso'
+_ds_doc='pdf epub djvu doc docx odt rtf ppt pptx xls xlsx ods md'
+LS_COLORS='rs=0:fi=0:di=1;38;2;{{ color.accent_soft | sgr }}:ln=38;2;{{ color.hint | sgr }}'
+LS_COLORS+=':or=4;38;2;{{ color.error | sgr }}:mi=4;38;2;{{ color.error | sgr }}'
+LS_COLORS+=':ex=38;2;{{ color.success | sgr }}:pi=38;2;{{ color.warning | sgr }}:so=38;2;{{ color.warning | sgr }}'
+LS_COLORS+=':bd=38;2;{{ color.warning | sgr }}:cd=38;2;{{ color.warning | sgr }}'
+LS_COLORS+=':su=38;2;{{ color.on_accent | sgr }};48;2;{{ color.error | sgr }}:sg=38;2;{{ color.on_accent | sgr }};48;2;{{ color.warning | sgr }}'
+LS_COLORS+=':tw=1;38;2;{{ color.accent_soft | sgr }};48;2;{{ color.surface | sgr }}:ow=1;38;2;{{ color.accent_soft | sgr }};48;2;{{ color.surface | sgr }}:st=1;38;2;{{ color.accent_soft | sgr }}'
+for _e in $_ds_img;   do LS_COLORS+=":*.$_e=38;2;{{ syntax.string | sgr }}"; done
+for _e in $_ds_media; do LS_COLORS+=":*.$_e=38;2;{{ syntax.builtin | sgr }}"; done
+for _e in $_ds_arc;   do LS_COLORS+=":*.$_e=38;2;{{ color.error | sgr }}"; done
+for _e in $_ds_doc;   do LS_COLORS+=":*.$_e=38;2;{{ color.hint | sgr }}"; done
+export LS_COLORS
+unset _e _ds_img _ds_media _ds_arc _ds_doc
+
 # ── ble.sh syntax highlighting (same roles as the Neovim colorscheme) ────────
 if [[ ${BLE_VERSION-} ]]; then
     bleopt term_true_colors=semicolon
