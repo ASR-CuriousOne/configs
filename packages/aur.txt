@@ -1,0 +1,3 @@
+# AUR packages. Installed by: ./install.sh --deps (needs yay or paru)
+wl-gammarelay       # night-light daemon; the bar shows/adjusts it
+zen-browser-bin     # browser (SUPER + B)

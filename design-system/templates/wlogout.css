@@ -1,0 +1,51 @@
+/* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/wlogout.css
+   Palette: {{ meta.name }}. Change tokens.toml and run `ds`. */
+* {
+	background-image: none;
+	box-shadow: none;
+	font-family: "{{ font.ui }}";
+	font-size: {{ font.size_md }}pt;
+}
+
+window {
+	background-color: {{ color.bg | rgba:effect.scrim }};
+}
+
+button {
+	margin: {{ space.sm }}px;
+	border-radius: {{ shape.radius_lg }}px;
+	border: {{ shape.border }}px solid {{ color.accent | rgba:effect.glow }};
+	color: {{ color.fg }};
+	text-decoration-color: {{ color.fg }};
+	background-color: {{ color.surface | rgba:effect.glass }};
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 22%;
+	transition: all {{ motion.normal }} ease;
+}
+
+button:focus, button:hover {
+	background-color: {{ color.selection | rgba:0.85 }};
+	border-color: {{ color.accent }};
+	color: {{ color.fg_strong }};
+	outline-style: none;
+}
+
+button:active {
+	background-color: {{ color.accent_alt | rgba:0.35 }};
+	border-color: {{ color.accent_alt }};
+}
+
+/* destructive actions use the secondary (warning) accent */
+#shutdown:hover, #shutdown:focus,
+#reboot:hover, #reboot:focus {
+	border-color: {{ color.accent_alt }};
+	background-color: {{ color.accent_alt | rgba:0.22 }};
+}
+
+#lock      { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout    { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend   { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#hibernate { background-image: image(url("/usr/share/wlogout/icons/hibernate.png")); }
+#shutdown  { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
+#reboot    { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }

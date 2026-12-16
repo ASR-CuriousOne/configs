@@ -1,0 +1,105 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Desktop design system — single source of truth.
+#  Edit values here, then run `ds` to regenerate and live-reload every app.
+#  Colour values are palette keys (see palettes/<name>.toml) or literal "#rrggbb".
+# ─────────────────────────────────────────────────────────────────────────────
+
+palette = "fuji"
+
+# ── Colour roles ─────────────────────────────────────────────────────────────
+# Apps never use raw palette colours; they use these roles. Re-point a role
+# and every app changes together.
+[color]
+bg            = "base"       # window / terminal background
+bg_alt        = "mantle"     # recessed areas (statusline fill, sidebars)
+surface       = "surface0"   # raised: floats, menus, popups, cards
+surface_hi    = "surface1"   # hovered / secondary raised
+border        = "surface2"   # hairlines, separators, inactive borders
+border_strong = "overlay0"   # float & popup borders
+fg            = "text"       # body text
+fg_muted      = "subtext"    # secondary text
+fg_faint      = "overlay1"   # line numbers, placeholders, disabled
+fg_strong     = "bright"     # emphasis, headings on dark
+accent        = "teal"       # primary: focus, active, selection markers
+accent_soft   = "teal_light" # primary text on dark (bar labels)
+accent_alt    = "orange"     # secondary: active workspace, insert mode, matches
+on_accent     = "base"       # text drawn on top of accent fills
+selection     = "teal_deep"  # selected-text / selected-row background
+info          = "blue"
+success       = "mint"
+warning       = "amber"
+error         = "red"
+hint          = "cyan"
+
+# ── Syntax roles (Neovim, and anything else that highlights code) ────────────
+[syntax]
+comment   = "comment"
+keyword   = "teal"
+func      = "sky"
+string    = "amber"
+number    = "orange"
+constant  = "orange"
+type      = "cyan"
+builtin   = "rose"
+property  = "teal_light"
+parameter = "pink"
+operator  = "subtext"
+punct     = "subtext"
+namespace = "blue"
+tag       = "teal"
+attribute = "orange"
+special   = "pink"
+
+# ── Shape ────────────────────────────────────────────────────────────────────
+# Sharp system: corners are only *softened*, never rounded. Rule of thumb:
+# small things sm, containers md, top-level surfaces lg. `radius_full` is only
+# for things that are genuinely circular (status dots, avatars).
+[shape]
+radius_sm    = 2     # chips, workspace cells, hover highlights, tags
+radius_md    = 3     # windows, inputs, list rows, buttons
+radius_lg    = 4     # bar, launcher, notifications, dialogs, popups
+radius_full  = 999
+border       = 2     # focus/window borders, px
+hairline     = 1     # outlines of floating surfaces, separators, px
+term_border  = "single"   # box-drawing style in TUIs (nvim floats): "single" | "rounded"
+term_rounded = false      # btop rounded_corners
+
+# ── Spacing (4px grid) ───────────────────────────────────────────────────────
+[space]
+xs = 4
+sm = 8
+md = 12
+lg = 16
+xl = 24
+gap_inner = 4    # between tiled windows
+gap_outer = 12   # screen edge <-> windows, bar, notifications (all aligned)
+bar_height = 30  # px, top bar
+
+# ── Typography ───────────────────────────────────────────────────────────────
+[font]
+ui      = "JetBrainsMono Nerd Font"        # bar, launcher, notifications, dialogs
+mono    = "JetBrainsMono Nerd Font Mono"   # terminal, editor
+size_sm = 10   # pt
+size_md = 11   # pt — default everywhere
+size_lg = 12   # pt — launcher input
+
+# ── Effects ──────────────────────────────────────────────────────────────────
+[effect]
+glass         = 0.78   # bg alpha of floating surfaces (rofi, mako, wlogout, popups)
+bar_glass     = 0.45   # bg alpha of the top bar: lower = melts into the wallpaper more
+bar_outline   = false  # hairline border around the bar
+scrim         = 0.55   # bg alpha of full-screen overlays
+terminal      = 0.75   # kitty background_opacity
+glow          = 0.45   # alpha of accent glows / soft borders
+blur_size     = 6
+blur_passes   = 2
+blur_noise    = 0.02
+blur_vibrancy = 0.17
+shadow_range  = 10
+nvim_transparent = true   # let the terminal glass show through Neovim
+
+# ── Motion ───────────────────────────────────────────────────────────────────
+[motion]
+fast   = "0.15s"
+normal = "0.25s"
+slow   = "0.40s"

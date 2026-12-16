@@ -1,0 +1,38 @@
+#
+# ~/.bashrc — interactive bash
+#
+# Each tool is only loaded if it is installed, so this file works unchanged on a
+# fresh machine and picks things up as they get installed.
+#
+
+# Not interactive? Do nothing.
+[[ $- != *i* ]] && return
+
+# ── basics ───────────────────────────────────────────────────────────────────
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+PS1='[\u@\h \W]\$ '
+
+# ── line editing: ble.sh (syntax highlighting, autosuggestions) ──────────────
+[[ -f "$HOME/.local/share/blesh/ble.sh" ]] && source "$HOME/.local/share/blesh/ble.sh"
+
+# ── language toolchains ──────────────────────────────────────────────────────
+[[ -f /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh   # node (nvm)
+[[ -f "$HOME/.local/bin/env" ]]     && . "$HOME/.local/bin/env"            # uv / pipx
+[[ -f "$HOME/.cargo/env" ]]         && . "$HOME/.cargo/env"                # rust
+
+export GOPATH="$HOME/go"                                                  # go
+export PATH="$PATH:$GOPATH/bin"
+
+export VCPKG_ROOT="$HOME/githubclones/vcpkg"                              # C/C++ packages
+
+export PNPM_HOME="$HOME/.local/share/pnpm"                                # pnpm
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+export PATH="$PATH:$HOME/.foundry/bin"                                    # foundry (solidity)
+
+# ── machine-local additions (untracked) ──────────────────────────────────────
+[[ -f "$HOME/.bashrc.local" ]] && source "$HOME/.bashrc.local"

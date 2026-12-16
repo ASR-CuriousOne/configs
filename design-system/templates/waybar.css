@@ -1,0 +1,102 @@
+/* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/waybar.css
+   Palette: {{ meta.name }}. Change tokens.toml and run `ds`. */
+
+@define-color bg          {{ color.bg }};
+@define-color surface     {{ color.surface }};
+@define-color border      {{ color.border_strong }};
+@define-color fg          {{ color.fg }};
+@define-color label       {{ color.accent_soft }};
+@define-color accent      {{ color.accent }};
+@define-color accent_alt  {{ color.accent_alt }};
+@define-color success     {{ color.success }};
+@define-color warning     {{ color.warning }};
+@define-color error       {{ color.error }};
+
+* {
+    font-family: "{{ font.ui }}";
+    font-size: {{ font.size_md }}pt;
+}
+
+window#waybar {
+    all: unset;
+}
+
+/* Three segments, aligned with the window gaps (space.gap_outer) */
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: {{ space.xs }}px {{ space.sm }}px;
+    /* bottom margin leaves room for the glow so it isn't clipped by the bar surface */
+    margin: {{ space.gap_outer }}px 0 {{ space.xs }}px 0;
+    border-radius: {{ shape.radius_lg }}px;
+    background: alpha(@bg, {{ effect.glass }});
+    border: {{ shape.hairline }}px solid alpha(@accent, {{ effect.glow }});
+}
+.modules-left   { margin-left: {{ space.gap_outer }}px; }
+.modules-right  { margin-right: {{ space.gap_outer }}px; }
+.modules-center { border-color: alpha(@accent_alt, {{ effect.glow }}); }
+
+tooltip {
+    background: alpha(@surface, 0.96);
+    border: 1px solid @border;
+    border-radius: {{ shape.radius_md }}px;
+}
+tooltip label {
+    color: @fg;
+    padding: {{ space.xs }}px;
+}
+
+#clock, #pulseaudio, #bluetooth, #network, #battery,
+#cpu, #memory, #temperature, #custom-pacman,
+#custom-wl-gammarelay-temperature {
+    padding: 0 {{ space.xs }}px;
+    color: @label;
+    transition: all {{ motion.normal }} ease;
+}
+
+#clock:hover, #pulseaudio:hover, #bluetooth:hover, #network:hover, #battery:hover,
+#cpu:hover, #memory:hover, #temperature:hover, #custom-pacman:hover,
+#custom-wl-gammarelay-temperature:hover {
+    color: @accent_alt;
+}
+
+/* Workspaces */
+#workspaces { padding: 0 {{ space.xs }}px; }
+#workspaces button {
+    all: unset;
+    padding: 0 {{ space.xs }}px;
+    color: alpha(@accent_alt, 0.4);
+    transition: all {{ motion.fast }} ease;
+}
+#workspaces button:hover {
+    color: transparent;
+    text-shadow: 0 0 1.5px rgba(0, 0, 0, 0.5);
+    transition: all 1s ease;
+}
+#workspaces button.active,
+#workspaces button.empty.active {
+    color: @accent_alt;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+#workspaces button.empty {
+    color: transparent;
+    text-shadow: 0 0 1.5px rgba(0, 0, 0, 0.2);
+}
+#workspaces button.empty:hover {
+    color: transparent;
+    text-shadow: 0 0 1.5px rgba(0, 0, 0, 0.5);
+    transition: all 1s ease;
+}
+
+/* Battery states */
+#battery.charging                 { color: @success; }
+#battery.warning:not(.charging)   { color: @warning; }
+#battery.critical:not(.charging)  {
+    color: @error;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes blink { to { color: @fg; } }

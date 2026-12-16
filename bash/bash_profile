@@ -1,0 +1,8 @@
+#
+# ~/.bash_profile — login shells. Everything interactive lives in ~/.bashrc.
+#
+
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+
+# bob (Neovim version manager) puts its nvim on PATH
+[[ -f "$HOME/.local/share/bob/env/env.sh" ]] && . "$HOME/.local/share/bob/env/env.sh"

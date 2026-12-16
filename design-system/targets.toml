@@ -1,0 +1,94 @@
+# Which apps the design system manages. Set enabled = false to opt an app out.
+#
+#   name      label shown by `ds` and accepted by `ds build <name>`
+#   template  file in templates/ (uses {{ token }} placeholders)
+#   output    where the rendered file is written (~ is expanded)
+#   reload    shell command run after the output changes (may use tokens;
+#             {{ meta.root }} is this directory). Longer ones live in hooks/.
+#   always_reload  run reload even when the output did not change
+#
+# mode = "file"   -> the whole output file is generated (don't hand-edit it;
+#                    edit the template instead).
+# mode = "region" -> only the lines between  `ds:begin <region>` and
+#                    `ds:end <region>` markers in the output file are replaced;
+#                    the rest of that file stays yours.
+
+[[target]]
+name     = "kitty"
+template = "kitty.conf"
+output   = "~/.config/kitty/ds-theme.conf"     # included from kitty.conf
+reload   = "pkill -USR1 -x kitty"
+
+[[target]]
+name     = "hyprland"
+template = "hypr.lua"
+output   = "~/.config/hypr/ds.lua"             # required from hyprland.lua
+reload   = "hyprctl reload >/dev/null"
+
+[[target]]
+name     = "waybar-style"
+enabled  = false   # replaced by Quickshell; flip back to true to use waybar again
+template = "waybar.css"
+output   = "~/.config/waybar/style.css"
+reload   = "pkill -USR2 -x waybar"
+
+[[target]]
+name     = "waybar-calendar"
+enabled  = false   # replaced by Quickshell; flip back to true to use waybar again
+template = "waybar-calendar.jsonc"
+output   = "~/.config/waybar/config.jsonc"
+mode     = "region"
+region   = "calendar"
+reload   = "pkill -USR2 -x waybar"
+
+[[target]]
+name     = "rofi"
+template = "rofi.rasi"
+output   = "~/.config/rofi/theme.rasi"
+
+[[target]]
+name     = "mako"
+template = "mako.conf"
+output   = "~/.config/mako/config"
+reload   = "makoctl reload"
+
+[[target]]
+name     = "wlogout"
+template = "wlogout.css"
+output   = "~/.config/wlogout/style.css"
+
+[[target]]
+name     = "nvim-colors"
+template = "nvim-colors.lua"
+output   = "~/.config/nvim/colors/ds.lua"
+reload   = "\"{{ meta.root }}/hooks/nvim.sh\""
+
+[[target]]
+name     = "nvim-lualine"
+template = "nvim-lualine.lua"
+output   = "~/.config/nvim/lua/lualine/themes/ds.lua"
+
+[[target]]
+name     = "nvim-tokens"
+template = "nvim-ds.lua"
+output   = "~/.config/nvim/lua/ds.lua"
+
+[[target]]
+name     = "btop"
+template = "btop.theme"
+output   = "~/.config/btop/themes/ds.theme"
+# btop.conf is untracked (btop rewrites it); the hook patches theme + corners in
+always_reload = true
+reload   = "\"{{ meta.root }}/hooks/btop.sh\" {{ shape.term_rounded }}"
+
+[[target]]
+name     = "quickshell"
+template = "quickshell-theme.qml"
+output   = "~/.config/quickshell/Theme.qml"
+reload   = "\"{{ meta.root }}/hooks/quickshell.sh\""
+
+[[target]]
+name     = "tmux"
+template = "tmux.conf"
+output   = "~/.tmux/ds-theme.conf"          # sourced from ~/.tmux.conf
+reload   = "\"{{ meta.root }}/hooks/tmux.sh\""

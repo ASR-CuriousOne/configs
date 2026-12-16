@@ -1,0 +1,6 @@
+                    "format": {
+                              "days":       "<span color='{{ color.accent_soft }}'><b>{}</b></span>",
+                              "weeks":      "<span color='{{ color.info }}'><b>W{}</b></span>",
+                              "weekdays":   "<span color='{{ color.accent }}'><b>{}</b></span>",
+                              "today":      "<span color='{{ color.accent_alt }}'><b><u>{}</u></b></span>"
+                              }

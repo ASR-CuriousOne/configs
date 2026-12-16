@@ -1,0 +1,44 @@
+# Official Arch repos. Installed by: ./install.sh --deps
+# Lines starting with # are ignored; anything after a # is a comment.
+
+# compositor & desktop shell
+hyprland
+quickshell          # top bar (~/.config/quickshell)
+awww                # wallpaper daemon
+rofi                # launcher
+mako                # notifications
+libnotify           # notify-send
+wlogout             # power menu (SUPER + Escape)
+hyprshot            # screenshots
+hyprpicker          # colour picker (SUPER + SHIFT + C)
+grim
+slurp
+cliphist            # clipboard history
+wl-clipboard
+brightnessctl
+playerctl
+
+# services the bar talks to
+pipewire
+wireplumber
+pavucontrol
+networkmanager
+bluez
+bluez-utils
+upower
+
+# terminal & tools
+kitty
+tmux
+btop
+bob                 # Neovim version manager (provides nvim)
+thunar
+git
+python              # >= 3.11, runs the design system (`ds`)
+
+# fonts
+ttf-jetbrains-mono-nerd
+
+# optional / fallback
+waybar              # old bar, kept as a fallback
+alacritty

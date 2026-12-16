@@ -1,0 +1,56 @@
+# Palette: raw colours only. Every palette must define the same keys so the
+# semantic roles in tokens.toml resolve for any palette.
+
+[meta]
+name        = "fuji"
+description = "Night pit-lane: teal race livery, orange pit lights, cold navy asphalt"
+variant     = "dark"
+wallpaper   = "wallpapers/fuji.jpg"   # relative to the design-system dir, or absolute/~ path
+
+[palette]
+# neutrals, darkest -> lightest
+base     = "#05080e"
+mantle   = "#0a1119"
+surface0 = "#0f1a24"
+surface1 = "#13222e"
+surface2 = "#1a2a36"
+overlay0 = "#2b3d4a"
+overlay1 = "#4f6470"
+comment  = "#62798a"
+subtext  = "#8fa3a8"
+text     = "#c4cfcf"
+bright   = "#e3dccf"
+
+# hues pulled from the wallpaper
+teal       = "#54acaf"
+teal_light = "#9fcfcf"
+teal_deep  = "#1a465a"
+cyan       = "#5fc4cf"
+mint       = "#7cc9c4"
+blue       = "#3d8fbf"
+sky        = "#6db8e0"
+orange     = "#e8944f"
+amber      = "#f3b979"
+red        = "#d9573f"
+coral      = "#ef7a5c"
+rose       = "#b77b8f"
+pink       = "#d39bb0"
+
+# 16-colour terminal set (palette keys or literal hex)
+[ansi]
+color0  = "surface0"
+color1  = "red"
+color2  = "teal"
+color3  = "orange"
+color4  = "blue"
+color5  = "rose"
+color6  = "cyan"
+color7  = "#b8c4c4"
+color8  = "overlay0"
+color9  = "coral"
+color10 = "mint"
+color11 = "amber"
+color12 = "sky"
+color13 = "pink"
+color14 = "#92e0e6"
+color15 = "bright"

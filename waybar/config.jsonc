@@ -4,7 +4,34 @@
 	"reload_style_on_change": true,
 	"modules-left": ["clock"],
 	"modules-center": ["hyprland/workspaces"],
-	"modules-right": ["pulseaudio","bluetooth","network","battery"],
+	"modules-right": ["custom/wl-gammarelay-temperature","pulseaudio","bluetooth","network","battery"],
+
+	"clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %B %d, %Y (%R)}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+                    "mode"          : "month",
+                    "mode-mon-col"  : 3,
+                    "weeks-pos"     : "right",
+                    "on-scroll"     : 1,
+                    // ds:begin calendar  (managed by ~/.config/design-system)
+                    "format": {
+                              "days":       "<span color='#9fcfcf'><b>{}</b></span>",
+                              "weeks":      "<span color='#3d8fbf'><b>W{}</b></span>",
+                              "weekdays":   "<span color='#54acaf'><b>{}</b></span>",
+                              "today":      "<span color='#e8944f'><b><u>{}</u></b></span>"
+                              }
+                    // ds:end calendar
+                    },
+        "actions":  {
+                    "on-click-right": "mode",
+                    "on-scroll-up": "tz_up",
+                    "on-scroll-down": "tz_down",
+                    "on-scroll-up": "shift_up",
+                    "on-scroll-down": "shift_down"
+                    }
+    },
 
 	"hyprland/workspaces": {
 		"format": "{icon}",
@@ -57,7 +84,7 @@
 			"󰂀",
 			"󰂂",
 			"󰁹"
-		],
+		]
 	},
 	"pulseaudio":{
 		"format": "{icon} {volume}%",
@@ -70,7 +97,13 @@
 		"scroll-step": 1,
 		"on-click": "pavucontrol",
 		"ignored-sinks": ["Easy Effects Sink"]
-	}
+	},
+	"custom/wl-gammarelay-temperature": {
+    "format": "{} ",
+    "exec": "wl-gammarelay -s Temperature",
+    "on-scroll-up": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n +100",
+    "on-scroll-down": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n -100"
+  },
 	
 
 

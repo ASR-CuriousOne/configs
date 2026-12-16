@@ -1,0 +1,81 @@
+/* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/rofi.rasi
+   Palette: {{ meta.name }}. Change tokens.toml and run `ds`. */
+* {
+    bg:          {{ color.bg | hexa:effect.glass }};
+    surface:     {{ color.surface }};
+    border-soft: {{ color.accent | hexa:effect.glow }};
+    accent:      {{ color.accent }};
+    accent-alt:  {{ color.accent_alt }};
+    on-accent:   {{ color.on_accent }};
+    fg:          {{ color.fg }};
+    fg-faint:    {{ color.fg_faint }};
+    sel-bg:      {{ color.selection }};
+
+    font:             "{{ font.ui }} {{ font.size_lg }}";
+    background-color: transparent;
+    text-color:       @fg;
+    margin:  0px;
+    padding: 0px;
+    spacing: 0px;
+}
+
+window {
+    location:         north;
+    y-offset:         calc(50% - 176px);
+    width:            480;
+    border:           {{ shape.border }}px;
+    border-color:     @border-soft;
+    border-radius:    {{ shape.radius_lg }}px;
+    background-color: @bg;
+}
+
+mainbox { padding: {{ space.sm }}px; }
+
+inputbar {
+    background-color: @surface;
+    border:           {{ shape.border }}px;
+    border-color:     @accent;
+    border-radius:    {{ shape.radius_md }}px;
+    padding:          {{ space.sm }}px {{ space.lg }}px;
+    spacing:          {{ space.sm }}px;
+    children:         [ prompt, entry ];
+}
+
+prompt { text-color: @accent-alt; }
+
+entry {
+    placeholder:       "Search";
+    placeholder-color: @fg-faint;
+}
+
+message {
+    margin:           {{ space.md }}px 0 0;
+    border-radius:    {{ shape.radius_md }}px;
+    background-color: @sel-bg;
+}
+
+textbox { padding: {{ space.sm }}px {{ space.xl }}px; }
+
+listview {
+    margin:       {{ space.sm }}px 0 0;
+    lines:        8;
+    columns:      1;
+    spacing:      {{ space.xs }}px;
+    fixed-height: false;
+}
+
+element {
+    padding:       {{ space.sm }}px {{ space.lg }}px;
+    spacing:       {{ space.sm }}px;
+    border-radius: {{ shape.radius_md }}px;
+}
+
+element normal active, element alternate active { text-color: @accent; }
+
+element selected normal, element selected active {
+    background-color: @accent;
+    text-color:       @on-accent;
+}
+
+element-icon { size: 1em; vertical-align: 0.5; }
+element-text { text-color: inherit; }
