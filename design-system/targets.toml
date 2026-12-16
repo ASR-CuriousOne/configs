@@ -106,3 +106,26 @@ output   = "~/.config/omen-kbd/theme"       # HP OMEN four-zone RGB keyboard
 # omen-kbd/led-colors.toml take effect on the next `ds`
 always_reload = true
 reload   = "\"$HOME/.local/bin/omen-kbd\" theme \"{{ color.accent }}\" \"{{ color.accent_alt }}\" {{ meta.accent2_source }}"
+
+[[target]]
+name     = "yazi"
+template = "yazi.toml"
+output   = "~/.config/yazi/theme.toml"          # read when yazi starts
+
+[[target]]
+name     = "qt-colors"
+template = "qt6ct-colors.conf"
+output   = "~/.config/qt6ct/colors/ds.conf"     # Qt palette (Dolphin and every Qt app)
+
+[[target]]
+name     = "qt"
+template = "qt6ct.conf"
+output   = "~/.config/qt6ct/qt6ct.conf"         # enables the palette, font, Breeze style
+
+[[target]]
+name     = "kde-colors"
+template = "kde.colors"
+output   = "~/.local/share/color-schemes/DesignSystem.colors"
+# KDE apps read colours from kdeglobals: the hook copies the scheme into it
+always_reload = true
+reload   = "python3 \"{{ meta.root }}/hooks/kde.py\" \"$HOME/.local/share/color-schemes/DesignSystem.colors\""

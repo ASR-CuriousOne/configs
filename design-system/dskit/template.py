@@ -2,7 +2,7 @@
 `{{ token | filter:arg }}`.
 
 A filter turns a token value into the text an app's config format wants.
-Colour filters (bare, rgb, sgr, rgba, hexa, argb, hypr) need a #rrggbb token;
+Colour filters (bare, rgb, kde, sgr, rgba, hexa, argb, hypr) need a #rrggbb token;
 the alpha ones take an argument that is a number or a token name, e.g.
 `{{ color.bg | rgba:effect.glass }}`.
 
@@ -76,6 +76,19 @@ def _bare(val, arg, tok):                  # rrggbb
 @filter("rgb", colour=True)
 def _rgb(val, arg, tok):                   # r, g, b
     return "{}, {}, {}".format(*hex_to_rgb(val))
+
+
+@filter("kde", colour=True)
+def _kde(val, arg, tok):                   # r,g,b  (KDE .colors / kdeglobals)
+    return "{},{},{}".format(*hex_to_rgb(val))
+
+
+@filter("ratatui")
+def _ratatui(val, arg, tok):               # border style -> ratatui/yazi border set
+    names = {"single": "plain", "rounded": "rounded", "double": "double", "thick": "thick"}
+    if val not in names:
+        raise DSError(f"filter 'ratatui': unknown border style {val!r}")
+    return names[val]
 
 
 @filter("sgr", colour=True)

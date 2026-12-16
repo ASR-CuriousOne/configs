@@ -1,0 +1,139 @@
+# ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/kde.colors
+# Palette: {{ meta.name }}. KDE colour scheme for KDE apps (Dolphin, …). hooks/kde.py
+# copies these groups into ~/.config/kdeglobals and selects the scheme in each
+# KDE app (dolphinrc). Selection = the accent: KDE also tints folder icons with it.
+[General]
+ColorScheme=DesignSystem
+Name=Design System ({{ meta.name }})
+
+[Colors:View]
+BackgroundAlternate={{ color.bg_alt | kde }}
+BackgroundNormal={{ color.bg | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Window]
+BackgroundAlternate={{ color.surface | kde }}
+BackgroundNormal={{ color.bg_alt | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Button]
+BackgroundAlternate={{ color.surface_hi | kde }}
+BackgroundNormal={{ color.surface | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Tooltip]
+BackgroundAlternate={{ color.surface_hi | kde }}
+BackgroundNormal={{ color.surface | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Header]
+BackgroundAlternate={{ color.surface | kde }}
+BackgroundNormal={{ color.bg_alt | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Complementary]
+BackgroundAlternate={{ color.surface | kde }}
+BackgroundNormal={{ color.bg_alt | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Header][Inactive]
+BackgroundAlternate={{ color.surface | kde }}
+BackgroundNormal={{ color.bg_alt | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.fg | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[Colors:Selection]
+BackgroundAlternate={{ color.selection | kde }}
+BackgroundNormal={{ color.accent | kde }}
+DecorationFocus={{ color.accent | kde }}
+DecorationHover={{ color.accent_soft | kde }}
+ForegroundActive={{ color.on_accent | kde }}
+ForegroundInactive={{ color.fg_muted | kde }}
+ForegroundLink={{ color.accent_soft | kde }}
+ForegroundNegative={{ color.error | kde }}
+ForegroundNeutral={{ color.warning | kde }}
+ForegroundNormal={{ color.on_accent | kde }}
+ForegroundPositive={{ color.success | kde }}
+ForegroundVisited={{ syntax.builtin | kde }}
+
+[ColorEffects:Inactive]
+Enable=false
+
+[ColorEffects:Disabled]
+Color={{ color.bg | kde }}
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[WM]
+activeBackground={{ color.bg_alt | kde }}
+activeBlend={{ color.fg | kde }}
+activeForeground={{ color.fg | kde }}
+inactiveBackground={{ color.bg | kde }}
+inactiveBlend={{ color.fg_muted | kde }}
+inactiveForeground={{ color.fg_muted | kde }}

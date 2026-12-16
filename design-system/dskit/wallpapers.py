@@ -120,6 +120,8 @@ element-text { horizontal-align: 0.5; }
 
 def pick() -> str | None:
     """Show a rofi thumbnail grid; returns the chosen palette or None."""
+    if not shutil.which("rofi"):
+        raise DSError("the picker needs rofi (sudo pacman -S rofi); or use: ds next / ds use NAME")
     items = palettes.switchable()
     if not items:
         raise DSError("no palettes with wallpapers (run: ds sync)")

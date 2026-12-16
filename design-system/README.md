@@ -63,6 +63,9 @@ written unless all of them succeed (an unknown token fails the build).
 | btop | `~/.config/btop/themes/ds.theme` + options | `hooks/btop.sh` |
 | tmux | `~/.tmux/ds-theme.conf` (sourced by .tmux.conf) | `hooks/tmux.sh` |
 | bash | `~/.config/bash/ds-theme.sh`: prompt + ble.sh highlighting | each shell re-loads at its next prompt |
+| yazi | `~/.config/yazi/theme.toml` | next launch |
+| qt-colors / qt | `~/.config/qt6ct/colors/ds.conf` + `qt6ct.conf` (palette, font, Breeze style) | next launch of a Qt app |
+| kde-colors | `~/.local/share/color-schemes/DesignSystem.colors` | `hooks/kde.py`: copied into `kdeglobals` and selected in `dolphinrc` |
 | keyboard | `~/.config/omen-kbd/theme` (record of the inputs) | `omen-kbd theme`: HP OMEN zone colours (no-op elsewhere) |
 | waybar-* | *(disabled; old bar kept as a fallback)* | SIGUSR2 |
 
@@ -76,13 +79,15 @@ written unless all of them succeed (an unknown token fails the build).
 {{ color.accent | hypr:0.93 }}     rgba(54acafed)          (Hyprland)
 {{ color.accent | rgb }}           84, 172, 175
 {{ color.accent | sgr }}           84;172;175              (ANSI truecolour)
+{{ color.accent | kde }}           84,172,175              (KDE .colors)
+{{ shape.term_border | ratatui }}  plain                   (yazi border set)
 {{ color.accent | bare }}          54acaf
 {{ motion.fast | ms }}             150
 {{ shape.term_border | lua }}      "single"                (quoted literal)
 ```
 
 Alpha arguments can be numbers or token names. Also available:
-`meta.name`, `meta.root` (this directory), `meta.wallpaper_path` (absolute).
+`meta.name`, `meta.root` (this directory), `meta.home`, `meta.wallpaper_path` (absolute).
 
 ## Generated palettes
 

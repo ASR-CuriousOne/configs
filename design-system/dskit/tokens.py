@@ -3,8 +3,8 @@
   {"meta.name": "fuji", "color.bg": "#05080e", "shape.radius_md": 3, ...}
 
 Sections and where their values come from:
-  meta.*     the palette's [meta] table, plus computed root/wallpaper_path/
-             accent2_source
+  meta.*     the palette's [meta] table, plus computed root/home/
+             wallpaper_path/accent2_source
   palette.*  the palette's raw slots
   color.* syntax.*   roles in tokens.toml, each naming a palette slot (or #hex)
   ansi.*     the palette's [ansi] table (slot names or #hex)
@@ -13,6 +13,7 @@ Sections and where their values come from:
 from __future__ import annotations
 
 import tomllib
+from pathlib import Path
 
 from . import DSError, palettes
 from .color import is_hex
@@ -40,6 +41,7 @@ def _meta_tokens(meta: dict) -> dict:
     return {
         **{f"meta.{k}": v for k, v in meta.items()},
         "meta.root": str(ROOT),
+        "meta.home": str(Path.home()),         # for configs that can't expand ~
         "meta.wallpaper_path": str(expand(wall)) if wall else "",
         # "real" if accent2 was found in the wallpaper, else "invented" (omen-kbd)
         "meta.accent2_source": "real" if meta.get("accent2_from_image", True) else "invented",

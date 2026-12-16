@@ -14,7 +14,11 @@ alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '   # fallback; the themed prompt is set below
 
 # ── line editing: ble.sh (syntax highlighting, autosuggestions) ──────────────
-[[ -f "$HOME/.local/share/blesh/ble.sh" ]] && source "$HOME/.local/share/blesh/ble.sh"
+# AUR package (blesh-git) or a manual install in ~/.local/share
+for _ble in /usr/share/blesh/ble.sh "$HOME/.local/share/blesh/ble.sh"; do
+    [[ -f $_ble ]] && { source "$_ble"; break; }
+done
+unset _ble
 
 # ── language toolchains ──────────────────────────────────────────────────────
 [[ -f /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh   # node (nvm)

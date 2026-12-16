@@ -4,7 +4,7 @@ from dskit import DSError
 from dskit.template import render
 
 TOK = {"color.bg": "#05080e", "effect.glass": 0.78, "motion.fast": "0.15s",
-       "shape.flag": True, "font.ui": "JetBrains"}
+       "shape.flag": True, "font.ui": "JetBrains", "font.border": "single"}
 
 
 class FilterTest(unittest.TestCase):
@@ -19,6 +19,7 @@ class FilterTest(unittest.TestCase):
         self.check("{{ color.bg | bare }}", "05080e")
         self.check("{{ color.bg | rgb }}", "5, 8, 14")
         self.check("{{ color.bg | sgr }}", "5;8;14")
+        self.check("{{ color.bg | kde }}", "5,8,14")
         self.check("{{ color.bg | rgba:0.5 }}", "rgba(5, 8, 14, 0.5)")
         self.check("{{ color.bg | hexa:effect.glass }}", "#05080ec7")
         self.check("{{ color.bg | argb:1 }}", "#ff05080e")
@@ -28,6 +29,7 @@ class FilterTest(unittest.TestCase):
         self.check("{{ motion.fast | ms }}", "150")
         self.check("{{ font.ui | lua }}", '"JetBrains"')
         self.check("{{ shape.flag | lua }}", "true")
+        self.check("{{ font.border | ratatui }}", "plain")
 
     def test_errors(self):
         for bad in ("{{ nope }}", "{{ color.bg | nope }}", "{{ font.ui | rgb }}",

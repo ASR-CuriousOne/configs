@@ -46,7 +46,7 @@ hl.monitor({
 
 --- PROGRAMS ---
 local terminal = "kitty"
-local fileManager = "thunar"
+local fileManager = "dolphin"
 local menu = "rofi -show drun -show-icons"
 local browser = "zen-browser"
 

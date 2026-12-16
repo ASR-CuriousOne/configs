@@ -1,0 +1,124 @@
+# ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/yazi.toml
+# Palette: {{ meta.name }}. Same roles as Neovim/tmux: accent = focus, accent_alt =
+# matches/selection marks, success/error/hint for copy/cut/mark.
+# Only what differs from Yazi's defaults is set; loaded on Yazi's next start.
+
+[mgr]
+cwd            = { fg = "{{ color.accent_soft }}", bold = true }
+find_keyword   = { fg = "{{ color.accent_alt }}", bold = true, underline = true }
+find_position  = { fg = "{{ color.hint }}", bold = true }
+symlink_target = { fg = "{{ color.fg_faint }}", italic = true }
+
+marker_copied   = { fg = "{{ color.success }}",    bg = "{{ color.success }}" }
+marker_cut      = { fg = "{{ color.error }}",      bg = "{{ color.error }}" }
+marker_marked   = { fg = "{{ color.hint }}",       bg = "{{ color.hint }}" }
+marker_selected = { fg = "{{ color.accent_alt }}", bg = "{{ color.accent_alt }}" }
+
+count_copied   = { fg = "{{ color.on_accent }}", bg = "{{ color.success }}" }
+count_cut      = { fg = "{{ color.on_accent }}", bg = "{{ color.error }}" }
+count_selected = { fg = "{{ color.on_accent }}", bg = "{{ color.accent_alt }}" }
+
+border_symbol = "│"
+border_style  = { fg = "{{ color.border }}" }
+
+[tabs]
+active   = { fg = "{{ color.on_accent }}", bg = "{{ color.accent }}", bold = true }
+inactive = { fg = "{{ color.fg_muted }}", bg = "{{ color.surface }}" }
+
+[mode]
+normal_main = { fg = "{{ color.on_accent }}", bg = "{{ color.accent }}", bold = true }
+normal_alt  = { fg = "{{ color.accent }}", bg = "{{ color.surface }}" }
+select_main = { fg = "{{ color.on_accent }}", bg = "{{ color.accent_alt }}", bold = true }
+select_alt  = { fg = "{{ color.accent_alt }}", bg = "{{ color.surface }}" }
+unset_main  = { fg = "{{ color.on_accent }}", bg = "{{ color.error }}", bold = true }
+unset_alt   = { fg = "{{ color.error }}", bg = "{{ color.surface }}" }
+
+[indicator]
+parent  = { fg = "{{ color.fg }}", bg = "{{ color.surface_hi }}" }
+current = { fg = "{{ color.fg_strong }}", bg = "{{ color.selection }}", bold = true }
+preview = { underline = true }
+
+[status]
+perm_sep   = { fg = "{{ color.fg_faint }}" }
+perm_type  = { fg = "{{ color.success }}" }
+perm_read  = { fg = "{{ color.warning }}" }
+perm_write = { fg = "{{ color.error }}" }
+perm_exec  = { fg = "{{ color.hint }}" }
+progress_label  = { fg = "{{ color.fg_strong }}", bold = true }
+progress_normal = { fg = "{{ color.accent }}", bg = "{{ color.surface }}" }
+progress_error  = { fg = "{{ color.on_accent }}", bg = "{{ color.error }}" }
+
+# floating windows: one border style and colour, like Neovim floats
+[which]
+border          = { fg = "{{ color.border_strong }}" }
+border_set      = { as = "{{ shape.term_border | ratatui }}" }
+mask            = { bg = "{{ color.surface }}" }
+cand            = { fg = "{{ color.accent_soft }}" }
+rest            = { fg = "{{ color.fg_faint }}" }
+desc            = { fg = "{{ syntax.parameter }}" }
+separator_style = { fg = "{{ color.fg_faint }}" }
+
+[confirm]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+title      = { fg = "{{ color.accent }}", bold = true }
+btn_yes    = { fg = "{{ color.on_accent }}", bg = "{{ color.accent }}" }
+btn_no     = { fg = "{{ color.fg_muted }}" }
+
+[spot]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+title      = { fg = "{{ color.accent }}", bold = true }
+tbl_col    = { fg = "{{ color.accent_soft }}" }
+tbl_cell   = { fg = "{{ color.fg_strong }}", bg = "{{ color.selection }}" }
+
+[notify]
+border_set  = { as = "{{ shape.term_border | ratatui }}" }
+title_info  = { fg = "{{ color.info }}" }
+title_warn  = { fg = "{{ color.warning }}" }
+title_error = { fg = "{{ color.error }}" }
+
+[pick]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+active     = { fg = "{{ color.accent_alt }}", bold = true }
+
+[input]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+title      = { fg = "{{ color.accent }}" }
+hint       = { fg = "{{ color.fg_faint }}", italic = true }
+selected   = { bg = "{{ color.selection }}" }
+
+[cmp]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+active     = { fg = "{{ color.fg_strong }}", bg = "{{ color.selection }}" }
+
+[tasks]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+title      = { fg = "{{ color.accent }}" }
+hovered    = { fg = "{{ color.accent_alt }}", bold = true }
+
+[help]
+border     = { fg = "{{ color.border_strong }}" }
+border_set = { as = "{{ shape.term_border | ratatui }}" }
+chord      = { fg = "{{ color.accent_soft }}" }
+action     = { fg = "{{ color.fg_muted }}" }
+hovered    = { fg = "{{ color.fg_strong }}", bg = "{{ color.selection }}", bold = true }
+
+# file colours: same meaning as in the shell (ble.sh) and the bar
+[filetype]
+rules = [
+	{ mime = "**/image/*",           fg = "{{ syntax.string }}" },
+	{ mime = "**/{audio,video}/*",   fg = "{{ syntax.builtin }}" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "{{ color.error }}" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "{{ color.hint }}" },
+	{ mime = "vfs/{absent,stale}",   fg = "{{ color.fg_faint }}" },
+	{ url = "*",  is = "orphan", fg = "{{ color.error }}", underline = true },
+	{ url = "*",  is = "exec",   fg = "{{ color.success }}" },
+	{ url = "*",  is = "dummy",  fg = "{{ color.on_accent }}", bg = "{{ color.error }}" },
+	{ url = "*/", is = "dummy",  fg = "{{ color.on_accent }}", bg = "{{ color.error }}" },
+	{ url = "*/", fg = "{{ color.accent_soft }}" },
+]

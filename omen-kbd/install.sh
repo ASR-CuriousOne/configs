@@ -18,6 +18,16 @@ remove() {
 
 if [ "${1-}" = --remove ]; then remove; echo "removed"; exit 0; fi
 
+# Only HP laptops have this firmware interface; stop before installing anything.
+GUID=5FB7F034-2C63-45E9-BE91-3D44E2C707E4
+if ! ls /sys/bus/wmi/devices/ 2>/dev/null | grep -qi "^$GUID"; then
+    echo "no HP BIOS WMI interface found: this is not an OMEN/Victus laptop; nothing installed" >&2
+    exit 1
+fi
+for need in dkms make; do
+    command -v $need >/dev/null || { echo "missing $need (sudo pacman -S dkms base-devel linux-headers)" >&2; exit 1; }
+done
+
 remove                                   # clean re-install
 mkdir -p "$SRC"
 cp "$HERE"/driver/{omen_kbd.c,Makefile,dkms.conf} "$SRC"/
@@ -28,5 +38,10 @@ cat > /etc/udev/rules.d/90-omen-kbd.rules <<'RULE'
 ACTION=="add", SUBSYSTEM=="platform", KERNEL=="omen-kbd", RUN+="/bin/sh -c 'cd /sys%p && chgrp wheel zones zone0 zone1 zone2 zone3 brightness && chmod g+w zones zone0 zone1 zone2 zone3 brightness'"
 RULE
 udevadm control --reload
-modprobe omen_kbd
+if ! modprobe omen_kbd; then
+    # e.g. an HP laptop without a four-zone keyboard: the driver refuses to load
+    remove
+    echo "the driver would not load (see: journalctl -k | grep omen_kbd); nothing left installed" >&2
+    exit 1
+fi
 echo "installed: $(cat /sys/devices/platform/omen-kbd/zones)"

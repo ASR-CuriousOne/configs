@@ -15,6 +15,8 @@ WALLPAPER="${1:-}"
 
 is_running() { pgrep -x "$1" >/dev/null 2>&1; }
 
+command -v awww >/dev/null || { echo "themeSwitcher: awww is not installed" >&2; exit 1; }
+
 # hyprpaper and awww would fight over the background layer
 is_running hyprpaper && pkill -x hyprpaper
 

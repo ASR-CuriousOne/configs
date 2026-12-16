@@ -91,6 +91,8 @@ def _use(name: str) -> int:
     print_build(report)
     if wall:
         print(f"  ⟳ wallpaper -> {wall}")
+    else:
+        print("  · wallpaper not changed (needs awww and ~/.config/hypr/themeSwitcher.sh)")
     return 0
 
 

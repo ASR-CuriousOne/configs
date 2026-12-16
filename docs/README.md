@@ -108,6 +108,8 @@ scroll on volume for ±1%.
 | mako | — | `~/.config/mako/config` |
 | btop | — (btop owns `btop.conf`) | `themes/ds.theme` + 3 patched options |
 | bash | `apps/bash/bashrc` | `~/.config/bash/ds-theme.sh` (prompt + ble.sh) |
+| yazi | — | `~/.config/yazi/theme.toml` |
+| Dolphin / Qt apps | — | `~/.config/qt6ct/` (palette, font, style) + KDE colours in `kdeglobals`/`dolphinrc` |
 | keyboard | `omen-kbd/led-colors.toml` | zone colours written to the driver |
 
 Generated files start with `ds:generated — DO NOT EDIT` and name their template.

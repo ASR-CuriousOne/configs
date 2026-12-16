@@ -78,11 +78,33 @@ else
     if [ ${#missing[@]} -eq 0 ] && [ ${#missing_aur[@]} -eq 0 ]; then
         ok "all packages installed"
     elif [ "$DEPS" = 1 ]; then
-        [ ${#missing[@]} -gt 0 ] && run sudo pacman -S --needed "${missing[@]}"
+        if [ ${#missing[@]} -gt 0 ]; then
+            # pacman refuses the whole list if one name is unknown: drop those first
+            known=() unknown=()
+            for p in "${missing[@]}"; do
+                if pacman -Si "$p" >/dev/null 2>&1; then known+=("$p"); else unknown+=("$p"); fi
+            done
+            [ ${#unknown[@]} -gt 0 ] && warn "not in the repos (skipped): ${unknown[*]}"
+            [ ${#known[@]} -gt 0 ] && { run sudo pacman -S --needed --noconfirm "${known[@]}" \
+                || warn "pacman failed; install the rest by hand: ${known[*]}"; }
+        fi
         if [ ${#missing_aur[@]} -gt 0 ]; then
             helper=$(command -v yay || command -v paru || true)
-            if [ -n "$helper" ]; then run "$helper" -S --needed "${missing_aur[@]}"
-            else warn "no AUR helper (yay/paru); install manually: ${missing_aur[*]}"; fi
+            if [ -z "$helper" ]; then
+                info "no AUR helper found: bootstrapping yay"
+                tmp=$(mktemp -d)
+                if run git clone -q --depth 1 https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin" \
+                    && (cd "$tmp/yay-bin" && run makepkg -si --noconfirm); then
+                    helper=$(command -v yay || true)
+                fi
+                rm -rf "$tmp"
+            fi
+            if [ -n "$helper" ]; then
+                run "$helper" -S --needed --noconfirm "${missing_aur[@]}" \
+                    || warn "some AUR packages failed: ${missing_aur[*]}"
+            else
+                warn "no AUR helper (yay/paru); install by hand: ${missing_aur[*]}"
+            fi
         fi
     else
         [ ${#missing[@]} -gt 0 ]     && warn "missing: ${missing[*]}"

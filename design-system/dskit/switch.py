@@ -13,9 +13,9 @@ from .tokens import load_tokens
 def set_wallpaper(path: str) -> bool:
     if not (path and WALLPAPER_SETTER.exists() and Path(path).exists()):
         return False
-    subprocess.run([str(WALLPAPER_SETTER), path], stdout=subprocess.DEVNULL,
-                   stderr=subprocess.DEVNULL)
-    return True
+    result = subprocess.run([str(WALLPAPER_SETTER), path], stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL)
+    return result.returncode == 0           # e.g. 1 when awww is not installed
 
 
 def use(name: str) -> tuple[BuildReport, str | None]:
