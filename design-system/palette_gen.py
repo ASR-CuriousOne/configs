@@ -6,6 +6,7 @@ look equal):
 1. Sample the image and find its *signature hues*: a chroma-weighted hue
    histogram picks the most vivid dominant hue (accent) and a second,
    clearly different one (accent2).
+   Single-colour images get an analogous (neighbouring) second hue instead.
 2. Find the *base tint*: the average hue of the dark pixels. The neutral ramp
    (backgrounds, surfaces, text) is tinted toward it so the UI sits in the
    wallpaper instead of on top of it.
@@ -142,19 +143,23 @@ def analyse(image_path: Path) -> dict:
         chromas = sorted(math.sqrt(w) for _, w in near)
         return circular_mean(near), chromas[int(len(chromas) * 0.8)]
 
+    # Single-colour images get an *analogous* second accent (a neighbour hue),
+    # which keeps the UI as cohesive as the image; a complement would clash.
+    ANALOGOUS = -55
     total = sum(smooth)
-    if total < 1e-6:  # monochrome image: derive accents from the tint
+    if total < 1e-6:  # (near-)monochrome image: derive accents from the tint
         h1, c1 = tint_h, 0.10
-        h2, c2 = (tint_h + 150) % 360, 0.10
+        h2, c2 = (tint_h + ANALOGOUS) % 360, 0.10
     else:
         i1 = max(range(36), key=smooth.__getitem__)
         h1, c1 = refine(i1 * 10 + 5)
         far = [i for i in range(36) if hue_dist(i * 10 + 5, h1) >= 60]
         i2 = max(far, key=smooth.__getitem__)
-        if smooth[i2] >= 0.05 * smooth[i1]:
+        # >= 1% of the main hue: small but vivid subjects (a rocket, a lamp) count
+        if smooth[i2] >= 0.01 * smooth[i1]:
             h2, c2 = refine(i2 * 10 + 5)
-        else:  # only one real colour in the image: split-complement it
-            h2, c2 = (h1 + 150) % 360, c1
+        else:  # only one real colour in the image
+            h2, c2 = (h1 + ANALOGOUS) % 360, c1
     return {"tint_h": tint_h, "tint_c": tint_c, "h1": h1, "c1": c1, "h2": h2, "c2": c2}
 
 
