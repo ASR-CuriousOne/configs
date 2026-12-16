@@ -104,4 +104,5 @@ Full details are in [`design-system/README.md`](design-system/README.md).
 | `SUPER + Q` | exit Hyprland |
 
 Bar: click the clock for a calendar (right-click for the full date), scroll on
-workspaces to cycle, scroll on the night-light for ±100K, scroll on volume for ±1%.
+workspaces to cycle, scroll on the night-light for ±100K (double-click resets to 6500K),
+scroll on volume for ±1%.

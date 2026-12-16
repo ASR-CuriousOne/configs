@@ -11,10 +11,14 @@
 -- hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = 1 })
 -- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1 })
 
--- Auto-connect a paired Bluetooth device at login (MAC from `bluetoothctl devices`).
--- hl.on("hyprland.start", function()
--- 	hl.exec_cmd("sleep 2 && bluetoothctl connect AA:BB:CC:DD:EE:FF")
--- end)
 
 -- Per-device input tweaks (device names from `hyprctl devices`).
 -- hl.config({ device = { { name = "my-mouse", sensitivity = -0.5 } } })
+
+-- ── settings read by hyprland.lua ────────────────────────────────────────────
+return {
+	-- Paired Bluetooth device(s) to connect at login. One MAC or a list;
+	-- find them with `bluetoothctl devices`. Leave empty ("") to disable.
+	bluetooth_autoconnect = "",
+	-- bluetooth_autoconnect = { "AA:BB:CC:DD:EE:FF", "11:22:33:44:55:66" },
+}

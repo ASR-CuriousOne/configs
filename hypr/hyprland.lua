@@ -29,6 +29,11 @@ if not ok_ds then
 	}
 end
 
+--- MACHINE SETTINGS ---
+-- Filled from ~/.config/hypr/machine.lua at the end of this file (see MACHINE
+-- OVERRIDES). Declared here so autostart below can read the values.
+local machine = {}
+
 --- MONITORS ---
 -- Generic default: every output at its preferred mode. Per-machine layouts
 -- belong in machine.lua (hl.monitor calls there are applied after this one).
@@ -54,6 +59,15 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wl-gammarelay")                                -- night-light daemon (bar shows/adjusts it)
 	hl.exec_cmd("quickshell -d")                                -- top bar (~/.config/quickshell)
 	hl.exec_cmd("mako; makoctl mode -a do-not-disturb")         -- notifications
+
+	-- Bluetooth auto-connect: `bluetooth_autoconnect` in machine.lua (one MAC or a list)
+	local macs = machine.bluetooth_autoconnect
+	if type(macs) == "string" then macs = { macs } end
+	for _, mac in ipairs(macs or {}) do
+		if mac:match("^%x%x:%x%x:%x%x:%x%x:%x%x:%x%x$") then
+			hl.exec_cmd("sleep 2 && bluetoothctl connect " .. mac)
+		end
+	end
 end)
 
 --- ENVIRONMENT VARIABLES ---
@@ -243,7 +257,10 @@ hl.layer_rule({ name = "blur-wlogout", match = { namespace = "logout_dialog" }, 
 
 --- MACHINE OVERRIDES ---
 -- Optional, untracked: ~/.config/hypr/machine.lua (see machine.example.lua).
-local ok_m, err = pcall(require, "machine")
-if not ok_m and not tostring(err):find("module 'machine' not found", 1, true) then
-	error("machine.lua: " .. tostring(err)) -- surfaces in Hyprland's config-error banner
+-- It may call hl.* directly (monitors, input) and/or return a settings table.
+local ok_m, result = pcall(require, "machine")
+if ok_m and type(result) == "table" then
+	for k, v in pairs(result) do machine[k] = v end
+elseif not ok_m and not tostring(result):find("module 'machine' not found", 1, true) then
+	error("machine.lua: " .. tostring(result)) -- surfaces in Hyprland's config-error banner
 end

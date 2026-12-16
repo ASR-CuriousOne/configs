@@ -9,6 +9,7 @@ Rectangle {
     property string tooltip: ""
     property bool hoverAccent: true
     signal clicked(var mouse)
+    signal doubleClicked(var mouse)
     signal scrolled(int direction)   // +1 up, -1 down
     readonly property bool hovered: mouse.containsMouse
 
@@ -36,6 +37,7 @@ Rectangle {
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
         onClicked: m => root.clicked(m)
+        onDoubleClicked: m => root.doubleClicked(m)
         onWheel: w => root.scrolled(w.angleDelta.y > 0 ? 1 : -1)
     }
 
