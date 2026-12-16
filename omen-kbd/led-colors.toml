@@ -8,6 +8,7 @@
 #   [cool]  middle zone      spring -> cyan -> azure -> fuchsia
 #   [warm]  left + right     purple -> fuchsia -> magenta -> red -> orange
 #   [white] WASD             mostly white, faintly tinted
+#   [tuning]                 how strongly the colours are softened/separated
 #
 # `omen-kbd` places a theme colour on a range by hue and blends the two
 # nearest anchors (in LED/PWM space, i.e. additive light), so any theme gets
@@ -33,3 +34,9 @@
 [white]
 cold    = "B3E3FF"   # cool white
 neutral = "FFD9C4"   # looks plain bright white on these LEDs (FFFFFF looks bluish)
+
+[tuning]
+soften         = 0.12   # warm/cold zones mixed this far toward neutral white
+wasd_white     = 0.85   # WASD: how far its cold tint is mixed toward white
+min_separation = 0.25   # WASD is whitened further until it looks this different
+split          = 30     # degrees: split complement for images with no warm colour

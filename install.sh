@@ -5,7 +5,7 @@
 #  What it does (idempotent: safe to re-run any time):
 #    1. checks / installs packages          (packages/*.txt, only with --deps)
 #    2. symlinks every config into $HOME    (anything in the way is backed up)
-#    3. seeds machine-local files           (hypr/machine.lua from the example)
+#    3. seeds machine-local files           (apps/hypr/machine.example.lua → ~/.config/hypr/machine.lua)
 #    4. installs the `ds` command + tmux plugin manager
 #    5. builds the design system            (generates all theme files)
 #
@@ -26,20 +26,20 @@ DEPS=0
 # files are linked when the app's directory also holds generated/local files.
 LINKS=(
     "design-system:.config/design-system"          # tokens, palettes, templates, ds
-    "quickshell:.config/quickshell"                # top bar
-    "nvim:.config/nvim"                            # editor
-    "hypr/hyprland.lua:.config/hypr/hyprland.lua"
-    "hypr/themeSwitcher.sh:.config/hypr/themeSwitcher.sh"
-    "kitty/kitty.conf:.config/kitty/kitty.conf"
-    "rofi/config.rasi:.config/rofi/config.rasi"
-    "wlogout/layout:.config/wlogout/layout"
-    "tmux/tmux.conf:.tmux.conf"
-    "bash/bashrc:.bashrc"
-    "bash/bash_profile:.bash_profile"
-    "alacritty/alacritty.toml:.config/alacritty/alacritty.toml"
-    "waybar/config.jsonc:.config/waybar/config.jsonc"  # fallback bar
-    "waybar/style.css:.config/waybar/style.css"
-    "waybar/launch.sh:.config/waybar/launch.sh"
+    "apps/quickshell:.config/quickshell"                # top bar
+    "apps/nvim:.config/nvim"                            # editor
+    "apps/hypr/hyprland.lua:.config/hypr/hyprland.lua"
+    "apps/hypr/themeSwitcher.sh:.config/hypr/themeSwitcher.sh"
+    "apps/kitty/kitty.conf:.config/kitty/kitty.conf"
+    "apps/rofi/config.rasi:.config/rofi/config.rasi"
+    "apps/wlogout/layout:.config/wlogout/layout"
+    "apps/tmux/tmux.conf:.tmux.conf"
+    "apps/bash/bashrc:.bashrc"
+    "apps/bash/bash_profile:.bash_profile"
+    "apps/alacritty/alacritty.toml:.config/alacritty/alacritty.toml"
+    "apps/waybar/config.jsonc:.config/waybar/config.jsonc"  # fallback bar
+    "apps/waybar/style.css:.config/waybar/style.css"
+    "apps/waybar/launch.sh:.config/waybar/launch.sh"
 )
 
 # ── output helpers ───────────────────────────────────────────────────────────
@@ -123,7 +123,7 @@ step "Machine-local files"
 if [ -f "$HOME/.config/hypr/machine.lua" ]; then
     info "hypr/machine.lua exists (untouched)"
 else
-    run cp "$REPO/hypr/machine.example.lua" "$HOME/.config/hypr/machine.lua"
+    run cp "$REPO/apps/hypr/machine.example.lua" "$HOME/.config/hypr/machine.lua"
     ok "created ~/.config/hypr/machine.lua — edit it for this machine's monitors/devices"
 fi
 

@@ -3,17 +3,6 @@
 One set of tokens → every app. Edit `tokens.toml`, run `ds`: all configs are
 regenerated and running apps reload live.
 
-```
-tokens.toml        colour roles, syntax roles, shape, spacing, type, effects, motion
-palettes/*.toml    raw colours, 16 ANSI colours, wallpaper (one file per palette)
-wallpapers/        images referenced by palettes
-templates/         one template per app, using {{ token }} placeholders
-targets.toml       template → output path → reload command (enable/disable apps)
-hooks/             reload scripts too long to inline in targets.toml
-ds.py              the renderer; installed as `ds` (~/.local/bin/ds)
-palette_gen.py     wallpaper → palette generator (used by `ds sync` / `extract`)
-```
-
 ## Commands
 
 | Command | |
@@ -21,13 +10,14 @@ palette_gen.py     wallpaper → palette generator (used by `ds sync` / `extract
 | `ds` | build every enabled target and reload apps |
 | `ds build kitty rofi` | build only some targets (`--no-reload` to skip reloading) |
 | `ds check` | render in memory, validate every token, WCAG contrast report |
-| `ds show` | print every role as a colour swatch |
+| `ds show [palette]` | print every role as a colour swatch (any palette, without switching) |
 | `ds list` | palettes and targets |
 | `ds use <palette>` | switch palette (and wallpaper), then build |
 | `ds sync [--force]` | generate palettes for new images in `wallpapers/` |
 | `ds extract <image> [name]` | copy one image into `wallpapers/` and generate its palette |
 | `ds pick` | rofi thumbnail picker (`SUPER + W`) |
 | `ds next` / `ds prev` | cycle wallpapers/palettes |
+| `ds --help`, `ds <command> --help` | usage |
 
 The active palette is stored per machine in `~/.local/state/ds/palette`;
 `palette` in `tokens.toml` is only the default for a fresh install.
@@ -96,7 +86,7 @@ Alpha arguments can be numbers or token names. Also available:
 
 ## Generated palettes
 
-`palette_gen.py` turns an image into a palette:
+`dskit/generator.py` turns an image into a palette:
 
 1. A chroma-weighted hue histogram finds the image's most vivid dominant hue
    (`accent`) and a clearly different second one (`accent2`). If the image
@@ -129,5 +119,46 @@ generated file (kitty, tmux, hyprland do this) or use `mode = "region"` with
 
 **Opt an app out.** `enabled = false` on its target.
 
+**New template filter.** Add a function to `dskit/template.py` and register it
+with `@filter("name")` (`colour=True` if it takes a #rrggbb value). Add a case
+to `tests/test_template.py`.
+
+**New token.** Add it to the right section of `tokens.toml`; it is available as
+`{{ section.key }}` straight away. Colour roles must name a palette slot.
+
 Hand-written files that existed before `ds` first overwrote them were saved
 next to them as `*.pre-ds`.
+
+## Architecture
+
+`ds.py` only puts `dskit/` on the import path and calls `dskit.cli.main`.
+Each module states its job in its docstring; `dskit/__init__.py` lists them
+from the bottom layer up.
+
+Design rules that keep it maintainable:
+- **Pure core, thin shell.** Rendering (`tokens`, `template`, `targets`) never
+  writes or runs anything, so any palette can be rendered and tested without
+  switching to it (`load_tokens("moon")`).
+- **Commands return data; `cli` prints it.** `build()` returns a
+  `BuildReport`, `sync()` a `SyncReport`; no module below `cli` prints.
+- **One home per fact.** Paths live in `paths`, colour maths in `color`, and
+  user-tunable values in TOML files (`tokens.toml`, `targets.toml`).
+- **All-or-nothing builds.** Everything is rendered before anything is written.
+
+## Development
+
+```sh
+make test                                 # from the repo root: all suites
+cd design-system
+python3 -m unittest discover -s tests -t . # this suite only
+python3 -m tests.snapshot --update         # after an intended output change
+```
+
+- `tests/test_snapshots.py` renders **every target for every palette** and
+  compares digests with `tests/golden.json`, so a refactor that changes any
+  generated file fails loudly, naming the palette and target. When a change
+  *should* alter output (a template edit, a retuned palette), refresh the
+  snapshots and commit `golden.json` along with the change.
+- The generator snapshots need Pillow (`uv run --with pillow python3 -m
+  unittest ...`); without it they are skipped.
+- Every palette must also pass the WCAG contrast pairs in `dskit/checks.py`.

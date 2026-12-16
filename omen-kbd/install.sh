@@ -20,7 +20,7 @@ if [ "${1-}" = --remove ]; then remove; echo "removed"; exit 0; fi
 
 remove                                   # clean re-install
 mkdir -p "$SRC"
-cp "$HERE"/{omen_kbd.c,Makefile,dkms.conf} "$SRC"/
+cp "$HERE"/driver/{omen_kbd.c,Makefile,dkms.conf} "$SRC"/
 dkms install -m $NAME -v $VER
 echo omen_kbd > /etc/modules-load.d/omen-kbd.conf
 cat > /etc/udev/rules.d/90-omen-kbd.rules <<'RULE'

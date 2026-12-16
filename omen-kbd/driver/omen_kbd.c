@@ -11,6 +11,9 @@
  * Coexists with the in-kernel hp_wmi driver (it only calls the BIOS method,
  * it does not claim WMI events), so performance profiles keep working.
  *
+ * Build: `make` here (against the running kernel); install system-wide with
+ * ../install.sh (DKMS, autoload, udev permissions).
+ *
  * sysfs: /sys/devices/platform/omen-kbd/
  *   zones       rw  "RRGGBB RRGGBB RRGGBB RRGGBB" (one value = all zones)
  *   zone0..3    rw  "RRGGBB"
@@ -127,6 +130,12 @@ out:
 	return rc;
 }
 
+/* Positive firmware return codes are not errnos: report them as -EIO. */
+static int fw_errno(int rc)
+{
+	return rc > 0 ? -EIO : rc;
+}
+
 static int read_table(u8 *table)
 {
 	memset(table, 0, TABLE_SIZE);
@@ -136,6 +145,22 @@ static int read_table(u8 *table)
 static int write_table(u8 *table)
 {
 	return bios_call(FOURZONE_COLOR_SET, table, TABLE_SIZE, 0);
+}
+
+/* read_table() under the lock, as an errno: what every "show" needs. */
+static int read_table_locked(u8 *table)
+{
+	int rc;
+
+	mutex_lock(&kbd_lock);
+	rc = read_table(table);
+	mutex_unlock(&kbd_lock);
+	return fw_errno(rc);
+}
+
+static const u8 *zone_rgb(const u8 *table, int zone)
+{
+	return &table[ZONE_OFFSET + zone * 3];
 }
 
 static int parse_rgb(const char *s, u8 rgb[3])
@@ -171,7 +196,7 @@ static int set_zones(int first, int n, u8 colours[][3])
 		rc = write_table(table);
 	}
 	mutex_unlock(&kbd_lock);
-	return rc > 0 ? -EIO : rc;
+	return fw_errno(rc);
 }
 
 /* ── sysfs ─────────────────────────────────────────────────────────────── */
@@ -181,17 +206,15 @@ static ssize_t zones_show(struct device *dev, struct device_attribute *attr, cha
 	u8 table[TABLE_SIZE];
 	int rc, i, len = 0;
 
-	mutex_lock(&kbd_lock);
-	rc = read_table(table);
-	mutex_unlock(&kbd_lock);
+	rc = read_table_locked(table);
 	if (rc)
-		return rc > 0 ? -EIO : rc;
-	for (i = 0; i < ZONE_COUNT; i++)
-		len += sysfs_emit_at(buf, len, "%02X%02X%02X%c",
-				     table[ZONE_OFFSET + i * 3],
-				     table[ZONE_OFFSET + i * 3 + 1],
-				     table[ZONE_OFFSET + i * 3 + 2],
+		return rc;
+	for (i = 0; i < ZONE_COUNT; i++) {
+		const u8 *c = zone_rgb(table, i);
+
+		len += sysfs_emit_at(buf, len, "%02X%02X%02X%c", c[0], c[1], c[2],
 				     i == ZONE_COUNT - 1 ? '\n' : ' ');
+	}
 	return len;
 }
 
@@ -228,38 +251,44 @@ out:
 }
 static DEVICE_ATTR(zones, 0664, zones_show, zones_store);   /* group-writable: see udev rule */
 
+/* zone0..zone3 share these handlers: the zone number is the last character
+ * of the attribute's name. */
+static int attr_zone(const struct device_attribute *attr)
+{
+	return attr->attr.name[4] - '0';
+}
+
 static ssize_t zone_show(struct device *dev, struct device_attribute *attr, char *buf)
 {
-	int zone = attr->attr.name[4] - '0';
 	u8 table[TABLE_SIZE];
+	const u8 *c;
 	int rc;
 
-	mutex_lock(&kbd_lock);
-	rc = read_table(table);
-	mutex_unlock(&kbd_lock);
+	rc = read_table_locked(table);
 	if (rc)
-		return rc > 0 ? -EIO : rc;
-	return sysfs_emit(buf, "%02X%02X%02X\n", table[ZONE_OFFSET + zone * 3],
-			  table[ZONE_OFFSET + zone * 3 + 1], table[ZONE_OFFSET + zone * 3 + 2]);
+		return rc;
+	c = zone_rgb(table, attr_zone(attr));
+	return sysfs_emit(buf, "%02X%02X%02X\n", c[0], c[1], c[2]);
 }
 
 static ssize_t zone_store(struct device *dev, struct device_attribute *attr,
 			  const char *buf, size_t count)
 {
-	int zone = attr->attr.name[4] - '0';
 	u8 colour[1][3];
 	int rc;
 
 	rc = parse_rgb(skip_spaces(buf), colour[0]);
 	if (!rc)
-		rc = set_zones(zone, 1, colour);
+		rc = set_zones(attr_zone(attr), 1, colour);
 	return rc ? rc : count;
 }
 
-static struct device_attribute dev_attr_zone0 = __ATTR(zone0, 0664, zone_show, zone_store);
-static struct device_attribute dev_attr_zone1 = __ATTR(zone1, 0664, zone_show, zone_store);
-static struct device_attribute dev_attr_zone2 = __ATTR(zone2, 0664, zone_show, zone_store);
-static struct device_attribute dev_attr_zone3 = __ATTR(zone3, 0664, zone_show, zone_store);
+#define ZONE_ATTR(n) \
+	static struct device_attribute dev_attr_zone##n = __ATTR(zone##n, 0664, zone_show, zone_store)
+ZONE_ATTR(0);
+ZONE_ATTR(1);
+ZONE_ATTR(2);
+ZONE_ATTR(3);
 
 static ssize_t brightness_show(struct device *dev, struct device_attribute *attr, char *buf)
 {
@@ -270,7 +299,7 @@ static ssize_t brightness_show(struct device *dev, struct device_attribute *attr
 	rc = bios_call(FOURZONE_BRIGHT_GET, data, 0, 4);
 	mutex_unlock(&kbd_lock);
 	if (rc)
-		return rc > 0 ? -EIO : rc;
+		return fw_errno(rc);
 	return sysfs_emit(buf, "%u\n", data[0]);
 }
 
@@ -286,7 +315,7 @@ static ssize_t brightness_store(struct device *dev, struct device_attribute *att
 	rc = bios_call(FOURZONE_BRIGHT_SET, data, 1, 0);
 	mutex_unlock(&kbd_lock);
 	if (rc)
-		return rc > 0 ? -EIO : rc;
+		return fw_errno(rc);
 	return count;
 }
 static DEVICE_ATTR(brightness, 0664, brightness_show, brightness_store);   /* group-writable: see udev rule */
@@ -296,11 +325,9 @@ static ssize_t table_show(struct device *dev, struct device_attribute *attr, cha
 	u8 table[TABLE_SIZE];
 	int rc, i, len = 0;
 
-	mutex_lock(&kbd_lock);
-	rc = read_table(table);
-	mutex_unlock(&kbd_lock);
+	rc = read_table_locked(table);
 	if (rc)
-		return rc > 0 ? -EIO : rc;
+		return rc;
 	for (i = 0; i < TABLE_SIZE; i++)
 		len += sysfs_emit_at(buf, len, "%02x%c", table[i], (i % 16 == 15) ? '\n' : ' ');
 	return len;
