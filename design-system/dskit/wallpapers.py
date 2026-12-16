@@ -112,9 +112,9 @@ def extract(image: str, name: str | None = None) -> tuple[str, bool]:
 PICK_THEME = """
 window   { location: center; y-offset: 0; width: 1000px; }
 listview { columns: 3; lines: %d; spacing: 8px; flow: horizontal; fixed-height: true; }
-element  { orientation: vertical; padding: 8px; spacing: 6px; }
-element-icon { size: 280px; }
-element-text { horizontal-align: 0.5; }
+element  { orientation: vertical; padding: 8px; spacing: 6px; cursor: pointer; }
+element-icon { size: 280px; cursor: inherit; }
+element-text { horizontal-align: 0.5; cursor: inherit; }
 """
 
 
@@ -134,7 +134,9 @@ def pick() -> str | None:
     rows_shown = min(2, -(-len(items) // 3))            # ceil(n / 3), at most 2
     res = subprocess.run(
         ["rofi", "-dmenu", "-i", "-show-icons", "-p", "wallpaper", "-format", "i",
-         "-a", str(cur), "-selected-row", str(cur), "-theme-str", PICK_THEME % rows_shown],
+         "-a", str(cur), "-selected-row", str(cur), "-theme-str", PICK_THEME % rows_shown,
+         # mouse: hovering highlights, one click picks (rofi's default needs a double-click)
+         "-hover-select", "-me-select-entry", "", "-me-accept-entry", "MousePrimary"],
         input="\n".join(rows), capture_output=True, text=True)
     if res.returncode != 0 or not res.stdout.strip().isdigit():
         return None                                     # cancelled

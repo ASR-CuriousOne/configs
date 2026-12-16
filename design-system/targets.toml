@@ -85,7 +85,13 @@ reload   = "\"{{ meta.root }}/hooks/btop.sh\" {{ shape.term_rounded }}"
 name     = "quickshell"
 template = "quickshell-theme.qml"
 output   = "~/.config/quickshell/Theme.qml"
+# only changes with tokens.toml: then the bar restarts
 reload   = "\"{{ meta.root }}/hooks/quickshell.sh\""
+
+[[target]]
+name     = "quickshell-colors"
+template = "quickshell-colors.json"
+output   = "~/.config/quickshell/theme.json"   # watched by Theme.qml: colours fade, no restart
 
 [[target]]
 name     = "tmux"

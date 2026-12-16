@@ -55,7 +55,7 @@ written unless all of them succeed (an unknown token fails the build).
 |---|---|---|
 | kitty | `~/.config/kitty/ds-theme.conf` (included by kitty.conf) | SIGUSR1 |
 | hyprland | `~/.config/hypr/ds.lua` (required by hyprland.lua) | `hyprctl reload` |
-| quickshell | `~/.config/quickshell/Theme.qml` (QML singleton) | `hooks/quickshell.sh` (restart) |
+| quickshell | `~/.config/quickshell/Theme.qml` (tokens) + `theme.json` (colours) | colours fade in place (the bar watches `theme.json`); `hooks/quickshell.sh` restarts it only when `Theme.qml` changes |
 | rofi | `~/.config/rofi/theme.rasi` | next launch |
 | mako | `~/.config/mako/config` | `makoctl reload` |
 | wlogout | `~/.config/wlogout/style.css` | next launch |

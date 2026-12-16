@@ -177,7 +177,7 @@ local save_folder = "~/Pictures/Hyprshot/"
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + X", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + Q", hl.dsp.exit())
+hl.bind(mainMod .. " + CTRL + SHIFT + Q", hl.dsp.exit()) -- 3 modifiers: hard to hit by accident
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

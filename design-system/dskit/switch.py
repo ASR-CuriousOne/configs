@@ -21,9 +21,12 @@ def set_wallpaper(path: str) -> bool:
 def use(name: str) -> tuple[BuildReport, str | None]:
     """Make `name` active. Returns the build report and the wallpaper set."""
     palettes.set_current(name)
-    report = build()
+    # wallpaper first: awww animates it in the background, so the apps recolour
+    # while the new image grows in instead of before it
     wall = str(load_tokens().get("meta.wallpaper_path") or "")
-    return report, (wall if set_wallpaper(wall) else None)
+    wall_set = set_wallpaper(wall)
+    report = build()
+    return report, (wall if wall_set else None)
 
 
 def neighbour(step: int) -> str:

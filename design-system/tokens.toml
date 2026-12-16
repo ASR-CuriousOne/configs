@@ -105,3 +105,4 @@ nvim_transparent = true   # let the terminal glass show through Neovim
 fast   = "0.15s"
 normal = "0.25s"
 slow   = "0.40s"
+theme  = "1.2s"    # colour fade on a theme switch (bar), alongside the wallpaper

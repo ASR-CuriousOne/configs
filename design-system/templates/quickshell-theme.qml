@@ -1,40 +1,81 @@
 // ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/quickshell-theme.qml
-// Palette: {{ meta.name }}. Change tokens.toml and run `ds` (Quickshell hot-reloads).
+// Design tokens for the bar. Colours are not in this file: they come from
+// theme.json (written by `ds` for the active palette), which is watched, so a
+// theme switch fades the bar to the new colours instead of restarting it.
+// This file only changes when tokens.toml does (then the bar restarts).
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 Singleton {
-    readonly property string paletteName: "{{ meta.name }}"
+    id: root
 
-    // ── colour roles
-    readonly property color bg:           "{{ color.bg }}"
-    readonly property color bgAlt:        "{{ color.bg_alt }}"
-    readonly property color surface:      "{{ color.surface }}"
-    readonly property color surfaceHi:    "{{ color.surface_hi }}"
-    readonly property color border:       "{{ color.border }}"
-    readonly property color borderStrong: "{{ color.border_strong }}"
-    readonly property color fg:           "{{ color.fg }}"
-    readonly property color fgMuted:      "{{ color.fg_muted }}"
-    readonly property color fgFaint:      "{{ color.fg_faint }}"
-    readonly property color fgStrong:     "{{ color.fg_strong }}"
-    readonly property color accent:       "{{ color.accent }}"
-    readonly property color accentSoft:   "{{ color.accent_soft }}"
-    readonly property color accentAlt:    "{{ color.accent_alt }}"
-    readonly property color textOnAccent:     "{{ color.on_accent }}"
-    readonly property color selection:    "{{ color.selection }}"
-    readonly property color info:         "{{ color.info }}"
-    readonly property color success:      "{{ color.success }}"
-    readonly property color warning:      "{{ color.warning }}"
-    readonly property color error:        "{{ color.error }}"
-    readonly property color hint:         "{{ color.hint }}"
+    // ── colours: theme.json, re-read on every change
+    property var c: ({})
+    FileView {
+        path: Quickshell.shellDir + "/theme.json"
+        watchChanges: true
+        blockLoading: true            // first read is synchronous: no grey flash at start
+        onFileChanged: reload()
+        onLoaded: {
+            try { root.c = JSON.parse(text()) }
+            catch (e) { console.warn("Theme: bad theme.json:", e) }
+        }
+    }
+    readonly property int colorFade: {{ motion.theme | ms }}   // ms, matches the wallpaper transition
 
-    // ── composed surfaces
-    readonly property color glassBg:      "{{ color.bg | argb:effect.glass }}"
-    readonly property color barBg:        "{{ color.bg | argb:effect.bar_glass }}"
-    readonly property bool barOutline:    {{ effect.bar_outline }}
-    readonly property color popupBg:      "{{ color.surface | argb:0.97 }}"
-    readonly property color accentLine:   "{{ color.accent | argb:effect.glow }}"
+    readonly property string paletteName: c.paletteName ?? ""
+    readonly property bool barOutline: c.barOutline ?? false
+    property color bg: c.bg ?? "#808080"
+    property color bgAlt: c.bgAlt ?? "#808080"
+    property color surface: c.surface ?? "#808080"
+    property color surfaceHi: c.surfaceHi ?? "#808080"
+    property color border: c.border ?? "#808080"
+    property color borderStrong: c.borderStrong ?? "#808080"
+    property color fg: c.fg ?? "#808080"
+    property color fgMuted: c.fgMuted ?? "#808080"
+    property color fgFaint: c.fgFaint ?? "#808080"
+    property color fgStrong: c.fgStrong ?? "#808080"
+    property color accent: c.accent ?? "#808080"
+    property color accentSoft: c.accentSoft ?? "#808080"
+    property color accentAlt: c.accentAlt ?? "#808080"
+    property color textOnAccent: c.textOnAccent ?? "#808080"
+    property color selection: c.selection ?? "#808080"
+    property color info: c.info ?? "#808080"
+    property color success: c.success ?? "#808080"
+    property color warning: c.warning ?? "#808080"
+    property color error: c.error ?? "#808080"
+    property color hint: c.hint ?? "#808080"
+    property color glassBg: c.glassBg ?? "#808080"
+    property color barBg: c.barBg ?? "#808080"
+    property color popupBg: c.popupBg ?? "#808080"
+    property color accentLine: c.accentLine ?? "#808080"
+
+    Behavior on bg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on bgAlt { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on surface { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on surfaceHi { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on border { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on borderStrong { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fgMuted { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fgFaint { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fgStrong { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accent { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accentSoft { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accentAlt { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on textOnAccent { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on selection { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on info { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on success { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on warning { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on error { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on hint { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on glassBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on barBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on popupBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accentLine { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
 
     // ── shape
     readonly property int radiusSm: {{ shape.radius_sm }}
