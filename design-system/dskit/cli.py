@@ -134,6 +134,16 @@ def cmd_extract(args) -> int:
     return 0
 
 
+def cmd_rename(args) -> int:
+    r = wallpapers.rename(args.old, args.new)
+    print(f"  ✓ palette {r.old} -> {r.new}")
+    if r.image:
+        print(f"  ✓ wallpapers/{r.image[0]} -> wallpapers/{r.image[1]}")
+    if r.was_current:                      # generated files carry the palette name
+        print_build(build())
+    return 0
+
+
 # ── parser ───────────────────────────────────────────────────────────────────
 DESCRIPTION = """\
 desktop design system: render app configs from tokens.toml + a palette.
@@ -169,6 +179,9 @@ def parser() -> argparse.ArgumentParser:
     y = add("sync", cmd_sync, "generate palettes for new images in wallpapers/")
     y.add_argument("--force", action="store_true",
                    help="regenerate generated palettes too (hand-made ones are never touched)")
+    r = add("rename", cmd_rename, "rename a palette (and its wallpaper file)")
+    r.add_argument("old")
+    r.add_argument("new", help="lowercase letters, digits and '-'")
     e = add("extract", cmd_extract, "copy an image into wallpapers/ and generate its palette")
     e.add_argument("image")
     e.add_argument("name", nargs="?", help="palette name (default: from the file name)")

@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import DSError, palettes
-from .paths import ENTRY, IMAGE_EXT, PALETTES, ROOT, THUMBS, WALLPAPERS
+from .paths import ENTRY, IMAGE_EXT, PALETTES, ROOT, THUMBS, TOKENS_FILE, WALLPAPERS
 
 
 def ensure_pillow() -> None:
@@ -141,3 +141,51 @@ def pick() -> str | None:
     if res.returncode != 0 or not res.stdout.strip().isdigit():
         return None                                     # cancelled
     return names[int(res.stdout.strip())]
+
+
+@dataclass
+class RenameReport:
+    old: str
+    new: str
+    image: tuple[str, str] | None = None      # (old file, new file) if the image was renamed
+    was_current: bool = False
+
+
+def rename(old: str, new: str) -> RenameReport:
+    """Rename palette `old` to `new`: its .toml, its [meta] name and (if it
+    lives in wallpapers/) its image, so palette and wallpaper stay paired.
+    The active palette and tokens.toml's default follow the rename."""
+    pal = palettes.get(old)
+    if slug(new) != new:
+        raise DSError(f"'{new}' isn't a valid name: use lowercase letters, digits and '-' "
+                      f"(e.g. {slug(new)})")
+    if palettes.exists(new):
+        raise DSError(f"a palette called '{new}' already exists")
+    src = PALETTES / f"{old}.toml"
+    text = src.read_text()
+    text, n = re.subn(r'^(name\s*=\s*)"[^"]*"', rf'\g<1>"{new}"', text, count=1, flags=re.M)
+    if n != 1:
+        raise DSError(f"{src.name}: no name = \"...\" line in [meta]")
+    report = RenameReport(old, new, was_current=palettes.current() == old)
+
+    img = pal.wallpaper
+    if img and img.exists() and img.parent.resolve() == WALLPAPERS.resolve():
+        target = WALLPAPERS / f"{new}{img.suffix.lower()}"
+        if target.exists():
+            raise DSError(f"wallpapers/{target.name} already exists")
+        img.rename(target)
+        # the wallpaper reference and the header/description that name the file
+        text = re.sub(r'^(wallpaper\s*=\s*)"[^"]*"',
+                      rf'\g<1>"{os.path.relpath(target, ROOT)}"', text, count=1, flags=re.M)
+        text = text.replace(img.name, target.name)
+        report.image = (img.name, target.name)
+
+    (PALETTES / f"{new}.toml").write_text(text)
+    src.unlink()
+    if report.was_current:
+        palettes.set_current(new)
+    tokens = TOKENS_FILE.read_text()
+    if re.search(rf'^palette\s*=\s*"{re.escape(old)}"', tokens, flags=re.M):
+        TOKENS_FILE.write_text(re.sub(rf'^(palette\s*=\s*)"{re.escape(old)}"',
+                                      rf'\g<1>"{new}"', tokens, count=1, flags=re.M))
+    return report

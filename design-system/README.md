@@ -15,6 +15,7 @@ regenerated and running apps reload live.
 | `ds use <palette>` | switch palette (and wallpaper), then build |
 | `ds sync [--force]` | generate palettes for new images in `wallpapers/` |
 | `ds extract <image> [name]` | copy one image into `wallpapers/` and generate its palette |
+| `ds rename <old> <new>` | rename a palette and its wallpaper file (the active palette follows) |
 | `ds pick` | rofi thumbnail picker (`SUPER + W`) |
 | `ds next` / `ds prev` | cycle wallpapers/palettes |
 | `ds --help`, `ds <command> --help` | usage |
