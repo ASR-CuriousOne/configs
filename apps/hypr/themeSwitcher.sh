@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-#  Set the wallpaper with awww: a circle grows from the mouse pointer
-#  (1.5 s, ease-out, at the monitor's refresh rate).
+#  Set the wallpaper with awww, using a random transition each time (circle
+#  from the pointer, shrinking circle, wipe or wave at a random angle);
+#  1.5 s, ease-out, at the monitor's refresh rate.
 #
 #  Usage: themeSwitcher.sh [image]
 #    - with an argument: show that image
@@ -45,9 +46,17 @@ PY
 )
 fi
 
+# random transition; the angle is only used by wipe/wave, the position by grow/outer
+TRANSITIONS=(grow outer wipe wave)
+TYPE=${TRANSITIONS[RANDOM % ${#TRANSITIONS[@]}]}
+ANGLE=$(( RANDOM % 360 ))
+[ "$TYPE" = outer ] && POS=center      # shrinking toward the pointer looks odd
+
 awww img "$WALLPAPER" \
-    --transition-type grow \
+    --transition-type "$TYPE" \
     --transition-pos "$POS" \
+    --transition-angle "$ANGLE" \
+    --transition-wave 30,30 \
     --transition-duration 1.5 \
     --transition-fps "$FPS" \
     --transition-bezier .22,1,.36,1
