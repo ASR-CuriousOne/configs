@@ -129,3 +129,27 @@ output   = "~/.local/share/color-schemes/DesignSystem.colors"
 # KDE apps read colours from kdeglobals: the hook copies the scheme into it
 always_reload = true
 reload   = "python3 \"{{ meta.root }}/hooks/kde.py\" \"$HOME/.local/share/color-schemes/DesignSystem.colors\""
+
+# Zen Browser: generated here, then hooks/zen.py copies each file into the Zen
+# profile in use (its folder name is random). userChrome = the interface,
+# userContent = browser pages + scrollbars, user.js = settings (next start).
+[[target]]
+name     = "zen-chrome"
+template = "zen-userChrome.css"
+output   = "~/.local/share/ds/zen/userChrome.css"
+always_reload = true
+reload   = "python3 \"{{ meta.root }}/hooks/zen.py\" \"$HOME/.local/share/ds/zen/userChrome.css\""
+
+[[target]]
+name     = "zen-content"
+template = "zen-userContent.css"
+output   = "~/.local/share/ds/zen/userContent.css"
+always_reload = true
+reload   = "python3 \"{{ meta.root }}/hooks/zen.py\" \"$HOME/.local/share/ds/zen/userContent.css\""
+
+[[target]]
+name     = "zen-prefs"
+template = "zen-user.js"
+output   = "~/.local/share/ds/zen/user.js"
+always_reload = true
+reload   = "python3 \"{{ meta.root }}/hooks/zen.py\" \"$HOME/.local/share/ds/zen/user.js\""

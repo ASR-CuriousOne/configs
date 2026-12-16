@@ -1,0 +1,106 @@
+/* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/zen-userChrome.css
+ * Palette: {{ meta.name }}. Zen Browser interface: sidebar, toolbar, url bar,
+ * menus. Zen tints its UI from the workspace gradient; these user-sheet
+ * !important values win over it, so the browser follows the design system
+ * instead. hooks/zen.py copies this into the profile's chrome/ folder; Zen
+ * applies changes while open. Zen's own variables are kept, only re-pointed. */
+
+/* the window background (Zen sets it inline on these two elements) */
+:root,
+#zen-browser-background,
+#zen-toolbar-background {
+  --zen-main-browser-background: {{ color.bg }} !important;
+  --zen-main-browser-background-toolbar: {{ color.bg }} !important;
+}
+
+:root {
+  --toolbar-color-scheme: dark !important;
+  color-scheme: dark !important;
+
+  /* Zen's colour roles -> design roles */
+  --zen-primary-color: {{ color.accent }} !important;
+  --zen-branding-bg: {{ color.bg }} !important;
+  --zen-branding-dark: {{ color.bg }} !important;
+  --zen-colors-primary: {{ color.selection }} !important;
+  --zen-colors-secondary: {{ color.surface_hi }} !important;
+  --zen-colors-tertiary: {{ color.bg_alt }} !important;
+  --zen-colors-hover-bg: {{ color.surface }} !important;
+  --zen-colors-primary-foreground: {{ color.fg_strong }} !important;
+  --zen-colors-border: {{ color.border }} !important;
+  --zen-colors-border-contrast: {{ color.border }} !important;
+  --zen-colors-input-bg: {{ color.surface }} !important;
+  --zen-dialog-background: {{ color.surface }} !important;
+  --zen-dialog-border-color: {{ color.border_strong }} !important;
+  --zen-urlbar-background: {{ color.surface }} !important;
+  --zen-urlbar-background-base: {{ color.surface }} !important;
+
+  --toolbox-textcolor: {{ color.fg }} !important;
+  --toolbox-textcolor-inactive: {{ color.fg_muted }} !important;
+  --toolbar-color: {{ color.fg }} !important;
+  --toolbar-field-color: {{ color.fg }} !important;
+  --toolbar-field-background-color: {{ color.surface }} !important;
+  --toolbar-field-focus-background-color: {{ color.surface }} !important;
+  --toolbar-field-focus-border-color: {{ color.accent }} !important;
+  --focus-outline-color: {{ color.accent }} !important;
+
+  --arrowpanel-background: {{ color.surface }} !important;
+  --arrowpanel-color: {{ color.fg }} !important;
+  --arrowpanel-border-color: {{ color.border_strong }} !important;
+  --panel-separator-color: {{ color.border }} !important;
+  --button-hover-bgcolor: {{ color.surface_hi }} !important;
+  --urlbarView-highlight-background: {{ color.selection }} !important;
+  --urlbarView-highlight-color: {{ color.fg_strong }} !important;
+  --tab-background-color-selected: {{ color.surface_hi }} !important;
+
+  /* shape: the same sharp corners as the rest of the desktop */
+  --zen-border-radius: {{ shape.radius_md }}px !important;
+  --zen-native-inner-radius: {{ shape.radius_lg }}px !important;
+  --tab-border-radius: {{ shape.radius_md }}px !important;
+  --toolbarbutton-border-radius: {{ shape.radius_sm }}px !important;
+  --arrowpanel-border-radius: {{ shape.radius_lg }}px !important;
+
+  /* flat colours: no gradient grain */
+  --zen-grain-alpha: 0 !important;
+}
+
+/* tabs: raised surface when selected, accent bar like the bar's workspaces */
+.tabbrowser-tab:hover .tab-background {
+  background: {{ color.surface }} !important;
+}
+.tabbrowser-tab[selected] .tab-background {
+  background: {{ color.surface_hi }} !important;
+  box-shadow: inset 2px 0 0 {{ color.accent }} !important;
+}
+.tabbrowser-tab[selected] .tab-label { color: {{ color.fg_strong }} !important; }
+
+/* the page card: hairline border instead of a drop shadow */
+#tabbrowser-tabbox .browserStack,
+.browserSidebarContainer {
+  box-shadow: 0 0 0 {{ shape.hairline }}px {{ color.border }} !important;
+}
+
+/* url bar and its results */
+#urlbar[focused] #urlbar-background,
+#urlbar[open] #urlbar-background {
+  background: {{ color.surface }} !important;
+  outline: {{ shape.hairline }}px solid {{ color.accent }} !important;
+}
+
+/* menus and popups */
+menupopup, panel {
+  --panel-background: {{ color.surface }} !important;
+  --panel-color: {{ color.fg }} !important;
+  --panel-border-color: {{ color.border_strong }} !important;
+  --panel-border-radius: {{ shape.radius_lg }}px !important;
+}
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+  background-color: {{ color.selection }} !important;
+  color: {{ color.fg_strong }} !important;
+}
+
+/* interface font */
+#navigator-toolbox, #urlbar, menupopup, panel, .tab-label {
+  font-family: "{{ font.ui }}" !important;
+}
+
+::selection { background-color: {{ color.selection }}; color: {{ color.fg_strong }}; }

@@ -109,6 +109,7 @@ scroll on volume for ±1%.
 | btop | — (btop owns `btop.conf`) | `themes/ds.theme` + 3 patched options |
 | bash | `apps/bash/bashrc` | `~/.config/bash/ds-theme.sh` (prompt + ble.sh) |
 | yazi | — | `~/.config/yazi/theme.toml` |
+| Zen Browser | — | interface + browser pages via `userChrome.css`/`userContent.css`, settings via `user.js` (copied into the active profile). Websites only get their dark mode. |
 | Dolphin / Qt apps | — | `~/.config/qt6ct/` (palette, font, style) + KDE colours in `kdeglobals`/`dolphinrc` |
 | keyboard | `omen-kbd/led-colors.toml` | zone colours written to the driver |
 

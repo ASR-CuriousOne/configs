@@ -1,0 +1,76 @@
+/* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/zen-userContent.css
+ * Palette: {{ meta.name }}. Pages drawn by the browser itself (new tab, about:
+ * pages, reader view), plus scrollbars and selection on every site. Websites
+ * keep their own colours: user.js asks them for their dark variant. */
+
+/* every page: scrollbar and text selection (sites can still override) */
+:root {
+  scrollbar-color: {{ color.border_strong }} transparent;
+}
+::selection {
+  background-color: {{ color.selection }};
+  color: {{ color.fg_strong }};
+}
+
+/* browser pages: settings, new tab, about:addons, about:config, … */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: {{ color.bg }} !important;
+    --in-content-page-color: {{ color.fg }} !important;
+    --in-content-text-color: {{ color.fg }} !important;
+    --in-content-deemphasized-text: {{ color.fg_muted }} !important;
+    --in-content-box-background: {{ color.surface }} !important;
+    --in-content-box-border-color: {{ color.border }} !important;
+    --in-content-border-color: {{ color.border }} !important;
+    --in-content-item-hover: {{ color.surface_hi }} !important;
+    --in-content-item-selected: {{ color.selection }} !important;
+    --in-content-primary-button-background: {{ color.accent }} !important;
+    --in-content-primary-button-background-hover: {{ color.accent_soft }} !important;
+    --in-content-primary-button-text-color: {{ color.on_accent }} !important;
+    --in-content-focus-outline-color: {{ color.accent }} !important;
+    --in-content-link-color: {{ color.accent_soft }} !important;
+    --color-accent-primary: {{ color.accent }} !important;
+    --color-accent-primary-hover: {{ color.accent_soft }} !important;
+    --border-radius-small: {{ shape.radius_sm }}px !important;
+    --border-radius-medium: {{ shape.radius_md }}px !important;
+    --border-radius-large: {{ shape.radius_lg }}px !important;
+    /* newer Firefox design tokens (same roles) */
+    --background-color-canvas: {{ color.bg }} !important;
+    --background-color-box: {{ color.surface }} !important;
+    --background-color-box-info: {{ color.surface_hi }} !important;
+    --border-color: {{ color.border }} !important;
+    --border-color-card: {{ color.border }} !important;
+    --border-color-interactive: {{ color.border_strong }} !important;
+    --text-color: {{ color.fg }} !important;
+    --text-color-deemphasized: {{ color.fg_muted }} !important;
+    --link-color: {{ color.accent_soft }} !important;
+    --button-background-color: {{ color.surface }} !important;
+    --button-background-color-hover: {{ color.surface_hi }} !important;
+    --button-background-color-primary: {{ color.accent }} !important;
+    --button-text-color-primary: {{ color.on_accent }} !important;
+    --focus-outline-color: {{ color.accent }} !important;
+    --newtab-background-color: {{ color.bg }} !important;
+    --newtab-background-color-secondary: {{ color.surface }} !important;
+    --newtab-text-primary-color: {{ color.fg }} !important;
+  }
+}
+
+/* reader view: the terminal's colours and fonts */
+@-moz-document url-prefix("about:reader") {
+  :root, body {
+    --main-background: {{ color.bg }} !important;
+    --main-foreground: {{ color.fg }} !important;
+    --link-foreground: {{ color.accent_soft }} !important;
+    --visited-link-foreground: {{ syntax.builtin }} !important;
+    --toolbar-bgcolor: {{ color.bg_alt }} !important;
+    --toolbar-border: {{ color.border }} !important;
+    --popup-bgcolor: {{ color.surface }} !important;
+    --popup-border: {{ color.border_strong }} !important;
+    background-color: {{ color.bg }} !important;
+    color: {{ color.fg }} !important;
+  }
+  .moz-reader-content pre, .moz-reader-content code {
+    font-family: "{{ font.mono }}" !important;
+    background: {{ color.bg_alt }} !important;
+  }
+}
