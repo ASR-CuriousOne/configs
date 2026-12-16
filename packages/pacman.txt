@@ -4,6 +4,7 @@
 # compositor & desktop shell
 hyprland
 quickshell          # top bar (~/.config/quickshell)
+cava                # audio visualizer in the bar (hidden without it)
 awww                # wallpaper daemon
 rofi                # launcher
 mako                # notifications

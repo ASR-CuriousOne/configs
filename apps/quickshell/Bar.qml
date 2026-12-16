@@ -26,6 +26,7 @@ PanelWindow {
             anchors { left: parent.left; leftMargin: Theme.xs; verticalCenter: parent.verticalCenter }
             spacing: Theme.xs
             Clock {}
+            Media {}
         }
 
         Workspaces { anchors.centerIn: parent }
@@ -33,6 +34,7 @@ PanelWindow {
         Row {
             anchors { right: parent.right; rightMargin: Theme.xs; verticalCenter: parent.verticalCenter }
             spacing: Theme.xs
+            SysStats {}
             Gamma {}
             Volume {}
             BluetoothStatus {}
