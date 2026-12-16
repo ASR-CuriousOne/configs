@@ -82,6 +82,22 @@ ds show       # colour swatches in the terminal
 ds use NAME   # switch palette (and its wallpaper)
 ```
 
+### Wallpapers → themes
+
+Every image in `design-system/wallpapers/` has its own palette, so switching
+wallpaper switches the whole theme.
+
+```sh
+cp ~/Pictures/new.jpg ~/.config/design-system/wallpapers/
+ds sync       # generate palettes for any new images
+ds pick       # thumbnail picker (also SUPER + W)
+ds next/prev  # cycle
+```
+
+Generated palettes keep fuji's contrast levels and take only their hues from
+the image. Hand-tune one by editing its `palettes/*.toml` and removing
+`generated = true`; after that, sync won't overwrite it.
+
 Full details are in [`design-system/README.md`](design-system/README.md).
 
 ## Keybindings (Hyprland)
@@ -97,6 +113,7 @@ Full details are in [`design-system/README.md`](design-system/README.md).
 | `SUPER + 1…0` | workspace · `+ SHIFT` move window there |
 | `SUPER + arrows` | move window |
 | `SUPER + Escape` | power menu (wlogout) |
+| `SUPER + W` | pick a wallpaper (switches the whole theme) |
 | `SUPER + SHIFT + W` | restart the bar |
 | `SUPER + SHIFT + C` | colour picker |
 | `PRINT` / `SUPER + PRINT` / `SUPER + SHIFT + PRINT` | screenshot: screen / window / region |

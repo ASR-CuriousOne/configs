@@ -11,6 +11,7 @@ templates/         one template per app, using {{ token }} placeholders
 targets.toml       template → output path → reload command (enable/disable apps)
 hooks/             reload scripts too long to inline in targets.toml
 ds.py              the renderer; installed as `ds` (~/.local/bin/ds)
+palette_gen.py     wallpaper → palette generator (used by `ds sync` / `extract`)
 ```
 
 ## Commands
@@ -23,6 +24,13 @@ ds.py              the renderer; installed as `ds` (~/.local/bin/ds)
 | `ds show` | print every role as a colour swatch |
 | `ds list` | palettes and targets |
 | `ds use <palette>` | switch palette (and wallpaper), then build |
+| `ds sync [--force]` | generate palettes for new images in `wallpapers/` |
+| `ds extract <image> [name]` | copy one image into `wallpapers/` and generate its palette |
+| `ds pick` | rofi thumbnail picker (`SUPER + W`) |
+| `ds next` / `ds prev` | cycle wallpapers/palettes |
+
+The active palette is stored per machine in `~/.local/state/ds/palette`;
+`palette` in `tokens.toml` is only the default for a fresh install.
 
 A build is **all-or-nothing**: every template is rendered first, and nothing is
 written unless all of them succeed (an unknown token fails the build).
@@ -83,10 +91,31 @@ written unless all of them succeed (an unknown token fails the build).
 Alpha arguments can be numbers or token names. Also available:
 `meta.name`, `meta.root` (this directory), `meta.wallpaper_path` (absolute).
 
+## Generated palettes
+
+`palette_gen.py` turns an image into a palette:
+
+1. A chroma-weighted hue histogram finds the image's most vivid dominant hue
+   (`accent`) and a clearly different second one (`accent2`).
+2. The neutrals (backgrounds, surfaces, text) are tinted toward the hue of the
+   image's dark pixels.
+3. Lightness and chroma come from the hand-tuned fuji palette, so only hues
+   vary and contrast stays the same. Every colour is then checked against the
+   background, and its lightness is raised until it reaches its target.
+4. Red/green/blue… slots snap to an accent when close, else lean toward it.
+
+All maths is in OKLCH (perceptual). Pillow is required; if it is missing, `ds`
+re-runs itself through `uv` with Pillow provided automatically.
+
+### Palette slots
+Every palette defines: neutrals `base … bright`, `accent`, `accent_light`,
+`accent_deep`, `accent2`, `accent2_light`, and hue slots `red(_light)`, `orange`,
+`yellow`, `green`, `cyan(_light)`, `blue(_light)`, `purple(_light)`, plus `[ansi]`.
+
 ## Recipes
 
-**New palette.** Copy `palettes/fuji.toml`, keep the keys, change the hexes, drop
-the wallpaper in `wallpapers/`, then `ds use <name>`. Run `ds check` for contrast.
+**New palette.** Drop an image in `wallpapers/` and run `ds sync`, or copy
+`palettes/fuji.toml` and hand-pick the hexes. Run `ds check` for contrast.
 
 **New app.** Add `templates/<app>.<ext>`, add a `[[target]]` to `targets.toml`.
 If the app's config also has hand-written settings, either have it include the

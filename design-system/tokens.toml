@@ -4,6 +4,8 @@
 #  Colour values are palette keys (see palettes/<name>.toml) or literal "#rrggbb".
 # ─────────────────────────────────────────────────────────────────────────────
 
+# Default palette for a fresh machine. `ds use` / `ds pick` remember your choice
+# per machine in ~/.local/state/ds/palette (so switching never dirties git).
 palette = "fuji"
 
 # ── Colour roles ─────────────────────────────────────────────────────────────
@@ -20,35 +22,35 @@ fg            = "text"       # body text
 fg_muted      = "subtext"    # secondary text
 fg_faint      = "overlay1"   # line numbers, placeholders, disabled
 fg_strong     = "bright"     # emphasis, headings on dark
-accent        = "teal"       # primary: focus, active, selection markers
-accent_soft   = "teal_light" # primary text on dark (bar labels)
-accent_alt    = "orange"     # secondary: active workspace, insert mode, matches
+accent        = "accent"     # primary: focus, active, selection markers
+accent_soft   = "accent_light" # primary text on dark (bar labels)
+accent_alt    = "accent2"    # secondary: active workspace, insert mode, matches
 on_accent     = "base"       # text drawn on top of accent fills
-selection     = "teal_deep"  # selected-text / selected-row background
+selection     = "accent_deep" # selected-text / selected-row background
 info          = "blue"
-success       = "mint"
-warning       = "amber"
+success       = "green"
+warning       = "yellow"
 error         = "red"
 hint          = "cyan"
 
 # ── Syntax roles (Neovim, and anything else that highlights code) ────────────
 [syntax]
 comment   = "comment"
-keyword   = "teal"
-func      = "sky"
-string    = "amber"
+keyword   = "accent"
+func      = "blue_light"
+string    = "yellow"
 number    = "orange"
 constant  = "orange"
 type      = "cyan"
-builtin   = "rose"
-property  = "teal_light"
-parameter = "pink"
+builtin   = "purple"
+property  = "accent_light"
+parameter = "purple_light"
 operator  = "subtext"
 punct     = "subtext"
 namespace = "blue"
-tag       = "teal"
+tag       = "accent"
 attribute = "orange"
-special   = "pink"
+special   = "purple_light"
 
 # ── Shape ────────────────────────────────────────────────────────────────────
 # Sharp system: corners are only *softened*, never rounded. Rule of thumb:

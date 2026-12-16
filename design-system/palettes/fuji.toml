@@ -1,5 +1,8 @@
-# Palette: raw colours only. Every palette must define the same keys so the
-# semantic roles in tokens.toml resolve for any palette.
+# ─────────────────────────────────────────────────────────────────────────────
+#  Palette: raw colours only (hand-tuned).
+#  Every palette defines the same slots, so the roles in tokens.toml work with
+#  any of them. Generated palettes (`ds sync`) follow this exact layout.
+# ─────────────────────────────────────────────────────────────────────────────
 
 [meta]
 name        = "fuji"
@@ -8,7 +11,7 @@ variant     = "dark"
 wallpaper   = "wallpapers/fuji.jpg"   # relative to the design-system dir, or absolute/~ path
 
 [palette]
-# neutrals, darkest -> lightest
+# neutrals, darkest -> lightest (tinted toward the wallpaper's base hue)
 base     = "#05080e"
 mantle   = "#0a1119"
 surface0 = "#0f1a24"
@@ -21,36 +24,41 @@ subtext  = "#8fa3a8"
 text     = "#c4cfcf"
 bright   = "#e3dccf"
 
-# hues pulled from the wallpaper
-teal       = "#54acaf"
-teal_light = "#9fcfcf"
-teal_deep  = "#1a465a"
-cyan       = "#5fc4cf"
-mint       = "#7cc9c4"
-blue       = "#3d8fbf"
-sky        = "#6db8e0"
-orange     = "#e8944f"
-amber      = "#f3b979"
-red        = "#d9573f"
-coral      = "#ef7a5c"
-rose       = "#b77b8f"
-pink       = "#d39bb0"
+# the wallpaper's two signature colours
+accent        = "#54acaf"   # teal livery
+accent_light  = "#9fcfcf"
+accent_deep   = "#1a465a"
+accent2       = "#e8944f"   # orange pit lights
+accent2_light = "#f3b979"
 
-# 16-colour terminal set (palette keys or literal hex)
+# hue slots for syntax, status and ANSI (harmonised with the accents)
+red          = "#d9573f"
+red_light    = "#ef7a5c"
+orange       = "#e8944f"
+yellow       = "#f3b979"
+green        = "#7cc9c4"
+cyan         = "#5fc4cf"
+cyan_light   = "#92e0e6"
+blue         = "#3d8fbf"
+blue_light   = "#6db8e0"
+purple       = "#b77b8f"
+purple_light = "#d39bb0"
+
+# 16-colour terminal set (palette slots or literal hex)
 [ansi]
 color0  = "surface0"
 color1  = "red"
-color2  = "teal"
+color2  = "accent"
 color3  = "orange"
 color4  = "blue"
-color5  = "rose"
+color5  = "purple"
 color6  = "cyan"
 color7  = "#b8c4c4"
 color8  = "overlay0"
-color9  = "coral"
-color10 = "mint"
-color11 = "amber"
-color12 = "sky"
-color13 = "pink"
-color14 = "#92e0e6"
+color9  = "red_light"
+color10 = "green"
+color11 = "yellow"
+color12 = "blue_light"
+color13 = "purple_light"
+color14 = "cyan_light"
 color15 = "bright"

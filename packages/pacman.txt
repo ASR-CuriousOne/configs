@@ -35,6 +35,7 @@ bob                 # Neovim version manager (provides nvim)
 thunar
 git
 python              # >= 3.11, runs the design system (`ds`)
+python-pillow       # `ds sync` / `ds extract`: palettes from wallpapers
 
 # fonts
 ttf-jetbrains-mono-nerd

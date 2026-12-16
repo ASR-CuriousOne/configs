@@ -7,6 +7,14 @@
   ds show            print the resolved palette/roles as terminal swatches
   ds list            list palettes and targets
   ds use <palette>   switch palette (and its wallpaper), then build
+
+Wallpapers (each image in wallpapers/ has a palette; switching one switches both):
+  ds sync [--force]  make palettes for new images in wallpapers/ (--force:
+                     regenerate generated ones too; hand-made ones are never touched)
+  ds extract <image> [name]
+                     add one image (copied into wallpapers/) and generate its palette
+  ds pick            choose a wallpaper from a rofi thumbnail grid (SUPER + W)
+  ds next | prev     cycle through wallpapers/palettes
 """
 from __future__ import annotations
 
@@ -19,6 +27,12 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+WALLS = ROOT / "wallpapers"
+THUMBS = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ds" / "thumbs"
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
+# The active palette is per-machine state (not tracked in git); tokens.toml's
+# `palette` is only the default for machines that never ran `ds use`.
+STATE = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "ds" / "palette"
 MARK = "ds:generated"
 TAG = re.compile(r"\{\{\s*([\w.]+)\s*(?:\|\s*(\w+)(?::([\w.\-]+))?)?\s*\}\}")
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -31,7 +45,7 @@ class DSError(Exception):
 # ── token loading ────────────────────────────────────────────────────────────
 def load_tokens() -> dict:
     tokens = tomllib.loads((ROOT / "tokens.toml").read_text())
-    pname = tokens.get("palette")
+    pname = current_palette()
     ppath = ROOT / "palettes" / f"{pname}.toml"
     if not ppath.exists():
         raise DSError(f"palette '{pname}' not found at {ppath}")
@@ -255,11 +269,39 @@ def show() -> int:
     return 0
 
 
-def list_all() -> int:
-    cur = tomllib.loads((ROOT / "tokens.toml").read_text()).get("palette")
-    print("palettes:")
+def current_palette() -> str:
+    """Active palette: the per-machine state file, else tokens.toml's default."""
+    if STATE.exists():
+        name = STATE.read_text().strip()
+        if (ROOT / "palettes" / f"{name}.toml").exists():
+            return name
+    return tomllib.loads((ROOT / "tokens.toml").read_text()).get("palette", "")
+
+
+def palettes() -> list[dict]:
+    """Every palette with its resolved wallpaper path (or None)."""
+    out = []
     for p in sorted((ROOT / "palettes").glob("*.toml")):
-        print(f"  {'●' if p.stem == cur else '○'} {p.stem}")
+        meta = tomllib.loads(p.read_text()).get("meta", {})
+        wall = meta.get("wallpaper")
+        wp = None
+        if wall:
+            wp = Path(os.path.expanduser(wall))
+            wp = (wp if wp.is_absolute() else ROOT / wp).resolve()
+        out.append({"name": p.stem, "path": p, "meta": meta, "wallpaper": wp,
+                    "generated": bool(meta.get("generated"))})
+    return out
+
+
+def list_all() -> int:
+    cur = current_palette()
+    print("palettes:")
+    for p in palettes():
+        wall = p["wallpaper"].name if p["wallpaper"] else "—"
+        if p["wallpaper"] and not p["wallpaper"].exists():
+            wall += " (missing!)"
+        kind = "generated" if p["generated"] else "hand-made"
+        print(f"  {'●' if p['name'] == cur else '○'} {p['name']:<20} {kind:<10} {wall}")
     print("targets:")
     for t in tomllib.loads((ROOT / "targets.toml").read_text())["target"]:
         state = "on " if t.get("enabled", True) else "off"
@@ -270,11 +312,9 @@ def list_all() -> int:
 def use(name: str) -> int:
     if not (ROOT / "palettes" / f"{name}.toml").exists():
         raise DSError(f"no palette palettes/{name}.toml")
-    p = ROOT / "tokens.toml"
-    text, n = re.subn(r'^palette\s*=\s*".*"', f'palette = "{name}"', p.read_text(), count=1, flags=re.M)
-    if not n:
-        raise DSError("could not find `palette = \"...\"` line in tokens.toml")
-    p.write_text(text)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(name + "\n")
+    print(f"palette → {name}")
     build()
     wall = load_tokens().get("meta.wallpaper_path")
     switcher = Path.home() / ".config/hypr/themeSwitcher.sh"
@@ -282,6 +322,133 @@ def use(name: str) -> int:
         subprocess.run([str(switcher), wall], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(f"  ⟳ wallpaper -> {wall}")
     return 0
+
+
+# ── wallpapers → palettes ────────────────────────────────────────────────────
+def need_pillow() -> None:
+    """Pillow is only needed for image analysis. If it isn't installed, re-run
+    this command through `uv` with Pillow provided on the fly."""
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        if os.environ.get("DS_UV") != "1" and shutil.which("uv"):
+            os.execvpe("uv", ["uv", "run", "-q", "--with", "pillow", "python3",
+                              str(ROOT / "ds.py"), *sys.argv[1:]], {**os.environ, "DS_UV": "1"})
+        raise DSError("image analysis needs Pillow: sudo pacman -S python-pillow")
+
+
+def slug(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s or "wallpaper"
+
+
+def thumb_for(image: Path) -> Path:
+    return THUMBS / f"{slug(image.stem)}-{int(image.stat().st_mtime)}.png"
+
+
+def make_palette(image: Path, name: str) -> None:
+    sys.path.insert(0, str(ROOT))
+    import palette_gen
+    ref = os.path.relpath(image, ROOT) if image.is_relative_to(ROOT) else str(image)
+    (ROOT / "palettes" / f"{name}.toml").write_text(palette_gen.generate(image, name, ref))
+    palette_gen.thumbnail(image, thumb_for(image))
+
+
+def sync(force: bool = False) -> int:
+    need_pillow()
+    WALLS.mkdir(exist_ok=True)
+    pals = palettes()
+    owners = {p["wallpaper"]: p for p in pals if p["wallpaper"]}
+    taken = {p["name"] for p in pals}
+    made = 0
+    for img in sorted(f for f in WALLS.iterdir() if f.suffix.lower() in IMAGE_EXT):
+        img = img.resolve()
+        owner = owners.get(img)
+        if owner and not (force and owner["generated"]):
+            print(f"  · {img.name:<28} -> {owner['name']}")
+            if not thumb_for(img).exists():
+                sys.path.insert(0, str(ROOT))
+                import palette_gen
+                palette_gen.thumbnail(img, thumb_for(img))
+            continue
+        name = owner["name"] if owner else slug(img.stem)
+        if not owner:
+            base, n = name, 2
+            while name in taken:
+                name, n = f"{base}-{n}", n + 1
+            taken.add(name)
+        make_palette(img, name)
+        made += 1
+        print(f"  ✓ {img.name:<28} -> {name}  {'(regenerated)' if owner else '(new)'}")
+    for p in pals:
+        if p["wallpaper"] and not p["wallpaper"].exists():
+            print(f"  ! palette {p['name']}: wallpaper {p['wallpaper']} is missing")
+    print(f"{made} palette(s) written" if made else "everything already has a palette")
+    return 0
+
+
+def extract(image: str, name: str | None = None) -> int:
+    need_pillow()
+    src = Path(os.path.expanduser(image)).resolve()
+    if not src.is_file() or src.suffix.lower() not in IMAGE_EXT:
+        raise DSError(f"not an image: {image}")
+    WALLS.mkdir(exist_ok=True)
+    dst = (WALLS / src.name).resolve()
+    if src != dst:
+        if dst.exists() and dst.read_bytes() != src.read_bytes():
+            raise DSError(f"wallpapers/{src.name} already exists (different image); rename one")
+        shutil.copy2(src, dst)
+        print(f"  ✓ copied to wallpapers/{dst.name}")
+    name = slug(name or dst.stem)
+    existing = next((p for p in palettes() if p["name"] == name), None)
+    if existing and not existing["generated"]:
+        raise DSError(f"palette '{name}' is hand-made; pick another name")
+    make_palette(dst, name)
+    print(f"  ✓ palette '{name}' generated — try it: ds use {name}")
+    return 0
+
+
+def switchable() -> list[dict]:
+    return [p for p in palettes() if p["wallpaper"] and p["wallpaper"].exists()]
+
+
+def cycle(step: int) -> int:
+    items = switchable()
+    if not items:
+        raise DSError("no palettes with wallpapers (run: ds sync)")
+    names = [p["name"] for p in items]
+    cur = current_palette()
+    i = names.index(cur) if cur in names else -step
+    return use(names[(i + step) % len(names)])
+
+
+PICK_THEME = """
+window   { location: center; y-offset: 0; width: 1000px; }
+listview { columns: 3; lines: %d; spacing: 8px; flow: horizontal; fixed-height: true; }
+element  { orientation: vertical; padding: 8px; spacing: 6px; }
+element-icon { size: 280px; }
+element-text { horizontal-align: 0.5; }
+"""
+
+
+def pick() -> int:
+    items = switchable()
+    if not items:
+        raise DSError("no palettes with wallpapers (run: ds sync)")
+    rows = []
+    for p in items:
+        th = thumb_for(p["wallpaper"])
+        icon = th if th.exists() else p["wallpaper"]
+        rows.append(f"{p['name']}\0icon\x1f{icon}")
+    names = [p["name"] for p in items]
+    cur = names.index(current_palette()) if current_palette() in names else 0
+    res = subprocess.run(
+        ["rofi", "-dmenu", "-i", "-show-icons", "-p", "wallpaper", "-format", "i",
+         "-a", str(cur), "-selected-row", str(cur), "-theme-str", PICK_THEME % min(2, -(-len(items) // 3))],
+        input="\n".join(rows), capture_output=True, text=True)
+    if res.returncode != 0 or not res.stdout.strip().isdigit():
+        return 0  # cancelled
+    return use(names[int(res.stdout.strip())])
 
 
 def main(argv: list[str]) -> int:
@@ -299,6 +466,14 @@ def main(argv: list[str]) -> int:
             return list_all()
         if cmd == "use" and len(rest) == 1:
             return use(rest[0])
+        if cmd == "sync":
+            return sync(force="--force" in rest)
+        if cmd == "extract" and 1 <= len(rest) <= 2:
+            return extract(*rest)
+        if cmd == "pick":
+            return pick()
+        if cmd in ("next", "prev"):
+            return cycle(1 if cmd == "next" else -1)
         print(__doc__)
         return 0 if cmd in ("-h", "--help", "help") else 2
     except DSError as e:
