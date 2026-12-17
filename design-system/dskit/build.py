@@ -36,6 +36,7 @@ def build(only: list[str] | None = None, reload: bool = True,
     # render everything before writing anything: a broken template changes nothing
     rendered = [(t, produce(t, tok)) for t in targets]
     report = BuildReport(str(tok["meta.name"]))
+    early: list[str] = []
 
     for target, content in rendered:
         path = target.output
@@ -51,10 +52,19 @@ def build(only: list[str] | None = None, reload: bool = True,
         cmd = target.reload_command(tok) if (changed or target.always_reload) else None
         if cmd and cmd not in report.reloads:
             report.reloads.append(cmd)
+            if target.early:
+                early.append(cmd)
 
     if reload:
+        # early reloads (the keyboard fade) start first and run alongside the
+        # rest, so they line up with the wallpaper transition whatever else
+        # has to reload; the others run in order and are waited for
+        for cmd in early:
+            subprocess.Popen(cmd, shell=True, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
         for cmd in report.reloads:
-            subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if cmd not in early:
+                subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
         report.reloads.clear()
     return report

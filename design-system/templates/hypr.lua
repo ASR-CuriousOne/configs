@@ -12,14 +12,29 @@ return {
 	anim_scale      = {{ motion.anim_scale }},
 	dim_inactive    = {{ effect.dim_inactive | lua }},
 	dim_strength    = {{ effect.dim_strength }},
-	-- focus is the accent alone (it marks focus everywhere: workspace, row, cursor)
-	active_border   = "{{ color.accent | hypr:0.93 }}",
+	-- focus is the accent (it marks focus everywhere: workspace, row, cursor);
+	-- zen runs it into a neighbouring hue, sport keeps it solid (focus_end = accent)
+	active_border   = { colors = { "{{ color.accent | hypr:0.93 }}", "{{ color.focus_end | hypr:0.93 }}" }, angle = {{ shape.border_angle }} },
 	inactive_border = "{{ color.border | hypr:0.67 }}",
 	shadow = {
-		enabled      = true,
+		enabled      = {{ effect.shadow | lua }},
 		range        = {{ effect.shadow_range }},
 		render_power = 3,
-		color        = "{{ color.bg | hypr:0.93 }}",
+		color        = "{{ color.bg | hypr:effect.shadow_alpha }}",
+	},
+	-- window groups (tabbed stacks): the same focus colours, bar font and shape
+	group = {
+		active_border   = { colors = { "{{ color.accent | hypr:0.93 }}", "{{ color.focus_end | hypr:0.93 }}" }, angle = {{ shape.border_angle }} },
+		inactive_border = "{{ color.border | hypr:0.67 }}",
+		bar = {
+			font_family  = "{{ font.bar }}",
+			font_size    = {{ font.size_sm }},
+			height       = 18,
+			rounding     = {{ shape.radius_sm }},
+			text_color   = "{{ color.fg | hypr:1 }}",
+			active       = "{{ color.accent | hypr:0.55 }}",
+			inactive     = "{{ color.surface_hi | hypr:0.8 }}",
+		},
 	},
 	blur = {
 		enabled           = true,

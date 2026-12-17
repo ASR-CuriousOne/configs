@@ -28,8 +28,8 @@ inactive = { fg = "{{ color.fg_muted }}", bg = "{{ color.surface }}" }
 [mode]
 normal_main = { fg = "{{ color.on_accent }}", bg = "{{ color.accent }}", bold = true }
 normal_alt  = { fg = "{{ color.accent }}", bg = "{{ color.surface }}" }
-select_main = { fg = "{{ color.on_accent }}", bg = "{{ color.accent_alt }}", bold = true }
-select_alt  = { fg = "{{ color.accent_alt }}", bg = "{{ color.surface }}" }
+select_main = { fg = "{{ color.on_accent }}", bg = "{{ color.icon_bt }}", bold = true }   # = Neovim visual
+select_alt  = { fg = "{{ color.icon_bt }}", bg = "{{ color.surface }}" }
 unset_main  = { fg = "{{ color.on_accent }}", bg = "{{ color.error }}", bold = true }
 unset_alt   = { fg = "{{ color.error }}", bg = "{{ color.surface }}" }
 

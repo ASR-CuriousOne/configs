@@ -5,7 +5,7 @@ import argparse
 import sys
 import time
 
-from . import KbdError, config, device, scheme
+from . import KbdError, config, device, fade, scheme
 from .color import norm
 
 
@@ -62,7 +62,10 @@ def cmd_theme(args) -> int:
     if not device.present():
         return 0            # not an OMEN / driver absent: nothing to do, no error
     s = scheme.compute(norm(args.accent), norm(args.accent2), args.source == "real", config.load())
-    device.write_zones(s.zones)
+    if args.fade > 0:
+        fade.fade(s.zones, args.fade)          # blocks for `--fade` seconds
+    else:
+        device.write_zones(s.zones)
     print(f"  keyboard: {s.describe()}")
     return 0
 
@@ -89,6 +92,8 @@ def parser() -> argparse.ArgumentParser:
     t.add_argument("accent2", help="theme second accent (warm sides, if real)")
     t.add_argument("source", choices=("real", "invented"),
                    help="whether accent2 is a real colour of the wallpaper")
+    t.add_argument("--fade", type=float, default=0, metavar="SECONDS",
+                   help="fade from the current colours (ds: with the wallpaper transition)")
     return p
 
 

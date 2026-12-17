@@ -6,6 +6,8 @@
 #   reload    shell command run after the output changes (may use tokens;
 #             {{ meta.root }} is this directory). Longer ones live in hooks/.
 #   always_reload  run reload even when the output did not change
+#   early          start reload first, in the background (the keyboard fade lines
+#                  up with the wallpaper transition, not after the other apps)
 #
 # mode = "file"   -> the whole output file is generated (don't hand-edit it;
 #                    edit the template instead).
@@ -58,6 +60,11 @@ template = "icons.json"
 output   = "~/.local/share/ds/icons/spec.json"   # icons.py writes the SVGs next to it
 reload   = "\"{{ meta.root }}/hooks/icons.py\" ~/.local/share/ds/icons/spec.json"
 always_reload = true
+
+[[target]]
+name     = "fastfetch"
+template = "fastfetch.jsonc"
+output   = "~/.config/fastfetch/config.jsonc"   # read each run
 
 [[target]]
 name     = "hyprlock"
@@ -123,7 +130,8 @@ output   = "~/.config/omen-kbd/theme"       # HP OMEN four-zone RGB keyboard
 # no-op on machines without the omen_kbd driver; always re-applied, so edits to
 # omen-kbd/led-colors.toml take effect on the next `ds`
 always_reload = true
-reload   = "\"$HOME/.local/bin/omen-kbd\" theme \"{{ color.accent }}\" \"{{ color.accent_alt }}\" {{ meta.accent2_source }}"
+reload   = "\"$HOME/.local/bin/omen-kbd\" theme \"{{ color.accent }}\" \"{{ color.accent_alt }}\" {{ meta.accent2_source }} --fade {{ motion.theme | sec }}"
+early    = true                                # fades with the wallpaper, not after the other apps
 
 [[target]]
 name     = "yazi"
@@ -176,3 +184,79 @@ reload   = "python3 \"{{ meta.root }}/hooks/zen.py\" \"$HOME/.local/share/ds/zen
 name     = "cava"
 template = "cava.conf"
 output   = "~/.config/cava/config"             # live-config: open cava reloads itself
+
+# ── Android ──────────────────────────────────────────────────────────────────
+# Rendered into a local staging folder; hooks/android.py (in the background, so
+# `ds` never waits on the phone) applies the settings over adb and pushes the
+# Termux bundle when the phone is connected, and skips quietly when it isn't.
+# Log: ~/.local/state/ds/android.log
+[[target]]
+name     = "android"
+template = "android.json"
+output   = "~/.local/share/ds/android/settings.json"   # dark mode, accent, wallpaper
+always_reload = true
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-colors"
+template = "termux-colors.properties"
+output   = "~/.local/share/ds/android/termux/.termux/colors.properties"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-sync"
+template = "termux-sync.sh"
+output   = "~/.local/share/ds/android/termux/.config/ds/sync.sh"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-bash"
+template = "bash-theme.sh"
+output   = "~/.local/share/ds/android/termux/.config/bash/ds-theme.sh"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-fastfetch"
+template = "fastfetch.jsonc"
+output   = "~/.local/share/ds/android/termux/.config/fastfetch/config.jsonc"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-btop"
+template = "btop.theme"
+output   = "~/.local/share/ds/android/termux/.config/btop/themes/ds.theme"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-yazi"
+template = "yazi.toml"
+output   = "~/.local/share/ds/android/termux/.config/yazi/theme.toml"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-nvim-colors"
+template = "nvim-colors.lua"
+output   = "~/.local/share/ds/android/termux/.config/nvim/colors/ds.lua"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-nvim-lualine"
+template = "nvim-lualine.lua"
+output   = "~/.local/share/ds/android/termux/.config/nvim/lua/lualine/themes/ds.lua"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true
+
+[[target]]
+name     = "termux-nvim-tokens"
+template = "nvim-ds.lua"
+output   = "~/.local/share/ds/android/termux/.config/nvim/lua/ds.lua"
+reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
+early    = true

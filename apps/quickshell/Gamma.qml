@@ -4,7 +4,7 @@ import QtQuick
 
 // Night-light colour temperature (hyprsunset, Hyprland's own night light).
 // Scroll: ±100K. Double-click: reset to neutral (resetTemp).
-// zen: CCT 6500  ·  sport: CCT[6500]   (correlated colour temperature, K)
+// CCT 6500 in both modes (correlated colour temperature, K)
 // The bar keeps the value itself and always sets absolute temperatures
 // (`hyprctl hyprsunset temperature N`); it re-reads every few seconds so
 // changes made from a terminal show up too. No long-running child process.
@@ -17,7 +17,7 @@ BarItem {
     icon: "sun-moon"
     iconColor: Theme.iconLight
     prefix: "CCT"
-    text: temp < 0 ? "…" : Theme.sport ? `[${temp}]` : String(temp)
+    text: temp < 0 ? "…" : String(temp)
     tooltip: "Colour temperature — scroll to adjust, double-click to reset"
 
     function announce() {

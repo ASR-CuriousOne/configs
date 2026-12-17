@@ -1,0 +1,14 @@
+{
+  "_": "ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/android.json. Read by hooks/android.py, which applies it over adb.",
+  "palette": "{{ meta.name }}",
+  "mode": "{{ mode.name }}",
+  "serial": "{{ android.serial }}",
+  "staging": "{{ android.staging }}",
+  "night": "{{ meta.variant }}",
+  "accent": "{{ color.accent | androidhex }}",
+  "theme_style": "{{ android.theme_style }}",
+  "wallpaper": "{{ meta.wallpaper_path }}",
+  "width": {{ android.width }},
+  "height": {{ android.height }},
+  "font": "{{ font.mono }}"
+}

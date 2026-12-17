@@ -23,7 +23,7 @@ from .color import hex_to_oklch, is_hex, oklch_to_hex
 from .paths import ROOT, TOKENS_FILE, expand
 
 ROLE_SECTIONS = ("color", "syntax")
-VALUE_SECTIONS = ("shape", "space", "font", "effect", "motion")
+VALUE_SECTIONS = ("shape", "space", "font", "effect", "motion", "android")
 
 
 DERIVED = re.compile(r"^([a-z0-9_]+)\s*([+-]\d+(?:\.\d+)?)$")
@@ -80,7 +80,8 @@ def load_tokens(palette: str | None = None, mode: str | None = None) -> dict:
 
     flat: dict[str, object] = _meta_tokens(pal.get("meta", {}))
     flat.update({f"palette.{k}": v.lower() for k, v in raw.items()})
-    for section, table in ((s, tokens[s]) for s in ROLE_SECTIONS):
+    for section in ROLE_SECTIONS:
+        table = {**tokens[section], **style.get(section, {})}         # a mode can re-point roles
         flat.update({f"{section}.{k}": v for k, v in _resolve(section, table, raw).items()})
     flat.update({f"ansi.{k}": v for k, v in _resolve("ansi", pal["ansi"], raw).items()})
     for section in VALUE_SECTIONS:

@@ -49,6 +49,10 @@ icon_temp   = "accent2 +25"   # temperature
 icon_mem    = "accent2 +55"   # memory
 icon_power  = "accent2 -55"   # battery
 
+# window focus border: accent → focus_end (equal = solid). Zen re-points it
+# to make a gradient; sport keeps it solid.
+focus_end   = "accent"
+
 # ── Syntax roles (Neovim, and anything else that highlights code) ────────────
 [syntax]
 comment   = "comment"
@@ -81,6 +85,7 @@ border       = 2     # focus/window borders, px
 hairline     = 1     # outlines of floating surfaces, separators, px
 term_border  = "single"   # box-drawing style in TUIs (nvim floats): "single" | "rounded"
 term_rounded = false      # btop rounded_corners
+border_angle = 45         # direction of the focus-border gradient (when it has one)
 chamfer_sm   = 0          # 45° corner cuts (px) on small bar surfaces; 0 = none
 chamfer_lg   = 0          # … on the bar, tooltips, the calendar (sport sets these)
 
@@ -123,7 +128,9 @@ blur_size     = 6
 blur_passes   = 2
 blur_noise    = 0.02
 blur_vibrancy = 0.17
+shadow        = true      # window drop shadows (sport turns them off: flat HUD)
 shadow_range  = 10
+shadow_alpha  = 0.93
 nvim_transparent = true   # let the terminal glass show through Neovim
 dim_inactive  = false     # Hyprland: dim unfocused windows (sport turns it on)
 dim_strength  = 0.0
@@ -135,3 +142,14 @@ normal = "0.25s"
 slow   = "0.40s"
 theme  = "1.2s"    # colour fade on a theme switch (bar), alongside the wallpaper
 anim_scale = 1.0   # Hyprland animation durations multiplier (modes set it)
+
+# ── Android (hooks/android.py, over adb) ─────────────────────────────────────
+# The phone follows the palette and mode whenever it is connected: dark mode,
+# the Material You accent, the wallpaper (one tap to confirm) and Termux.
+[android]
+serial      = ""                   # adb serial; "" = ~/.local/state/ds/android-serial (per
+                                   # machine, untracked), else the one phone on USB
+width       = 1080                 # screen, for the wallpaper crop
+height      = 2400
+staging     = "/sdcard/ds"         # shared storage the phone side reads from
+theme_style = "TONAL_SPOT"         # Monet style; the modes set their own

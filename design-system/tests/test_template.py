@@ -27,6 +27,7 @@ class FilterTest(unittest.TestCase):
 
     def test_value_filters(self):
         self.check("{{ motion.fast | ms }}", "150")
+        self.check("{{ motion.fast | sec }}", "0.15")
         self.check("{{ font.ui | lua }}", '"JetBrains"')
         self.check("{{ shape.flag | lua }}", "true")
         self.check("{{ font.border | ratatui }}", "plain")

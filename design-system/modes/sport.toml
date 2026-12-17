@@ -17,6 +17,24 @@ launcher_prompt = "RUN//"
 notify_label    = "%a //"
 icon_cap         = "square"    # exported icons: square caps, mitred joins
 lock_date        = "T//  %Y.%m.%d"
+# fastfetch: protocol labels, a telemetry header, square swatches
+fetch_logo      = "arch_small"
+fetch_sep       = " "
+fetch_key_width = 7
+fetch_rule      = "── SYS//TELEMETRY ─────────"
+fetch_swatch    = "block"
+fetch_os        = "OS//"
+fetch_kernel    = "KRN//"
+fetch_uptime    = "UP//"
+fetch_packages  = "PKG//"
+fetch_shell     = "SH//"
+fetch_wm        = "WM//"
+fetch_terminal  = "TTY//"
+fetch_cpu       = "CPU//"
+fetch_gpu       = "GPU//"
+fetch_memory    = "MEM//"
+fetch_disk      = "DSK//"
+fetch_battery   = "PWR//"
 lock_placeholder = "AUTH//"
 lock_fail        = "AUTH//DENIED  $ATTEMPTS"
 lock_status      = "SYS//LOCKED"
@@ -34,6 +52,7 @@ chamfer_lg = 8            # the bar, tooltips, the calendar
 # the bar gets a hairline so its chamfered silhouette reads
 [effect]
 bar_outline  = true
+shadow       = false      # flat: no drop shadows, the frames do the work
 dim_inactive = true
 dim_strength = 0.12
 
@@ -45,3 +64,7 @@ fast       = "0.12s"
 normal     = "0.18s"
 slow       = "0.25s"
 anim_scale = 0.7          # Hyprland animations ×0.7: crisp
+
+# phone: Material You style for the accent (hooks/android.py)
+[android]
+theme_style = "VIBRANT"   # vivid: stronger accent across the system

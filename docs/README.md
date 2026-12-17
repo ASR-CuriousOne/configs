@@ -138,6 +138,7 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
 | rofi | `apps/rofi/config.rasi` | `~/.config/rofi/theme.rasi` |
 | wlogout | `apps/wlogout/layout` | `~/.config/wlogout/style.css` |
 | mako | — | `~/.config/mako/config` |
+| fastfetch | — | `~/.config/fastfetch/config.jsonc` |
 | hyprlock | — | `~/.config/hypr/hyprlock.conf` (+ icons in `~/.local/share/ds/icons/`) |
 | btop | — (btop owns `btop.conf`) | `themes/ds.theme` + 3 patched options |
 | bash | `apps/bash/bashrc` | `~/.config/bash/ds-theme.sh` (prompt + ble.sh) |

@@ -37,7 +37,9 @@ written unless all of them succeed (an unknown token fails the build).
    tabs, the bar, lualine, Telescope and tmux together. A role can also turn a
    slot's hue: `icon_net = "accent -35"` is the accent rotated 35° (OKLCH, lifted
    to stay readable), so it is a new colour for every wallpaper; the bar icons
-   use this.
+   use this, and btop's graphs, Neovim's mode colours and Yazi's select mode
+   reuse the same `icon_*` hues. A mode can re-point roles too (zen sets
+   `focus_end`).
 3. **Scales**: `shape.*`, `space.*`, `font.*`, `effect.*`, `motion.*`.
 4. **Mode** (`modes/<name>.toml`): a style layer on top, independent of the
    palette (any wallpaper works in any mode). It can override any scale above
@@ -52,6 +54,8 @@ written unless all of them succeed (an unknown token fails the build).
 | gauges | sparklines | drawn segmented gauges (top 20% in the accent) |
 | workspaces | `1 2 3`, accent line under the active one | `[01] ·02· ▶03◀` |
 | nominal status | hidden: network connected, temperature < 75 °C, Bluetooth idle, battery full | always shown |
+| focus border | accent → a neighbouring hue, as a gradient (`color.focus_end`) | solid accent |
+| window shadows | soft and wide | none: flat |
 | corners | 4–6px | square (`radius_* = 0`); bar surfaces get 45° cuts on two opposite corners (`chamfer_sm` 3px, `chamfer_lg` 8px) |
 | prompt | `configs ›` (the glyph turns red on failure) | `[configs] // 2.31s // E127 ▶`: run time and exit code |
 | launcher / notifications | `›` prompt, app name above each notification | `RUN//` prompt, `app //` |
@@ -93,6 +97,8 @@ checks this).
 | rofi | `~/.config/rofi/theme.rasi` | next launch |
 | mako | `~/.config/mako/config` | `makoctl reload` |
 | hyprlock | `~/.config/hypr/hyprlock.conf` | read each time it locks |
+| fastfetch | `~/.config/fastfetch/config.jsonc`: keys in the bar's module hues; zen glyphs, sport `KRN//` labels | read each run |
+| android | the phone over adb (`hooks/android.py`): dark mode, Material You accent, wallpaper (2 taps), Termux | in the background whenever the phone is connected; see [Android](#android) |
 | icons | `~/.local/share/ds/icons/*.svg`: theme-coloured Lucide icons for apps that can't draw them (the lockscreen) | `hooks/icons.py` writes them |
 | wlogout | `~/.config/wlogout/style.css` | next launch |
 | nvim-colors / -lualine / -tokens | `~/.config/nvim/colors/ds.lua`, lualine theme, `lua/ds.lua` | `hooks/nvim.sh` (all open Neovims) |
@@ -106,6 +112,43 @@ checks this).
 | kde-colors | `~/.local/share/color-schemes/DesignSystem.colors` | `hooks/kde.py`: copied into `kdeglobals` and selected in `dolphinrc` |
 | keyboard | `~/.config/omen-kbd/theme` (record of the inputs) | `omen-kbd theme`: HP OMEN zone colours (no-op elsewhere) |
 | waybar-* | *(disabled; old bar kept as a fallback)* | SIGUSR2 |
+
+## Android
+
+The phone (realme Narzo 60, Android 15) follows the palette and mode like the
+desktop: `ds`, `ds use`, `ds pick`, `ds mode` re-theme it **whenever it is
+connected over adb** (USB preferred; the wireless pairing is the fallback). The
+targets render into `~/.local/share/ds/android/`; `hooks/android.py` applies
+them in the background, so `ds` never waits on the phone. An unplugged or
+unauthorised phone is skipped with one line in `~/.local/state/ds/android.log`.
+Each step only writes when something changed; `hooks/android.py
+~/.local/share/ds/android --force` redoes everything.
+
+| What | How | Notes |
+|---|---|---|
+| dark mode | `cmd uimode night yes/no` from the palette's variant | |
+| accent | Material You overlay (`theme_customization_overlay_packages`): the accent as the Monet seed, style from the mode (zen `TONAL_SPOT`, sport `VIBRANT`) | the system Monet palette follows (fuji `#54ACAF` → `system_accent1_500 #278386`), so Google apps and Gboard do. **realme UI's own controls (Settings, quick-settings tiles) ignore it**: they use realme's preset accent (`color_theme_setting`, a preset index, not a colour). On realme `FIDELITY`/`CONTENT` render the same as `TONAL_SPOT`; `EXPRESSIVE` shifts the hue, so it isn't used |
+| wallpaper | a 1080×2400 crop around the image's most detailed area, pushed to `Pictures/ds/`, then the system's crop-and-set screen opens (realme's wallpaper app) | **two taps** on the phone: "Lock screen and Home screen", then Apply (Android can't set it silently without root); only when the wallpaper changed; a new prompt replaces an old one |
+| Termux | colours, JetBrainsMono Nerd Font Mono, the zen/sport prompt, fastfetch, btop, Yazi and Neovim colours (each only if installed) | applied at the next Termux session |
+
+**Termux, one-time setup** (adb can't write into Termux's storage, so the bundle
+goes to `/sdcard/ds/termux/` and a small script installs it). Connect the phone,
+run `ds` once, then in Termux:
+
+```sh
+termux-setup-storage            # allow access to shared storage (tap Allow)
+mkdir -p ~/.config/ds && cp /sdcard/ds/termux/.config/ds/sync.sh ~/.config/ds/sync.sh
+echo '[ -f ~/.config/ds/sync.sh ] && . ~/.config/ds/sync.sh' >> ~/.bashrc
+```
+
+Every new Termux session then picks up the latest theme by itself.
+
+Not possible without root: the system font, the system UI's corner radii and
+shapes, and the status bar's look. Animation scales are left alone on purpose
+(the phone runs at 0.5×). Settings: `[android]` in `tokens.toml` (screen
+size, staging folder; `theme_style` per mode). Which phone: the serial in
+`~/.local/state/ds/android-serial` (per machine, not in git: `adb devices`
+shows it), or with none set, the one phone connected over USB.
 
 ## Template syntax
 

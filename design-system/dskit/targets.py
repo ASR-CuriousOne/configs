@@ -24,6 +24,7 @@ class Target:
     region: str | None = None          # marker name for mode = "region"
     reload: str | None = None          # shell command (may contain tokens)
     always_reload: bool = False
+    early: bool = False                # reload first, in the background (timed effects)
     enabled: bool = True
 
     @classmethod
@@ -32,6 +33,7 @@ class Target:
                    output=Path(os.path.expanduser(t["output"])),
                    mode=t.get("mode", "file"), region=t.get("region"),
                    reload=t.get("reload"), always_reload=bool(t.get("always_reload")),
+                   early=bool(t.get("early")),
                    enabled=t.get("enabled", True))
 
     def reload_command(self, tok: dict) -> str | None:

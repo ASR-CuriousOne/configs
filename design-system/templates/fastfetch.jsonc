@@ -1,0 +1,40 @@
+// ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/fastfetch.jsonc
+// Palette: {{ meta.name }}. Change tokens.toml / modes/ and run `ds`.
+// Each line's key takes its module's hue from the bar (icon_* roles), values stay
+// neutral. zen: Nerd Font glyphs · sport: protocol labels (KRN//, MEM//).
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "{{ mode.fetch_logo }}",
+    "color": { "1": "{{ color.accent }}", "2": "{{ color.focus_end }}" },
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "{{ mode.fetch_sep }}",
+    "color": { "keys": "{{ color.fg_muted }}", "title": "{{ color.accent }}", "output": "{{ color.fg }}", "separator": "{{ color.fg_faint }}" },
+    "key": { "width": {{ mode.fetch_key_width }} },
+    "bar": { "char": { "elapsed": "■", "total": "·" }, "color": { "elapsed": "{{ color.accent }}", "total": "{{ color.fg_faint }}" } },
+    "percent": { "color": { "green": "{{ color.fg }}", "yellow": "{{ color.warning }}", "red": "{{ color.error }}" } }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "color": { "user": "{{ color.accent }}", "at": "{{ color.fg_faint }}", "host": "{{ color.fg }}" } },
+    { "type": "custom", "format": "{{ mode.fetch_rule }}", "outputColor": "{{ color.fg_faint }}" },
+    { "type": "os",       "key": "{{ mode.fetch_os }}",       "keyColor": "{{ color.icon_media }}" },
+    { "type": "kernel",   "key": "{{ mode.fetch_kernel }}",   "keyColor": "{{ color.icon_cpu }}" },
+    { "type": "uptime",   "key": "{{ mode.fetch_uptime }}",   "keyColor": "{{ color.icon_light }}" },
+    { "type": "packages", "key": "{{ mode.fetch_packages }}", "keyColor": "{{ color.icon_mem }}" },
+    { "type": "shell",    "key": "{{ mode.fetch_shell }}",    "keyColor": "{{ color.icon_audio }}" },
+    { "type": "wm",       "key": "{{ mode.fetch_wm }}",       "keyColor": "{{ color.icon_bt }}" },
+    { "type": "terminal", "key": "{{ mode.fetch_terminal }}", "keyColor": "{{ color.icon_net }}" },
+    { "type": "custom", "format": "", "outputColor": "{{ color.fg_faint }}" },
+    { "type": "cpu",      "key": "{{ mode.fetch_cpu }}",      "keyColor": "{{ color.icon_cpu }}", "temp": true },
+    { "type": "gpu",      "key": "{{ mode.fetch_gpu }}",      "keyColor": "{{ color.icon_bt }}" },
+    { "type": "memory",   "key": "{{ mode.fetch_memory }}",   "keyColor": "{{ color.icon_mem }}" },
+    { "type": "disk",     "key": "{{ mode.fetch_disk }}",     "keyColor": "{{ color.icon_temp }}", "folders": "/" },
+    { "type": "battery",  "key": "{{ mode.fetch_battery }}",  "keyColor": "{{ color.icon_power }}" },
+    "break",
+    { "type": "colors", "symbol": "{{ mode.fetch_swatch }}", "paddingLeft": 0 }
+  ]
+}

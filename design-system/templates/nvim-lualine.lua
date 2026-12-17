@@ -9,10 +9,10 @@ local function mode(col)
 end
 return {
 	normal = mode("{{ color.accent }}"),
-	insert = mode("{{ color.accent_alt }}"),
-	visual = mode("{{ color.hint }}"),
+	insert = mode("{{ color.icon_audio }}"),
+	visual = mode("{{ color.icon_bt }}"),
 	replace = mode("{{ color.error }}"),
-	command = mode("{{ color.warning }}"),
+	command = mode("{{ color.icon_light }}"),
 	terminal = mode("{{ color.success }}"),
 	inactive = {
 		a = { fg = "{{ color.fg_faint }}", bg = "{{ color.surface }}" },

@@ -29,7 +29,7 @@ omen-kbd set ff2f0c            # one colour on every zone
 omen-kbd set ff2f0c 35dbc8 ff2f0c e8dac9   # left middle right wasd
 omen-kbd colors                # the colour ranges in led-colors.toml
 omen-kbd preview [seconds]     # sweep every range on the keys, then restore
-omen-kbd theme ACCENT ACCENT2 real|invented   # what `ds` runs
+omen-kbd theme ACCENT ACCENT2 real|invented [--fade 1.2]   # what `ds` runs: fades with the wallpaper
 ds                             # re-apply the current theme to the keyboard
 ```
 

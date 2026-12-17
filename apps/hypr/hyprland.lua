@@ -89,6 +89,21 @@ hl.config({
 		layout = "dwindle",
 	},
 
+	-- window groups (tabbed stacks): colours and the tab bar from the design system
+	group = ds.group and {
+		["col.border_active"] = ds.group.active_border,
+		["col.border_inactive"] = ds.group.inactive_border,
+		groupbar = {
+			font_family = ds.group.bar.font_family,
+			font_size = ds.group.bar.font_size,
+			height = ds.group.bar.height,
+			rounding = ds.group.bar.rounding,
+			text_color = ds.group.bar.text_color,
+			["col.active"] = ds.group.bar.active,
+			["col.inactive"] = ds.group.bar.inactive,
+		},
+	} or nil,
+
 	decoration = {
 		rounding = ds.rounding,
 		active_opacity = 1.0,

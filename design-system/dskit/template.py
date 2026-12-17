@@ -54,6 +54,17 @@ def _plain(val) -> str:
 
 
 # ── generic ──────────────────────────────────────────────────────────────────
+@filter("androidhex", colour=True)
+def _androidhex(val, arg, tok):            # "#54acaf" -> "54ACAF" (Android overlay JSON)
+    return val.lstrip("#").upper()
+
+
+@filter("sec")
+def _sec(val, arg, tok):                   # "1.2s" / "250ms" -> "1.2" / "0.25"
+    v = str(val)
+    return f"{float(v[:-2]) / 1000:g}" if v.endswith("ms") else f"{float(v.rstrip('s')):g}"
+
+
 @filter("ms")
 def _ms(val, arg, tok):                    # "0.25s" / "250ms" -> "250"
     v = str(val)

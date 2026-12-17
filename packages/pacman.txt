@@ -10,6 +10,7 @@ rofi                # launcher
 mako                # notifications
 hyprlock            # lockscreen (SUPER + L)
 hyprsunset          # night light; the bar shows/adjusts it (scroll the CCT readout)
+fastfetch           # system info, themed by the design system
 libnotify           # notify-send
 hyprshot            # screenshots
 hyprpicker          # colour picker (SUPER + SHIFT + C)
