@@ -12,6 +12,8 @@ wallpaper   = "wallpapers/fuji.jpg"   # relative to the design-system dir, or ab
 # accent2 is a real colour in the image (false = invented analogous hue);
 # the keyboard builds its split-complementary scheme from this
 accent2_from_image = true
+# the wallpaper behind the top bar; the bar thickens over light ones
+bar_backdrop = "#0d0a0a"
 
 [palette]
 # neutrals, darkest -> lightest (tinted toward the wallpaper's base hue)

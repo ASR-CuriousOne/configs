@@ -31,5 +31,21 @@ class HueTest(unittest.TestCase):
         self.assertAlmostEqual(hue_dist(circular_mean([(350, 1), (10, 1)]), 0), 0, places=6)
 
 
+
+class BarGlass(unittest.TestCase):
+    def test_dark_backdrop_keeps_base(self):
+        from dskit.tokens import bar_glass
+        self.assertEqual(bar_glass(0.45, "#05080e", "#506377", "#0b1011"), 0.45)
+        self.assertEqual(bar_glass(0.45, "#05080e", "#506377", None), 0.45)
+
+    def test_light_sky_thickens_until_faint_labels_read(self):
+        from dskit.color import contrast
+        from dskit.tokens import BAR_FAINT_MIN, bar_glass
+        a = bar_glass(0.45, "#030810", "#506377", "#95c0e3")
+        self.assertGreater(a, 0.45)
+        mix = "#{:02x}{:02x}{:02x}".format(*(round(a * x + (1 - a) * y) for x, y in zip((3, 8, 16), (0x95, 0xc0, 0xe3))))
+        self.assertGreaterEqual(contrast("#506377", mix), BAR_FAINT_MIN)
+
+
 if __name__ == "__main__":
     unittest.main()

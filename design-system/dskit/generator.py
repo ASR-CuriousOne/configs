@@ -107,7 +107,28 @@ def analyse(image_path: Path) -> dict:
             h2, c2 = (h1 + ANALOGOUS) % 360, c1
             real2 = False
     return {"tint_h": tint_h, "tint_c": tint_c, "h1": h1, "c1": c1, "h2": h2, "c2": c2,
-            "real2": real2}
+            "real2": real2, "bar_backdrop": bar_backdrop(image_path)}
+
+
+def bar_backdrop(image_path: Path) -> str:
+    """The colour behind the top bar: the wallpaper's top strip as a 16:9
+    screen shows it (centre crop), averaged over its brighter half so a light
+    sky isn't hidden by a dark corner. Tokens thicken the bar over light ones."""
+    from PIL import Image
+    im = Image.open(image_path).convert("RGB")
+    w, h = im.size
+    if w / h > 16 / 9:                                  # wider: crop the sides
+        cw = round(h * 16 / 9)
+        im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
+    else:                                              # taller: crop top and bottom
+        ch = round(w * 9 / 16)
+        im = im.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
+    w, h = im.size
+    strip = im.crop((0, 0, w, max(1, round(h * 0.06)))).resize((192, 8))
+    px = list(strip.get_flattened_data() if hasattr(strip, "get_flattened_data") else strip.getdata())
+    px.sort(key=lambda p: 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2])
+    bright = px[len(px) // 2:]
+    return "#{:02x}{:02x}{:02x}".format(*(round(sum(p[i] for p in bright) / len(bright)) for i in range(3)))
 
 
 # ── palette construction ─────────────────────────────────────────────────────
@@ -194,6 +215,8 @@ def generate(image_path: Path, name: str, wallpaper_ref: str) -> str:
         "# accent2 is a real colour in the image (false = invented analogous hue);",
         "# the keyboard builds its split-complementary scheme from this",
         f"accent2_from_image = {'true' if a['real2'] else 'false'}",
+        "# the wallpaper behind the top bar; the bar thickens over light ones",
+        f'bar_backdrop = "{a["bar_backdrop"]}"',
         "",
         "[palette]",
         "# neutrals (darkest -> lightest), tinted toward the wallpaper",
