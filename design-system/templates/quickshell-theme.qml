@@ -87,6 +87,7 @@ Singleton {
     property color glassBg: c.glassBg ?? "#808080"
     property color barBg: c.barBg ?? "#808080"
     property color popupBg: c.popupBg ?? "#808080"
+    property color notifyBg: c.notifyBg ?? "#808080"
     property color accentLine: c.accentLine ?? "#808080"
 
     Behavior on bg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
@@ -122,6 +123,7 @@ Singleton {
     Behavior on glassBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on barBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on popupBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on notifyBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on accentLine { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
 
     // ── shape

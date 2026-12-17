@@ -7,7 +7,6 @@ quickshell          # top bar (~/.config/quickshell)
 cava                # audio visualizer in the bar (hidden without it)
 awww                # wallpaper daemon
 rofi                # launcher
-mako                # notifications
 hyprlock            # lockscreen (SUPER + L)
 hyprsunset          # night light; the bar shows/adjusts it (scroll the CCT readout)
 fastfetch           # system info, themed by the design system

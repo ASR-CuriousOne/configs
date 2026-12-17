@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 
-// Small popup under a bar item. Same surface language as rofi/mako.
+// Small popup under a bar item. Same surface language as rofi and the launcher.
 PopupWindow {
     id: tip
     required property Item target

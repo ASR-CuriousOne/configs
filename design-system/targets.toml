@@ -49,12 +49,6 @@ template = "rofi.rasi"
 output   = "~/.config/rofi/theme.rasi"
 
 [[target]]
-name     = "mako"
-template = "mako.conf"
-output   = "~/.config/mako/config"
-reload   = "makoctl reload"
-
-[[target]]
 name     = "icons"
 template = "icons.json"
 output   = "~/.local/share/ds/icons/spec.json"   # icons.py writes the SVGs next to it

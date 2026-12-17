@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ICONS = [
-    "sun-moon", "sun", "volume", "volume-1", "volume-2", "volume-x", "headphones",
+    "bell", "sun-moon", "sun", "volume", "volume-1", "volume-2", "volume-x", "headphones",
     "speaker", "battery", "battery-low", "battery-medium", "battery-full",
     "battery-charging", "plug-zap", "wifi", "wifi-low",
     "wifi-high", "wifi-zero", "wifi-off", "ethernet-port", "bluetooth",

@@ -14,7 +14,6 @@ easing      = "OutQuart"  # taut, no overshoot
 prompt          = "telemetry" # shell: `[dir] // 2.31s // E127 ▶` (time ≥ 0.5s, exit code ≠ 0)
 prompt_glyph    = "▶"
 launcher_prompt = "RUN//"
-notify_label    = "%a //"
 icon_cap         = "square"    # exported icons: square caps, mitred joins
 lock_date        = "T//  %Y.%m.%d"
 # fastfetch: protocol labels, a telemetry header, square swatches

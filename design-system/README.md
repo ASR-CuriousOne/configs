@@ -33,7 +33,7 @@ written unless all of them succeed (an unknown token fails the build).
    (`teal`, `surface0`). Every palette must define the same keys.
 2. **Roles** (`tokens.toml` `[color]` / `[syntax]`): what a colour *means*
    (`accent`, `surface`, `error`, `syntax.keyword`). Templates only ever use
-   roles, so `accent = "orange"` changes Hyprland borders, rofi, mako, kitty
+   roles, so `accent = "orange"` changes Hyprland borders, rofi, notifications, kitty
    tabs, the bar, lualine, Telescope and tmux together. A role can also turn a
    slot's hue: `icon_net = "accent -35"` is the accent rotated 35° (OKLCH, lifted
    to stay readable), so it is a new colour for every wallpaper; the bar icons
@@ -76,13 +76,17 @@ checks this).
 ### Shape rules (sharp system)
 - small things (workspace cells, hover highlights, chips) → `radius_sm` (2px)
 - windows, inputs, list rows, buttons → `radius_md` (3px)
-- top-level surfaces (bar, launcher, notifications, dialogs, popups) → `radius_lg` (4px)
+- top-level surfaces (bar, launcher, dialogs, popups) → `radius_lg` (4px)
+- notification cards → `radius_md`, the windows' own, so a card's corner lands on the window corner below it
 - borders: focus/window `shape.border` (2px); floating outlines `shape.hairline` (1px)
 - TUIs can't round corners, so `shape.term_border` picks box-drawing style (`single`/`rounded`)
-- `space.gap_outer` is shared by window gaps, the bar and mako, so all edges line up
+- `space.gap_outer` is shared by window gaps, the bar and notifications, so all edges line up
 
 ### Surfaces
-- `effect.glass`: background alpha of floating surfaces (rofi, mako, wlogout, popups)
+- `effect.glass`: background alpha of floating surfaces (rofi, wlogout, popups)
+- notification cards are the terminal's own glass (`color.bg` at `effect.terminal`, blurred),
+  set apart by a light rim and a faint wash of the app's hue behind
+  the header (sport: chamfered plates outlined in the light accent); no shadow
 - `effect.bar_glass` / `effect.bar_outline`: the top bar, tuned separately to melt into the wallpaper
 - `effect.terminal`: kitty opacity; `effect.nvim_transparent` lets that show through Neovim
 - Hyprland blurs behind all of them (layer rules in `hyprland.lua`)
@@ -93,9 +97,8 @@ checks this).
 |---|---|---|
 | kitty | `~/.config/kitty/ds-theme.conf` (included by kitty.conf) | SIGUSR1 |
 | hyprland | `~/.config/hypr/ds.lua` (required by hyprland.lua) | `hyprctl reload` |
-| quickshell | `~/.config/quickshell/Theme.qml` (tokens) + `theme.json` (colours) | colours fade in place (the bar watches `theme.json`); `hooks/quickshell.sh` restarts it only when `Theme.qml` changes |
+| quickshell (bar + notifications) | `~/.config/quickshell/Theme.qml` (tokens) + `theme.json` (colours) | colours fade in place (the bar watches `theme.json`); `hooks/quickshell.sh` restarts it only when `Theme.qml` changes |
 | rofi | `~/.config/rofi/theme.rasi` | next launch |
-| mako | `~/.config/mako/config` | `makoctl reload` |
 | hyprlock | `~/.config/hypr/hyprlock.conf` | read each time it locks |
 | fastfetch | `~/.config/fastfetch/config.jsonc`: keys in the bar's module hues; zen glyphs, sport `KRN//` labels | read each run |
 | android | the phone over adb (`hooks/android.py`): dark mode, Material You accent, wallpaper (2 taps), Termux | in the background whenever the phone is connected; see [Android](#android) |
@@ -155,7 +158,7 @@ shows it), or with none set, the one phone connected over USB.
 ```
 {{ color.accent }}                 #54acaf
 {{ color.bg | rgba:effect.glass }} rgba(5, 8, 14, 0.78)    (CSS)
-{{ color.bg | hexa:0.8 }}          #05080ecc               (rofi, mako)
+{{ color.bg | hexa:0.8 }}          #05080ecc               (rofi)
 {{ color.bg | argb:0.8 }}          #cc05080e               (Qt / QML)
 {{ color.accent | hypr:0.93 }}     rgba(54acafed)          (Hyprland)
 {{ color.accent | rgb }}           84, 172, 175

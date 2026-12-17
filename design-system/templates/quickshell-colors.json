@@ -48,5 +48,6 @@
   "glassBg": "{{ color.bg | argb:effect.glass }}",
   "barBg": "{{ color.bg | argb:effect.bar_glass }}",
   "popupBg": "{{ color.surface | argb:0.97 }}",
+  "notifyBg": "{{ color.bg | argb:effect.terminal }}",
   "accentLine": "{{ color.accent | argb:effect.glow }}"
 }

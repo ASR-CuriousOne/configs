@@ -7,4 +7,5 @@ ShellRoot {
         model: Quickshell.screens
         Bar {}
     }
+    Notifications {}          // the notification server and its cards (replaces mako)
 }

@@ -118,11 +118,11 @@ micro_spacing = 1.2   # px of extra letter spacing on micro-labels
 
 # ── Effects ──────────────────────────────────────────────────────────────────
 [effect]
-glass         = 0.78   # bg alpha of floating surfaces (rofi, mako, wlogout, popups)
+glass         = 0.78   # bg alpha of floating surfaces (rofi, wlogout, popups)
 bar_glass     = 0.45   # bg alpha of the top bar: lower = melts into the wallpaper more
 bar_outline   = false  # hairline border around the bar
 scrim         = 0.55   # bg alpha of full-screen overlays
-terminal      = 0.75   # kitty background_opacity
+terminal      = 0.75   # kitty background_opacity (notification cards use the same glass)
 glow          = 0.45   # alpha of accent glows / soft borders
 blur_size     = 6
 blur_passes   = 2

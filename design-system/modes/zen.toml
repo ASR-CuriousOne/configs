@@ -16,7 +16,6 @@ easing      = "OutCubic"  # bar animations (Qt easing name)
 prompt          = "glyph"     # shell: `dir ›`, the glyph turns red when a command fails
 prompt_glyph    = "›"
 launcher_prompt = "›"         # rofi input prompt
-notify_label    = "%a"        # mako: dim app-name line above the summary
 icon_cap         = "round"     # exported icons (lockscreen): Lucide's round strokes
 lock_date        = "%A  %d %B"
 # fastfetch: Nerd Font glyphs as keys, each in its module's hue
@@ -46,7 +45,7 @@ lock_power_x     = -72         # battery icon, left of the charge readout
 [shape]
 radius_sm = 4             # chips, hover highlights
 radius_md = 5             # windows, inputs, rows
-radius_lg = 6             # bar, launcher, notifications, popups
+radius_lg = 6             # bar, launcher, popups
 
 [font]
 bar = "Space Grotesk"

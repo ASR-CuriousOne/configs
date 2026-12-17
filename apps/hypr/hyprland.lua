@@ -57,8 +57,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")  -- clipboard history: text
 	hl.exec_cmd("wl-paste --type image --watch cliphist store") -- clipboard history: images
 	hl.exec_cmd("hyprsunset -t 6500")                          -- night light (Hyprland's own); the bar shows/adjusts it
-	hl.exec_cmd("quickshell -d")                                -- top bar (~/.config/quickshell)
-	hl.exec_cmd("mako; makoctl mode -a do-not-disturb")         -- notifications
+	hl.exec_cmd("quickshell -d")                                -- top bar and notifications (~/.config/quickshell)
 
 	-- Bluetooth auto-connect: `bluetooth_autoconnect` in machine.lua (one MAC or a list)
 	local macs = machine.bluetooth_autoconnect
@@ -280,7 +279,7 @@ hl.window_rule({
 hl.layer_rule({ name = "blur-bar",     match = { namespace = "quickshell-bar" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-waybar",  match = { namespace = "waybar" },        blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-rofi",    match = { namespace = "rofi" },          blur = true, ignore_alpha = 0.3 })
-hl.layer_rule({ name = "blur-mako",    match = { namespace = "notifications" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ name = "blur-notify",  match = { namespace = "quickshell-notifications" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-wlogout", match = { namespace = "logout_dialog" }, blur = true })
 
 --- MACHINE OVERRIDES ---
