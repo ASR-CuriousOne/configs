@@ -1,11 +1,15 @@
 import QtQuick
 
-// One clickable bar segment: micro-label + live value, hover highlight, tooltip.
+// One clickable bar segment: icon / micro-label + live value, hover highlight, tooltip.
+//   icon: a Lucide line icon in the module's own hue (Theme.icon*); in zen it
+//   stands in for the micro-label, in sport it leads it (icon AUD 045)
 //   micro-label (prefix): small, uppercase, spaced, structure tone: it recedes
 //   value: data tier (semibold, full foreground), width-stable digits
 // Accent is for focus only: hover; alerts set textColor to error/warning.
 Rectangle {
     id: root
+    property string icon: ""
+    property color iconColor: Theme.fgMuted
     property string prefix: ""
     property color prefixColor: Theme.fgFaint
     property string text: ""
@@ -40,8 +44,14 @@ Rectangle {
         anchors.centerIn: parent
         spacing: Theme.xs + 2
 
+        Icon {
+            visible: root.icon !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            name: root.icon
+            tone: root.iconColor
+        }
         Text {
-            visible: root.prefix !== ""
+            visible: root.prefix !== "" && (Theme.sport || root.icon === "")
             anchors.verticalCenter: parent.verticalCenter
             text: root.prefix
             color: root.prefixColor

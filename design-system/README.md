@@ -34,7 +34,10 @@ written unless all of them succeed (an unknown token fails the build).
 2. **Roles** (`tokens.toml` `[color]` / `[syntax]`): what a colour *means*
    (`accent`, `surface`, `error`, `syntax.keyword`). Templates only ever use
    roles, so `accent = "orange"` changes Hyprland borders, rofi, mako, kitty
-   tabs, the bar, lualine, Telescope and tmux together.
+   tabs, the bar, lualine, Telescope and tmux together. A role can also turn a
+   slot's hue: `icon_net = "accent -35"` is the accent rotated 35° (OKLCH, lifted
+   to stay readable), so it is a new colour for every wallpaper; the bar icons
+   use this.
 3. **Scales**: `shape.*`, `space.*`, `font.*`, `effect.*`, `motion.*`.
 4. **Mode** (`modes/<name>.toml`): a style layer on top, independent of the
    palette (any wallpaper works in any mode). It can override any scale above
@@ -163,7 +166,8 @@ with `@filter("name")` (`colour=True` if it takes a #rrggbb value). Add a case
 to `tests/test_template.py`.
 
 **New token.** Add it to the right section of `tokens.toml`; it is available as
-`{{ section.key }}` straight away. Colour roles must name a palette slot.
+`{{ section.key }}` straight away. Colour roles must name a palette slot, a `#rrggbb`, or a slot with a hue
+turn (`"accent2 +25"`).
 
 Hand-written files that existed before `ds` first overwrote them were saved
 next to them as `*.pre-ds`.

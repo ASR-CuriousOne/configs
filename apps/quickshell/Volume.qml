@@ -28,6 +28,8 @@ BarItem {
     }
     onSinkChanged: if (sink) report(Theme.sport ? "OUT" : "OUTPUT", sink.description ?? sink.name, -1)
 
+    icon: audio?.muted ? "volume-x" : headphones ? "headphones" : pct === 0 ? "volume" : pct < 40 ? "volume-1" : "volume-2"
+    iconColor: audio?.muted ? Theme.fgFaint : Theme.iconAudio
     prefix: headphones ? (Theme.sport ? "AUD" : "HP") : "VOL"
     text: !audio ? "" : audio.muted ? (Theme.sport ? "[MUTE]" : "muted")
         : Theme.blocks ? Theme.pad(pct, 3) : `${pct}%`

@@ -44,8 +44,8 @@ Item {
                 height: Math.max(2, level * (root.implicitHeight - 4))
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 1
-                color: level > 0.8 ? Theme.accent : Theme.fgMuted
-                opacity: 0.85
+                color: level > 0.8 ? Theme.accentSoft : Theme.iconMedia   // the media hue; peaks brighten
+                opacity: 0.5 + 0.5 * level
                 Behavior on height { NumberAnimation { duration: 40 } }
             }
         }

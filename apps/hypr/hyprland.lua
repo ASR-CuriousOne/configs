@@ -56,7 +56,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("~/.config/hypr/themeSwitcher.sh '" .. ds.wallpaper .. "'")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")  -- clipboard history: text
 	hl.exec_cmd("wl-paste --type image --watch cliphist store") -- clipboard history: images
-	hl.exec_cmd("wl-gammarelay")                                -- night-light daemon (bar shows/adjusts it)
+	hl.exec_cmd("hyprsunset -t 6500")                          -- night light (Hyprland's own); the bar shows/adjusts it
 	hl.exec_cmd("quickshell -d")                                -- top bar (~/.config/quickshell)
 	hl.exec_cmd("mako; makoctl mode -a do-not-disturb")         -- notifications
 

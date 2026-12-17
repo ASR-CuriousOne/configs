@@ -14,27 +14,44 @@ Sections and where their values come from:
 """
 from __future__ import annotations
 
+import re
 import tomllib
 from pathlib import Path
 
 from . import DSError, modes, palettes
-from .color import is_hex
+from .color import hex_to_oklch, is_hex, oklch_to_hex
 from .paths import ROOT, TOKENS_FILE, expand
 
 ROLE_SECTIONS = ("color", "syntax")
 VALUE_SECTIONS = ("shape", "space", "font", "effect", "motion")
 
 
+DERIVED = re.compile(r"^([a-z0-9_]+)\s*([+-]\d+(?:\.\d+)?)$")
+DERIVED_MIN_L = 0.72        # rotated colours are lifted to at least this OKLCH lightness
+
+
+def derive(base: str, degrees: float) -> str:
+    """`base` with its OKLCH hue turned by `degrees`; same chroma, and at least
+    DERIVED_MIN_L lightness so it stays readable on the dark surfaces."""
+    L, C, h = hex_to_oklch(base)
+    return oklch_to_hex(max(L, DERIVED_MIN_L), C, (h + degrees) % 360)
+
+
 def _resolve(section: str, table: dict, raw: dict) -> dict:
-    """Role table -> hex values: each entry is a palette slot name or a #hex."""
+    """Role table -> hex values. Each entry is a palette slot name, a #hex, or
+    a slot with a hue rotation ("accent +40"): a colour that is new for every
+    wallpaper but always related to its signature colours."""
     out = {}
     for key, value in table.items():
+        m = DERIVED.match(value) if isinstance(value, str) else None
         if is_hex(value):
             out[key] = value.lower()
         elif isinstance(value, str) and value in raw:
             out[key] = raw[value].lower()
+        elif m and m.group(1) in raw:
+            out[key] = derive(raw[m.group(1)], float(m.group(2)))
         else:
-            raise DSError(f"{section}.{key} = {value!r}: not a palette key or #rrggbb")
+            raise DSError(f"{section}.{key} = {value!r}: not a palette key, #rrggbb or 'key +deg'")
     return out
 
 

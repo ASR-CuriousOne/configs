@@ -9,6 +9,7 @@ awww                # wallpaper daemon
 rofi                # launcher
 mako                # notifications
 hyprlock            # lockscreen (SUPER + L)
+hyprsunset          # night light; the bar shows/adjusts it (scroll the CCT readout)
 libnotify           # notify-send
 hyprshot            # screenshots
 hyprpicker          # colour picker (SUPER + SHIFT + C)

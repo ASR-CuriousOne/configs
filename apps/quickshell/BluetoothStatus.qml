@@ -12,6 +12,8 @@ BarItem {
 
     readonly property bool off: !adapter || !adapter.enabled
     idle: !dev
+    icon: off ? "bluetooth-off" : dev ? "bluetooth-connected" : "bluetooth"
+    iconColor: off ? Theme.fgFaint : Theme.iconBt
     prefix: "BT"
     text: Theme.sport
         ? (off ? "[OFF]" : !dev ? "[--]" : showName ? `[${dev.name}]`

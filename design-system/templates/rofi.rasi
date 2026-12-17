@@ -1,7 +1,7 @@
 /* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/rofi.rasi
    Palette: {{ meta.name }}. Change tokens.toml and run `ds`. */
 /* Launcher: one column, structure-coloured frame; the accent only marks focus:
-   the prompt glyph and a thin bar on the left of the selected row.
+   the prompt glyph. The selected row is a plain highlight.
    Font and prompt come from the active mode (zen ›, sport RUN//). */
 * {
     bg:          {{ color.bg | hexa:effect.glass }};
@@ -72,9 +72,7 @@ listview {
 element {
     padding:       {{ space.sm }}px {{ space.lg }}px;
     spacing:       {{ space.sm }}px;
-    border:        0 0 0 2px;            /* the focus bar: only coloured when selected */
-    border-color:  transparent;
-    border-radius: 0 {{ shape.radius_md }}px {{ shape.radius_md }}px 0;
+    border-radius: {{ shape.radius_md }}px;
     text-color:    @fg-muted;
 }
 
@@ -82,7 +80,6 @@ element normal active, element alternate active { text-color: @fg; }
 
 element selected normal, element selected active {
     background-color: @sel-bg;
-    border-color:     @accent;
     text-color:       @fg;
 }
 

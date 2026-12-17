@@ -71,13 +71,21 @@ Rectangle {
     component Stat: Row {
         id: stat
         property string prefix
+        property string icon
+        property color iconColor: Theme.fgMuted
         property string value
         property var values
         property real now: 0                      // 0..1, for the HUD gauge
         property color tone: Theme.fgMuted
         property bool alert: false
         spacing: Theme.xs
+        Icon {
+            name: stat.icon
+            tone: stat.alert ? stat.tone : stat.iconColor
+            anchors.verticalCenter: parent.verticalCenter
+        }
         Text {
+            visible: Theme.sport                  // zen: the icon is the label
             text: stat.prefix
             color: Theme.fgFaint
             font.family: Theme.fontBar; font.pointSize: Theme.fontMicro
@@ -87,7 +95,9 @@ Rectangle {
         }
         Sparkline {
             visible: !Theme.blocks
-            values: stat.values; lineColor: stat.tone
+            values: stat.values
+            lineColor: stat.alert ? stat.tone : stat.iconColor   // the graph takes the module's hue
+            opacity: stat.alert ? 1 : 0.75
             anchors.verticalCenter: parent.verticalCenter
         }
         Gauge {
@@ -110,16 +120,19 @@ Rectangle {
         spacing: Theme.md
         Stat {
             prefix: Theme.sport ? "SYS//" : "CPU"
+            icon: "cpu"; iconColor: Theme.iconCpu
             values: root.cpu; now: root.last(root.cpu)
             value: Theme.sport ? `${Theme.pad(root.last(root.cpu) * 100)}%` : `${Math.round(root.last(root.cpu) * 100)}%`
         }
         Stat {
             prefix: Theme.sport ? "MEM::" : "MEM"
+            icon: "memory-stick"; iconColor: Theme.iconMem
             values: root.mem; now: root.last(root.mem)
             value: Theme.sport ? `${Theme.pad(root.last(root.mem) * 100)}%` : `${Math.round(root.last(root.mem) * 100)}%`
         }
         Stat {
             prefix: Theme.sport ? "THM//" : "TMP"
+            icon: "thermometer"; iconColor: Theme.iconTemp
             visible: root.showAll || !Theme.hideIdle || root.warm   // nominal: hidden in zen
             alert: root.warm
             tone: root.hot ? Theme.error : root.warm ? Theme.warning : Theme.fgMuted

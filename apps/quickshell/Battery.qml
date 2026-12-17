@@ -20,6 +20,9 @@ BarItem {
 
     shown: dev?.isLaptopBattery ?? false
     idle: charging && pct >= 99
+    readonly property bool low: !charging && pct <= 35
+    icon: charging ? "battery-charging" : pct <= 20 ? "battery-low" : pct <= 60 ? "battery-medium" : "battery-full"
+    iconColor: !charging && pct <= 20 ? Theme.error : low ? Theme.warning : Theme.iconPower
     prefix: Theme.sport ? (charging ? "PWR+" : "PWR") : (charging ? "CHG" : "BAT")
     text: showTime ? fmt(charging ? dev.timeToFull : dev.timeToEmpty)
         : Theme.blocks ? Theme.pad(pct, 3) : `${pct}%`

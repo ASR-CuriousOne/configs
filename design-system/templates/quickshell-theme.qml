@@ -74,6 +74,16 @@ Singleton {
     property color warning: c.warning ?? "#808080"
     property color error: c.error ?? "#808080"
     property color hint: c.hint ?? "#808080"
+    property color iconLight: c.iconLight ?? "#808080"
+    property color iconBright: c.iconBright ?? "#808080"
+    property color iconAudio: c.iconAudio ?? "#808080"
+    property color iconMedia: c.iconMedia ?? "#808080"
+    property color iconBt: c.iconBt ?? "#808080"
+    property color iconNet: c.iconNet ?? "#808080"
+    property color iconPower: c.iconPower ?? "#808080"
+    property color iconCpu: c.iconCpu ?? "#808080"
+    property color iconMem: c.iconMem ?? "#808080"
+    property color iconTemp: c.iconTemp ?? "#808080"
     property color glassBg: c.glassBg ?? "#808080"
     property color barBg: c.barBg ?? "#808080"
     property color popupBg: c.popupBg ?? "#808080"
@@ -99,6 +109,16 @@ Singleton {
     Behavior on warning { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on error { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on hint { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconLight { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconBright { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconAudio { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconMedia { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconBt { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconNet { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconPower { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconCpu { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconMem { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconTemp { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on glassBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on barBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
     Behavior on popupBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }

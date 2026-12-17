@@ -94,6 +94,12 @@ On machines without this keyboard, the step does nothing.
 
 Everything happens inside the bar (the calendar is the one popup).
 
+Icons are [Lucide](https://lucide.dev) line icons, each module in its own hue
+(`icon_*` roles in `tokens.toml`, so they follow every palette); the numbers
+stay neutral. In zen the icon is the label, in sport it leads the protocol
+label (`AUD 065`). To add one: put its name in
+`apps/quickshell/tools/lucide.py` and run it.
+
 **Left — clock · media · telemetry strip**
 - Clock: click for the calendar, right-click for the full date.
 - Media (any player: Spotify, browsers, …; hover for the track): click to
@@ -106,8 +112,11 @@ Everything happens inside the bar (the calendar is the one popup).
   (CPU ≥ 75 °C, CPU or memory ≥ 90%, network down).
   Also `quickshell ipc call strip next` / `strip page N`.
 
-**Centre — workspaces**: zen shows dashes (· empty, ─ occupied, ━━ active;
-hover for the number), sport shows `[01] ▶03◀`. Scroll to cycle.
+**Centre — workspaces**: zen shows the apps on each workspace as icons
+(terminal, browser, editor, files…; an empty one is a dot) and the active one
+on an accent pill that glides as you switch; hover for the number. Sport shows
+`[01] ▶03◀`. Scroll to cycle. App → icon rules: `appIcons` in
+`apps/quickshell/Workspaces.qml`.
 
 **Right — contextual slot · battery**
 - At rest: night light (`CCT`) and volume. Scroll them to adjust (±100K, ±1%);

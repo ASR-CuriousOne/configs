@@ -21,9 +21,15 @@ Item {
     implicitWidth: Math.max(idle.implicitWidth, readout.implicitWidth, 200)
     implicitHeight: Theme.barHeight - Theme.xs * 2
 
-    function show(l, v, f) {
+    // the takeover shows the reporting module's icon in its hue (live: a mute
+    // while it's up swaps the icon too)
+    property string icon: ""
+    property color iconColor: Theme.fgMuted
+
+    function show(l, v, f, ic, tone) {
         if (!ready) return
         label = l; value = v; frac = f; active = true
+        icon = ic; iconColor = tone
         holdTimer.restart()
     }
     Timer { id: holdTimer; interval: root.hold; onTriggered: root.active = false }
@@ -36,8 +42,8 @@ Item {
         spacing: Theme.xs
         opacity: root.active ? 0 : 1
         Behavior on opacity { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
-        Gamma { onReport: (l, v, f) => root.show(l, v, f) }
-        Volume { onReport: (l, v, f) => root.show(l, v, f) }
+        Gamma { id: gamma; onReport: (l, v, f) => root.show(l, v, f, gamma.icon, gamma.iconColor) }
+        Volume { id: volume; onReport: (l, v, f) => root.show(l, v, f, volume.icon, volume.iconColor) }
     }
 
     // ── live readout (no mouse area: the wheel goes through to the anchors)
@@ -48,6 +54,12 @@ Item {
         opacity: root.active ? 1 : 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
+        Icon {
+            visible: root.icon !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            name: root.icon
+            tone: root.iconColor
+        }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: Theme.sport ? root.label + "//" : root.label
@@ -85,7 +97,8 @@ Item {
                 const [cur, max] = this.text.trim().split(" ").map(Number)
                 if (!max) return
                 const f = cur / max
-                root.show(Theme.sport ? "BRT" : "BRIGHT", Theme.sport ? Theme.pad(f * 100, 3) : `${Math.round(f * 100)}%`, f)
+                root.show(Theme.sport ? "BRT" : "BRIGHT", Theme.sport ? Theme.pad(f * 100, 3) : `${Math.round(f * 100)}%`, f,
+                          "sun", Theme.iconBright)
             }
         }
     }

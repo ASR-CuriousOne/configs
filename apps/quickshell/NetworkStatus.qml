@@ -12,6 +12,9 @@ BarItem {
     readonly property var net: wifi ? wifi.networks.values.find(n => n.connected) ?? null : null
     readonly property int strength: Math.round((net?.signalStrength ?? 0) * (net && net.signalStrength <= 1 ? 100 : 1))
 
+    icon: wired ? "ethernet-port" : !wifi ? "wifi-off"
+        : strength >= 75 ? "wifi" : strength >= 50 ? "wifi-high" : strength >= 25 ? "wifi-low" : "wifi-zero"
+    iconColor: wired || wifi ? Theme.iconNet : Theme.error
     prefix: "NET"
     text: Theme.sport ? (wired ? "[ETH]" : wifi ? `[${Theme.pad(strength)}]` : "[--]")
                     : (wired ? "eth" : wifi ? `${strength}%` : "off")

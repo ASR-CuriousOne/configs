@@ -34,6 +34,21 @@ warning       = "yellow"
 error         = "red"
 hint          = "cyan"
 
+# bar icons: each module has its own hue, derived from the wallpaper's two
+# signature colours ("slot ±deg" = that colour with its hue turned), so every
+# wallpaper gets its own related family. Icons are coloured, text stays neutral.
+# Low / critical / disconnected states still use warning and error.
+icon_media  = "accent +0"     # media, visualizer: the main colour itself
+icon_audio  = "accent +35"    # volume, output device
+icon_net    = "accent -35"    # network
+icon_bt     = "accent +70"    # Bluetooth
+icon_cpu    = "accent -70"    # CPU
+icon_light  = "accent2 +0"    # night light: the second colour itself
+icon_bright = "accent2 -25"   # screen brightness
+icon_temp   = "accent2 +25"   # temperature
+icon_mem    = "accent2 +55"   # memory
+icon_power  = "accent2 -55"   # battery
+
 # ── Syntax roles (Neovim, and anything else that highlights code) ────────────
 [syntax]
 comment   = "comment"
