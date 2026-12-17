@@ -2,8 +2,11 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// CPU, memory and CPU temperature: icon, live graph, value. Sampled every 2 s
-// from /proc and the CPU's hwmon sensor. Click: btop.
+// CPU, memory and CPU temperature, sampled every 2 s from /proc and the CPU's
+// hwmon sensor. Click: btop.
+//   zen:   CPU ⟋⟍ 12%   (micro-label, sparkline; temperature hidden below warn)
+//   sport: SYS//▮▯▯▯▯06%  MEM::▮▮▯▯▯26%  THM//▮▮▯▯▯36°  (segmented gauges)
+// Structure tone throughout; temperature turns warning at warnC, error at hotC.
 Rectangle {
     id: root
     property var cpu: []
@@ -13,7 +16,10 @@ Rectangle {
     property var prevCpu: null                    // [busy, total] of the last sample
     readonly property int history: 30
     readonly property bool hovered: mouse.containsMouse
-    readonly property bool hot: tempC >= 85
+    readonly property int warnC: 75
+    readonly property int hotC: 85
+    readonly property bool hot: tempC >= hotC
+    readonly property bool warm: tempC >= warnC
 
     implicitWidth: row.implicitWidth + Theme.sm * 2
     implicitHeight: Theme.barHeight - Theme.xs * 2
@@ -59,20 +65,37 @@ Rectangle {
     Timer { interval: 2000; running: true; repeat: true; triggeredOnStart: true; onTriggered: sampler.running = true }
 
     component Stat: Row {
-        property string icon
+        id: stat
+        property string prefix
         property string value
         property var values
-        property color tone
+        property real now: 0                      // 0..1, for the HUD gauge
+        property color tone: Theme.fgMuted
+        property bool alert: false
         spacing: Theme.xs
         Text {
-            text: parent.icon; color: parent.tone
-            font.family: Theme.fontUi; font.pointSize: Theme.fontMd
+            text: stat.prefix
+            color: Theme.fgFaint
+            font.family: Theme.fontBar; font.pointSize: Theme.fontMicro
+            font.weight: Font.Medium
+            font.letterSpacing: Theme.microSpacing
             anchors.verticalCenter: parent.verticalCenter
         }
-        Sparkline { values: parent.values; lineColor: parent.tone; anchors.verticalCenter: parent.verticalCenter }
-        Text {
-            text: parent.value; color: Theme.fgMuted
-            font.family: Theme.fontUi; font.pointSize: Theme.fontSm
+        Sparkline {
+            visible: !Theme.blocks
+            values: stat.values; lineColor: stat.tone
+            anchors.verticalCenter: parent.verticalCenter
+        }
+        Gauge {
+            visible: Theme.blocks
+            value: stat.now
+            alert: stat.alert ? stat.tone : "transparent"
+            anchors.verticalCenter: parent.verticalCenter
+        }
+        Readout {
+            text: stat.value; color: stat.alert ? stat.tone : Theme.fg
+            font.family: Theme.fontBar; font.pointSize: Theme.fontData
+            font.weight: Font.DemiBold
             anchors.verticalCenter: parent.verticalCenter
         }
     }
@@ -81,9 +104,24 @@ Rectangle {
         id: row
         anchors.centerIn: parent
         spacing: Theme.md
-        Stat { icon: "󰻠"; tone: Theme.accentSoft; values: root.cpu; value: `${Math.round(root.last(root.cpu) * 100)}%` }
-        Stat { icon: "󰍛"; tone: Theme.accentAlt;  values: root.mem; value: `${Math.round(root.last(root.mem) * 100)}%` }
-        Stat { icon: "󰔏"; tone: root.hot ? Theme.error : Theme.accent; values: root.temp; value: `${Math.round(root.tempC)}°` }
+        Stat {
+            prefix: Theme.sport ? "SYS//" : "CPU"
+            values: root.cpu; now: root.last(root.cpu)
+            value: Theme.sport ? `${Theme.pad(root.last(root.cpu) * 100)}%` : `${Math.round(root.last(root.cpu) * 100)}%`
+        }
+        Stat {
+            prefix: Theme.sport ? "MEM::" : "MEM"
+            values: root.mem; now: root.last(root.mem)
+            value: Theme.sport ? `${Theme.pad(root.last(root.mem) * 100)}%` : `${Math.round(root.last(root.mem) * 100)}%`
+        }
+        Stat {
+            prefix: Theme.sport ? "THM//" : "TMP"
+            visible: !Theme.hideIdle || root.warm           // nominal: hidden in zen
+            alert: root.warm
+            tone: root.hot ? Theme.error : root.warm ? Theme.warning : Theme.fgMuted
+            values: root.temp; now: root.tempC / 100
+            value: Theme.sport ? `${Theme.pad(root.tempC)}°` : `${Math.round(root.tempC)}°`
+        }
     }
 
     MouseArea {

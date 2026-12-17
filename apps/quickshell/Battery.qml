@@ -3,6 +3,7 @@ import Quickshell.Services.UPower
 import QtQuick
 
 // Click: toggle time remaining.
+// zen: BAT 87%  (hidden when full on AC)  ·  sport: PWR ▮▮▮▮▯ 087
 BarItem {
     id: root
     property bool showTime: false
@@ -10,7 +11,6 @@ BarItem {
     readonly property int pct: Math.round((dev?.percentage ?? 0) * ((dev?.percentage ?? 0) <= 1 ? 100 : 1))
     readonly property bool charging: dev && (dev.state === UPowerDeviceState.Charging
         || dev.state === UPowerDeviceState.FullyCharged || dev.state === UPowerDeviceState.PendingCharge)
-    readonly property var icons: ["󰁻", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
 
     function fmt(s) {
         if (!s) return "—"
@@ -18,11 +18,14 @@ BarItem {
         return `${h}h ${String(m).padStart(2, "0")}m`
     }
 
-    visible: dev?.isLaptopBattery ?? false
-    text: `${showTime ? fmt(charging ? dev.timeToFull : dev.timeToEmpty) : pct + "%"}  ${charging ? "󰂄" : icons[Math.min(5, Math.floor(pct / 17))]}`
-    // theme colours: accent while charging, the soft accent on battery;
-    // only a critical battery (<= 20%) breaks out, in red and pulsing
-    textColor: charging ? Theme.accent : pct <= 20 ? Theme.error : Theme.accentSoft
+    shown: dev?.isLaptopBattery ?? false
+    idle: charging && pct >= 99
+    prefix: Theme.sport ? (charging ? "PWR+" : "PWR") : (charging ? "CHG" : "BAT")
+    text: showTime ? fmt(charging ? dev.timeToFull : dev.timeToEmpty)
+        : Theme.blocks ? Theme.pad(pct, 3) : `${pct}%`
+    gauge: Theme.blocks && !showTime ? pct / 100 : -1
+    // foreground like every value; only a critical battery breaks out (red, pulsing)
+    textColor: !charging && pct <= 20 ? Theme.error : Theme.fg
     tooltip: charging ? `Charging · full in ${fmt(dev?.timeToFull)}` : `On battery · ${fmt(dev?.timeToEmpty)} left`
     onClicked: showTime = !showTime
 

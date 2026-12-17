@@ -26,6 +26,31 @@ Singleton {
     readonly property int colorFade: {{ motion.theme | ms }}   // ms, matches the wallpaper transition
 
     readonly property string paletteName: c.paletteName ?? ""
+
+    // ── mode (ds mode): how the bar reads. Also from theme.json, so a mode
+    //    switch restyles the bar in place.
+    readonly property string mode: c.mode ?? "zen"
+    readonly property bool sport: mode === "sport"          // the HUD readouts
+    readonly property bool blocks: (c.gauge ?? "") === "blocks"
+    readonly property bool hideIdle: c.hideIdle ?? false
+    // motion (ms), per mode: calm in zen, taut in sport; never overshoots
+    readonly property int fast: c.fast ?? 150
+    readonly property int normal: c.normal ?? 250
+    readonly property int slow: c.slow ?? 400
+    readonly property int easing: ({ OutCubic: Easing.OutCubic, OutQuart: Easing.OutQuart,
+                                     OutQuint: Easing.OutQuint, OutExpo: Easing.OutExpo })[c.easing] ?? Easing.OutCubic
+    readonly property string fontBar: c.fontBar ?? "{{ font.ui }}"
+    readonly property int radiusSm: c.radiusSm ?? 0
+    readonly property int radiusMd: c.radiusMd ?? 0
+    readonly property int radiusLg: c.radiusLg ?? 0
+
+    // segmented gauge: gauge(0.6, 5) -> "▮▮▮▯▯"
+    function gauge(frac, n) {
+        const k = Math.max(0, Math.min(n, Math.round(frac * n)))
+        return "▮".repeat(k) + "▯".repeat(n - k)
+    }
+    // zero-padded number: pad(6) -> "06"
+    function pad(v, n) { return String(Math.round(v)).padStart(n ?? 2, "0") }
     readonly property bool barOutline: c.barOutline ?? false
     property color bg: c.bg ?? "#808080"
     property color bgAlt: c.bgAlt ?? "#808080"
@@ -78,9 +103,6 @@ Singleton {
     Behavior on accentLine { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
 
     // ── shape
-    readonly property int radiusSm: {{ shape.radius_sm }}
-    readonly property int radiusMd: {{ shape.radius_md }}
-    readonly property int radiusLg: {{ shape.radius_lg }}
     readonly property int borderWidth: {{ shape.border }}
     readonly property int hairline: {{ shape.hairline }}
 
@@ -100,9 +122,9 @@ Singleton {
     readonly property real fontSm: {{ font.size_sm }}
     readonly property real fontMd: {{ font.size_md }}
     readonly property real fontLg: {{ font.size_lg }}
-
-    // ── motion (ms)
-    readonly property int fast: {{ motion.fast | ms }}
-    readonly property int normal: {{ motion.normal | ms }}
-    readonly property int slow: {{ motion.slow | ms }}
+    // type tiers (see tokens.toml): data = live values, micro = labels
+    readonly property real fontDisplay: {{ font.display }}
+    readonly property real fontData: {{ font.data }}
+    readonly property real fontMicro: {{ font.micro }}
+    readonly property real microSpacing: {{ font.micro_spacing }}
 }

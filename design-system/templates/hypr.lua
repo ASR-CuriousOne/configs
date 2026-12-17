@@ -8,7 +8,10 @@ return {
 	rounding        = {{ shape.radius_md }},
 	gaps_in         = {{ space.gap_inner }},
 	gaps_out        = {{ space.gap_outer }},
-	active_border   = { colors = { "{{ color.accent | hypr:0.93 }}", "{{ color.accent_alt | hypr:0.93 }}" }, angle = 45 },
+	-- mode ({{ mode.name }}): animation durations multiplier (zen calmer, sport crisper)
+	anim_scale      = {{ motion.anim_scale }},
+	-- focus is the accent alone (it marks focus everywhere: workspace, row, cursor)
+	active_border   = "{{ color.accent | hypr:0.93 }}",
 	inactive_border = "{{ color.border | hypr:0.67 }}",
 	shadow = {
 		enabled      = true,

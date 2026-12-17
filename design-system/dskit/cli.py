@@ -9,7 +9,7 @@ import argparse
 import sys
 import tomllib
 
-from . import DSError, palettes, switch, wallpapers
+from . import DSError, modes, palettes, switch, wallpapers
 from .build import BuildReport, build, render_all
 from .checks import contrast_report
 from .color import hex_to_rgb
@@ -78,6 +78,9 @@ def cmd_list(args) -> int:
             wall += " (missing!)"
         kind = "generated" if p.generated else "hand-made"
         print(f"  {'●' if p.name == cur else '○'} {p.name:<20} {kind:<10} {wall}")
+    print("modes:")
+    for name in modes.names():
+        print(f"  {'●' if name == modes.current() else '○'} {name}")
     print("targets:")
     for t in all_targets():
         print(f"  [{'on ' if t.enabled else 'off'}] {t.name:<16} -> {t.output}")
@@ -134,6 +137,20 @@ def cmd_extract(args) -> int:
     return 0
 
 
+def cmd_mode(args) -> int:
+    cur = modes.current()
+    if not args.mode:                          # list
+        for name in modes.names():
+            desc = modes.load(name)["mode"].get("description", "")
+            print(f"  {'●' if name == cur else '○'} {name:<12} {desc}")
+        return 0
+    name = modes.toggle() if args.mode == "toggle" else args.mode
+    modes.set_current(name)
+    print(f"mode → {name}")
+    print_build(build())
+    return 0
+
+
 def cmd_rename(args) -> int:
     r = wallpapers.rename(args.old, args.new)
     print(f"  ✓ palette {r.old} -> {r.new}")
@@ -179,6 +196,8 @@ def parser() -> argparse.ArgumentParser:
     y = add("sync", cmd_sync, "generate palettes for new images in wallpapers/")
     y.add_argument("--force", action="store_true",
                    help="regenerate generated palettes too (hand-made ones are never touched)")
+    m = add("mode", cmd_mode, "switch the style mode (zen, sport, …), then build; no argument: list")
+    m.add_argument("mode", nargs="?", help="a mode name, or 'toggle' for the next one")
     r = add("rename", cmd_rename, "rename a palette (and its wallpaper file)")
     r.add_argument("old")
     r.add_argument("new", help="lowercase letters, digits and '-'")

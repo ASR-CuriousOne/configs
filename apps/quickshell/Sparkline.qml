@@ -4,7 +4,7 @@ import QtQuick
 Canvas {
     id: root
     property var values: []
-    property color lineColor: Theme.accentSoft
+    property color lineColor: Theme.fgMuted
     property int samples: 30
 
     implicitWidth: 36

@@ -82,6 +82,7 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + arrows` | move window |
 | `SUPER + Escape` | power menu (wlogout) |
 | `SUPER + W` | pick a wallpaper (switches the whole theme) |
+| `SUPER + SHIFT + M` | switch mode: zen (touring) ↔ sport (HUD) |
 | `SUPER + SHIFT + W` | restart the bar |
 | `SUPER + SHIFT + C` | colour picker |
 | `PRINT` / `SUPER + PRINT` / `SUPER + SHIFT + PRINT` | screenshot: screen / window / region |
@@ -97,8 +98,9 @@ scroll on volume for ±1%.
 Media (left, any media player: Spotify, browsers, …; hover for the track): click to
 play/pause, scroll for next/previous track, right-click to switch between
 players; the visualizer next to it moves with the audio (needs `cava`).
-CPU / memory / temperature graphs (right): click to open btop; the
-temperature turns red at 85 °C.
+CPU / memory / temperature (left, next to media): click to open btop; the
+temperature appears in zen only from 75 °C (warning colour), red from 85 °C.
+In zen the network hides while connected and Bluetooth while idle.
 
 ## What you edit vs what is generated
 

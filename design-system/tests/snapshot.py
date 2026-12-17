@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from dskit import palettes
+from dskit import modes, palettes
 from dskit.paths import ROOT, WALLPAPERS
 from dskit.targets import load_targets, produce
 from dskit.tokens import load_tokens
@@ -34,13 +34,21 @@ def render_snapshot() -> dict[str, str]:
     """render/<palette>/<target> digests + reload/<palette>/<target> commands."""
     out = {}
     for pal in palettes.all_palettes():
-        tok = load_tokens(pal.name)
+        tok = load_tokens(pal.name, modes.DEFAULT)
         for target in load_targets():
             if target.mode != "file":
                 continue                    # region targets depend on a local file
             out[f"render/{pal.name}/{target.name}"] = _digest(produce(target, tok))
             if target.reload:
                 out[f"reload/{pal.name}/{target.name}"] = _portable(target.reload_command(tok))
+    # every other mode, with the default palette: render@<mode>/<target>
+    for mode in modes.names():
+        if mode == modes.DEFAULT:
+            continue
+        tok = load_tokens("fuji", mode)
+        for target in load_targets():
+            if target.mode == "file":
+                out[f"render@{mode}/{target.name}"] = _digest(produce(target, tok))
     return out
 
 

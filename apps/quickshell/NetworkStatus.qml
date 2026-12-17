@@ -3,6 +3,7 @@ import Quickshell.Networking
 import QtQuick
 
 // Click: nmtui.
+// zen: NET off  (hidden while connected)  ·  sport: NET[82] / NET[ETH] / NET[--]
 BarItem {
     id: root
     readonly property var devices: Networking.devices.values
@@ -11,8 +12,12 @@ BarItem {
     readonly property var net: wifi ? wifi.networks.values.find(n => n.connected) ?? null : null
     readonly property int strength: Math.round((net?.signalStrength ?? 0) * (net && net.signalStrength <= 1 ? 100 : 1))
 
-    text: wired ? "󰈀" : !wifi ? "󰤮" : strength > 75 ? "󰤨" : strength > 50 ? "󰤥" : strength > 25 ? "󰤢" : "󰤟"
-    textColor: wired || wifi ? Theme.accentSoft : Theme.fgFaint
+    prefix: "NET"
+    text: Theme.sport ? (wired ? "[ETH]" : wifi ? `[${Theme.pad(strength)}]` : "[--]")
+                    : (wired ? "eth" : wifi ? `${strength}%` : "off")
+    // connected = nominal (hidden in zen); disconnected = alert, in red
+    idle: wired || wifi
+    textColor: wired || wifi ? Theme.fg : Theme.error
     tooltip: wired ? `${wired.name}  (wired)`
         : wifi ? `${net?.name ?? "connected"}\n${wifi.name} · ${strength}%`
         : "Disconnected"

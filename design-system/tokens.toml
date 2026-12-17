@@ -7,6 +7,7 @@
 # Default palette for a fresh machine. `ds use` / `ds pick` remember your choice
 # per machine in ~/.local/state/ds/palette (so switching never dirties git).
 palette = "fuji"
+mode    = "zen"         # default style layer (modes/); `ds mode` switches it per machine
 
 # ── Colour roles ─────────────────────────────────────────────────────────────
 # Apps never use raw palette colours; they use these roles. Re-point a role
@@ -81,9 +82,17 @@ bar_height = 30  # px, top bar
 [font]
 ui      = "JetBrainsMono Nerd Font"        # bar, launcher, notifications, dialogs
 mono    = "JetBrainsMono Nerd Font Mono"   # terminal, editor
+bar     = "JetBrainsMono Nerd Font"        # the top bar (a mode can give it a display font)
 size_sm = 10   # pt
 size_md = 11   # pt — default everywhere
 size_lg = 12   # pt — launcher input
+# type tiers (bar and other UI): display = hero text (lock clock, banners),
+# data = live values (bright, semibold), micro = labels (CPU, MEM: small,
+# uppercase, spaced, muted). Body text uses size_md.
+display = 20   # pt
+data    = 11   # pt
+micro   = 8    # pt
+micro_spacing = 1.2   # px of extra letter spacing on micro-labels
 
 # ── Effects ──────────────────────────────────────────────────────────────────
 [effect]
@@ -106,3 +115,4 @@ fast   = "0.15s"
 normal = "0.25s"
 slow   = "0.40s"
 theme  = "1.2s"    # colour fade on a theme switch (bar), alongside the wallpaper
+anim_scale = 1.0   # Hyprland animation durations multiplier (modes set it)

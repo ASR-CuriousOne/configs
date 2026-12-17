@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Sport — the HUD. In-universe terminal software (Nostromo, Blade Runner 2049,
+#  a netrunner deck), not gamer RGB: Chakra Petch in the bar, protocol readouts
+#  (SYS//06%, PWR[100]), segmented gauges, bracketed zero-padded workspaces,
+#  square corners, taut fast motion. The accent stays reserved for focus.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[mode]
+description = "HUD: square corners, protocol readouts, segmented gauges, fast motion"
+gauge       = "blocks"    # ▮▮▮▯▯
+hide_idle   = false       # every readout stays on screen
+easing      = "OutQuart"  # taut, no overshoot
+
+[shape]
+radius_sm = 0
+radius_md = 0
+radius_lg = 0
+
+[font]
+bar = "Chakra Petch"
+
+[motion]
+fast       = "0.12s"
+normal     = "0.18s"
+slow       = "0.25s"
+anim_scale = 0.7          # Hyprland animations ×0.7: crisp

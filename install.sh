@@ -111,6 +111,8 @@ else
         [ ${#missing_aur[@]} -gt 0 ] && warn "missing (AUR): ${missing_aur[*]}"
         info "re-run with --deps to install them"
     fi
+    # UI fonts that aren't packaged (Space Grotesk, Chakra Petch)
+    [ "$DEPS" = 1 ] && { "$REPO/packages/fonts.sh" || warn "some fonts failed to download"; }
 fi
 
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null \

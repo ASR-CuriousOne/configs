@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Zen — touring mode. Calm, quiet, stripped back: soft 4–6px corners, Space
+#  Grotesk in the bar, dim uppercase micro-labels (CPU 12%), thin line graphs,
+#  relaxed motion, and status that stays hidden while everything is nominal.
+#  Switch with `ds mode` / SUPER + SHIFT + M. Any section of tokens.toml can be
+#  overridden here; [mode] values are available to templates as mode.*.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[mode]
+description = "touring: calm, soft corners, micro-labels, nominal status hidden"
+gauge       = "line"      # CPU / MEM / temperature: sparkline
+hide_idle   = true        # hidden while nominal: network connected, temperature
+                          # below warn, Bluetooth idle, battery full on AC
+easing      = "OutCubic"  # bar animations (Qt easing name)
+
+[shape]
+radius_sm = 4             # chips, hover highlights
+radius_md = 5             # windows, inputs, rows
+radius_lg = 6             # bar, launcher, notifications, popups
+
+[font]
+bar = "Space Grotesk"
+
+[motion]
+fast       = "0.18s"
+normal     = "0.32s"
+slow       = "0.50s"
+anim_scale = 1.2          # Hyprland animation durations ×1.2: unhurried

@@ -4,11 +4,13 @@ import QtQuick
 
 // Night-light colour temperature (wl-gammarelay).
 // Scroll: ±100K. Double-click: reset to neutral (resetTemp).
+// zen: CCT 6500  ·  sport: CCT[6500]   (correlated colour temperature, K)
 BarItem {
     id: root
     property string temp: "…"
     readonly property int resetTemp: 6500   // neutral daylight; no colour shift
-    text: temp + "  󰖔"
+    prefix: "CCT"
+    text: Theme.sport ? `[${temp}]` : temp
     tooltip: "Colour temperature — scroll to adjust, double-click to reset"
     Process {
         id: proc

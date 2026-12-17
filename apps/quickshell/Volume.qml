@@ -3,6 +3,7 @@ import Quickshell.Services.Pipewire
 import QtQuick
 
 // Scroll: ±1%. Left click: pavucontrol. Right/middle click: mute.
+// zen: VOL 40%  ·  sport: VOL ▮▮▯▯▯ 040  (AUD/HP on headphones)
 BarItem {
     id: root
     readonly property var sink: Pipewire.defaultAudioSink
@@ -12,8 +13,11 @@ BarItem {
 
     PwObjectTracker { objects: [root.sink] }
 
-    text: !audio ? "" : audio.muted ? "󰝟  muted" : `${headphones ? "󰋋" : pct < 34 ? "󰕿" : pct < 67 ? "󰖀" : "󰕾"}  ${pct}%`
-    textColor: audio?.muted ? Theme.fgFaint : Theme.accentSoft
+    prefix: headphones ? (Theme.sport ? "AUD" : "HP") : "VOL"
+    text: !audio ? "" : audio.muted ? (Theme.sport ? "[MUTE]" : "muted")
+        : Theme.blocks ? Theme.pad(pct, 3) : `${pct}%`
+    gauge: Theme.blocks && audio && !audio.muted ? Math.min(1, pct / 100) : -1
+    textColor: audio?.muted ? Theme.fgFaint : Theme.fg
     tooltip: sink?.description ?? ""
     onScrolled: d => { if (audio) audio.volume = Math.max(0, Math.min(1.5, audio.volume + d * 0.01)) }
     onClicked: m => {

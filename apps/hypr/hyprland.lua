@@ -131,31 +131,38 @@ hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1.0
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
 --- ANIMATIONS ---
+-- speeds are Hyprland's (×100ms); ds.anim_scale comes from the mode (ds mode):
+-- zen stretches them, sport tightens them. All curves are overshoot-free.
+local anim_scale = ds.anim_scale or 1
+local function animation(spec)
+	spec.speed = spec.speed * anim_scale
+	hl.animation(spec)
+end
 -- Global and Borders
-hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
+animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
 
 -- Windows
-hl.animation({ leaf = "windows", enabled = true, speed = 4.79, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, bezier = "easeOutQuint", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
+animation({ leaf = "windows", enabled = true, speed = 4.79, bezier = "easeOutQuint" })
+animation({ leaf = "windowsIn", enabled = true, speed = 4.1, bezier = "easeOutQuint", style = "popin 87%" })
+animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
 
 -- Fading
-hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
+animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
+animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
+animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
 
 -- Layers
-hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
-hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
+animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
+animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
+animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
+animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
 
 -- Workspaces
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
+animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 
 --- WINDOW RULES ---
 -- Ignore apps asking to maximize themselves (keeps the tiling layout intact).
@@ -186,6 +193,7 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -x quickshell; quickshell -d"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/ds pick")) -- wallpaper + theme picker
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.local/bin/ds mode toggle")) -- telemetry <-> HUD
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 3 -c 24 -r 24"))
 
 -- Move the focused window

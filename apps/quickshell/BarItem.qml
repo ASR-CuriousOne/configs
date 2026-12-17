@@ -1,33 +1,66 @@
 import QtQuick
 
-// One clickable bar segment: label, hover highlight, optional tooltip.
+// One clickable bar segment: micro-label + live value, hover highlight, tooltip.
+//   micro-label (prefix): small, uppercase, spaced, structure tone: it recedes
+//   value: data tier (semibold, full foreground), width-stable digits
+// Accent is for focus only: hover; alerts set textColor to error/warning.
 Rectangle {
     id: root
+    property string prefix: ""
+    property color prefixColor: Theme.fgFaint
     property string text: ""
-    property color textColor: Theme.accentSoft
+    property real gauge: -1          // 0..1 shows a segmented gauge before the value
+    property color textColor: Theme.fg
     property bool bold: false
     property string tooltip: ""
     property bool hoverAccent: true
+    // shown: the module has something to show (e.g. a battery exists)
+    // idle: nominal, nothing worth attention; hidden in modes with hide_idle (zen)
+    property bool shown: true
+    property bool idle: false
     signal clicked(var mouse)
     signal doubleClicked(var mouse)
     signal scrolled(int direction)   // +1 up, -1 down
     readonly property bool hovered: mouse.containsMouse
 
-    implicitWidth: label.implicitWidth + Theme.sm * 2
+    visible: shown && !(Theme.hideIdle && idle)
+    implicitWidth: row.implicitWidth + Theme.sm * 2
     implicitHeight: Theme.barHeight - Theme.xs * 2
     radius: Theme.radiusSm
     color: hovered ? Theme.surfaceHi : "transparent"
-    Behavior on color { ColorAnimation { duration: Theme.fast } }
+    Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
 
-    Text {
-        id: label
+    Row {
+        id: row
         anchors.centerIn: parent
-        text: root.text
-        color: root.hovered && root.hoverAccent ? Theme.accentAlt : root.textColor
-        font.family: Theme.fontUi
-        font.pointSize: Theme.fontMd
-        font.bold: root.bold
-        Behavior on color { ColorAnimation { duration: Theme.fast } }
+        spacing: Theme.xs + 2
+
+        Text {
+            visible: root.prefix !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.prefix
+            color: root.prefixColor
+            font.family: Theme.fontBar
+            font.pointSize: Theme.fontMicro
+            font.weight: Font.Medium
+            font.capitalization: Font.AllUppercase
+            font.letterSpacing: Theme.microSpacing
+        }
+        Gauge {
+            visible: root.gauge >= 0
+            anchors.verticalCenter: parent.verticalCenter
+            value: root.gauge
+            alert: root.textColor === Theme.error ? Theme.error : "transparent"
+        }
+        Readout {
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.text
+            color: root.hovered && root.hoverAccent ? Theme.accent : root.textColor
+            font.family: Theme.fontBar
+            font.pointSize: Theme.fontData
+            font.weight: root.bold ? Font.Bold : Font.DemiBold
+            Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
+        }
     }
 
     MouseArea {

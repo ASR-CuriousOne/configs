@@ -2,7 +2,8 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// Audio visualizer: cava's bars, shaded from accent to accentAlt.
+// Audio visualizer: cava's bars in the foreground tone; a bar turns accent
+// only in the top 20% of its range (meters ramp into the accent).
 // Runs only while `active` (something is playing); hidden without cava.
 Item {
     id: root
@@ -43,11 +44,8 @@ Item {
                 height: Math.max(2, level * (root.implicitHeight - 4))
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 1
-                // accent on the left, fading into the secondary accent on the right
-                color: Qt.rgba(
-                    Theme.accent.r + (Theme.accentAlt.r - Theme.accent.r) * index / (root.bars - 1),
-                    Theme.accent.g + (Theme.accentAlt.g - Theme.accent.g) * index / (root.bars - 1),
-                    Theme.accent.b + (Theme.accentAlt.b - Theme.accent.b) * index / (root.bars - 1), 1)
+                color: level > 0.8 ? Theme.accent : Theme.fgMuted
+                opacity: 0.85
                 Behavior on height { NumberAnimation { duration: 40 } }
             }
         }

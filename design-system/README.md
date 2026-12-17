@@ -16,6 +16,7 @@ regenerated and running apps reload live.
 | `ds sync [--force]` | generate palettes for new images in `wallpapers/` |
 | `ds extract <image> [name]` | copy one image into `wallpapers/` and generate its palette |
 | `ds rename <old> <new>` | rename a palette and its wallpaper file (the active palette follows) |
+| `ds mode [name\|toggle]` | switch the style mode (`zen`, `sport`), then build; no argument lists them |
 | `ds pick` | rofi thumbnail picker (`SUPER + W`) |
 | `ds next` / `ds prev` | cycle wallpapers/palettes |
 | `ds --help`, `ds <command> --help` | usage |
@@ -35,6 +36,31 @@ written unless all of them succeed (an unknown token fails the build).
    roles, so `accent = "orange"` changes Hyprland borders, rofi, mako, kitty
    tabs, the bar, lualine, Telescope and tmux together.
 3. **Scales**: `shape.*`, `space.*`, `font.*`, `effect.*`, `motion.*`.
+4. **Mode** (`modes/<name>.toml`): a style layer on top, independent of the
+   palette (any wallpaper works in any mode). It can override any scale above
+   and adds `mode.*` tokens that say how the UI *reads*. Switch with
+   `ds mode` / `SUPER + SHIFT + M`; the active one is per-machine state.
+
+### Modes
+| | zen (default, touring) | sport (HUD) |
+|---|---|---|
+| bar font | Space Grotesk | Chakra Petch |
+| readouts | micro-labels: `CPU 12%`, `VOL 40%` | protocol: `SYS//06%`, `PWR ▮▮▮▯▯ 056`, `NET[82]` |
+| gauges | sparklines | drawn segmented gauges (top 20% in the accent) |
+| workspaces | `1 2 3`, accent line under the active one | `[01] ·02· ▶03◀` |
+| nominal status | hidden: network connected, temperature < 75 °C, Bluetooth idle, battery full | always shown |
+| corners | 4–6px | square (`radius_* = 0`) |
+| motion | calm (bar 180–500ms, Hyprland ×1.2) | taut (bar 120–250ms, Hyprland ×0.7) |
+
+Both modes follow the same rules: values in the full foreground at the data
+tier (fixed-width digits, so readouts never shift), labels small, uppercase and
+muted, the main accent only for focus (active workspace, active window border,
+hover), warning/error only for alerts. Fonts that aren't packaged come from
+`packages/fonts.sh` (run by `install.sh --deps`).
+
+The bar reads the mode from `theme.json`, which it watches, so a mode switch
+restyles it in place; `Theme.qml` must stay identical across modes (a test
+checks this).
 
 ### Shape rules (sharp system)
 - small things (workspace cells, hover highlights, chips) → `radius_sm` (2px)

@@ -82,13 +82,13 @@ Scope {
                     }
                     Text {
                         anchors.left: parent.left
-                        text: "‹"; color: prev.containsMouse ? Theme.accentAlt : Theme.fgMuted
+                        text: "‹"; color: prev.containsMouse ? Theme.accent : Theme.fgMuted
                         font { family: Theme.fontUi; pointSize: Theme.fontLg }
                         MouseArea { id: prev; anchors.fill: parent; hoverEnabled: true; onClicked: pop.shift(-1) }
                     }
                     Text {
                         anchors.right: parent.right
-                        text: "›"; color: next.containsMouse ? Theme.accentAlt : Theme.fgMuted
+                        text: "›"; color: next.containsMouse ? Theme.accent : Theme.fgMuted
                         font { family: Theme.fontUi; pointSize: Theme.fontLg }
                         MouseArea { id: next; anchors.fill: parent; hoverEnabled: true; onClicked: pop.shift(1) }
                     }
@@ -118,7 +118,7 @@ Scope {
                         implicitWidth: 28
                         implicitHeight: 24
                         radius: Theme.radiusSm
-                        color: isToday ? Theme.accentAlt : "transparent"
+                        color: isToday ? Theme.accent : "transparent"
                         Text {
                             anchors.centerIn: parent
                             text: parent.model.day
