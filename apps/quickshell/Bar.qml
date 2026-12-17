@@ -27,7 +27,7 @@ PanelWindow {
             spacing: Theme.xs
             Clock {}
             Media {}
-            SysStats {}
+            Strip {}
         }
 
         Workspaces { anchors.centerIn: parent }
@@ -35,10 +35,7 @@ PanelWindow {
         Row {
             anchors { right: parent.right; rightMargin: Theme.xs; verticalCenter: parent.verticalCenter }
             spacing: Theme.xs
-            Gamma {}
-            Volume {}
-            BluetoothStatus {}
-            NetworkStatus {}
+            Slot {}          // night light + volume; takes over on any change
             Battery {}
         }
     }

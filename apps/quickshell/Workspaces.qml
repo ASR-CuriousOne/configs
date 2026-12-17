@@ -2,8 +2,8 @@ import Quickshell.Hyprland
 import QtQuick
 
 // Workspaces.
-//   zen:   plain numbers; active = accent + a thin line under it,
-//          occupied = text colour, empty = faint
+//   zen:   shape-shifting dashes: · empty, ─ occupied, ━━ active (accent);
+//          they morph as you switch. Hover shows the number.
 //   sport: zero-padded and bracketed: [01] occupied, ·04· empty, ▶03◀ active
 //   The accent marks focus only: the active workspace.
 Row {
@@ -23,36 +23,49 @@ Row {
             readonly property int wsId: index + 1
             readonly property bool active: wsId === root.activeId
             readonly property bool occupied: Hyprland.workspaces.values.some(w => w.id === wsId && w.toplevels.values.length > 0)
-            readonly property string label: !Theme.sport ? String(wsId)
-                : active ? `▶${Theme.pad(wsId)}◀` : occupied ? `[${Theme.pad(wsId)}]` : `·${Theme.pad(wsId)}·`
+            readonly property string label: active ? `▶${Theme.pad(wsId)}◀` : occupied ? `[${Theme.pad(wsId)}]` : `·${Theme.pad(wsId)}·`
 
-            width: Math.max(Theme.barHeight - Theme.sm, num.implicitWidth + Theme.sm * 2)
+            width: Theme.sport ? num.implicitWidth + Theme.sm * 2 : 30
             height: Theme.barHeight - Theme.sm
             radius: Theme.radiusSm
             color: hover.containsMouse ? Theme.surfaceHi : "transparent"
             Behavior on width { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
             Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
 
+            // sport: bracketed tag
             Text {
                 id: num
+                visible: Theme.sport
                 anchors.centerIn: parent
                 text: cell.label
                 color: cell.active ? Theme.accent : (cell.occupied ? Theme.fg : Theme.fgFaint)
                 font.family: Theme.fontBar
                 font.pointSize: Theme.fontSm
-                font.features: { "tnum": 1 }
                 font.bold: cell.active
+                font.features: { "tnum": 1 }
                 Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
             }
-            // telemetry: thin accent line under the active workspace
+            // zen: the dash (· ─ ━━), or the number while hovered
             Rectangle {
-                visible: !Theme.sport
-                anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
-                width: cell.active ? parent.width - Theme.sm : 0
-                height: 2
-                radius: 1
-                color: Theme.accent
+                visible: !Theme.sport && !hover.containsMouse
+                anchors.centerIn: parent
+                width: cell.active ? 20 : cell.occupied ? 10 : 3
+                height: cell.active ? 3 : cell.occupied ? 2 : 3
+                radius: height / 2
+                color: cell.active ? Theme.accent : cell.occupied ? Theme.fg : Theme.fgFaint
                 Behavior on width { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
+                Behavior on height { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
+                Behavior on color { ColorAnimation { duration: Theme.normal; easing.type: Theme.easing } }
+            }
+            Text {
+                visible: !Theme.sport && hover.containsMouse
+                anchors.centerIn: parent
+                text: Theme.pad(cell.wsId)
+                color: cell.active ? Theme.accent : Theme.fg
+                font.family: Theme.fontBar
+                font.pointSize: Theme.fontSm
+                font.weight: Font.DemiBold
+                font.features: { "tnum": 1 }
             }
             MouseArea {
                 id: hover

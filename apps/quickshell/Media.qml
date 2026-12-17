@@ -28,15 +28,11 @@ Rectangle {
 
         Visualizer { active: root.playing && root.visible }
 
-        Text {
-            // typographic, no pictogram: telemetry ‖ / ▶, HUD [‖] / [▶]
-            text: Theme.sport ? (root.playing ? "[‖]" : "[▶]") : (root.playing ? "‖" : "▶")
-            color: root.hovered ? Theme.accent : Theme.fg
+        PlayIcon {
+            playing: root.playing
+            tone: root.hovered ? Theme.accent : Theme.fg
             opacity: 0.85
-            font.family: Theme.fontBar
-            font.pointSize: Theme.fontMd
             anchors.verticalCenter: parent.verticalCenter
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
         }
     }
 

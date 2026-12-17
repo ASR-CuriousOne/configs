@@ -9,6 +9,7 @@ BarItem {
     id: root
     property string temp: "…"
     readonly property int resetTemp: 6500   // neutral daylight; no colour shift
+    signal report(string label, string value, real frac)
     prefix: "CCT"
     text: Theme.sport ? `[${temp}]` : temp
     tooltip: "Colour temperature — scroll to adjust, double-click to reset"
@@ -16,7 +17,16 @@ BarItem {
         id: proc
         command: ["wl-gammarelay", "-s", "Temperature"]
         running: true
-        stdout: SplitParser { onRead: line => root.temp = line.trim() }
+        stdout: SplitParser {
+            onRead: line => {
+                const t = line.trim()
+                if (t === root.temp) return
+                root.temp = t
+                // contextual slot: 2500 K (warmest) .. 6500 K (neutral)
+                root.report(Theme.sport ? "CCT" : "NIGHT LIGHT", `${t}K`,
+                            Math.max(0, Math.min(1, (Number(t) - 2500) / 4000)))
+            }
+        }
         onExited: restart.start()
     }
     Timer { id: restart; interval: 3000; onTriggered: proc.running = true }

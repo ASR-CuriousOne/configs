@@ -13,6 +13,21 @@ BarItem {
 
     PwObjectTracker { objects: [root.sink] }
 
+    // tell the contextual slot (Slot.qml) about changes
+    signal report(string label, string value, real frac)
+    function readout() {
+        if (!audio) return
+        report(Theme.sport ? "VOL" : "VOLUME",
+               audio.muted ? "MUTE" : Theme.sport ? Theme.pad(pct, 3) : `${pct}%`,
+               audio.muted ? 0 : Math.min(1, audio.volume))
+    }
+    Connections {
+        target: root.audio
+        function onVolumeChanged() { root.readout() }
+        function onMutedChanged() { root.readout() }
+    }
+    onSinkChanged: if (sink) report(Theme.sport ? "OUT" : "OUTPUT", sink.description ?? sink.name, -1)
+
     prefix: headphones ? (Theme.sport ? "AUD" : "HP") : "VOL"
     text: !audio ? "" : audio.muted ? (Theme.sport ? "[MUTE]" : "muted")
         : Theme.blocks ? Theme.pad(pct, 3) : `${pct}%`

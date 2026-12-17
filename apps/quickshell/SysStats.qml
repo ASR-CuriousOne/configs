@@ -3,7 +3,8 @@ import Quickshell.Io
 import QtQuick
 
 // CPU, memory and CPU temperature, sampled every 2 s from /proc and the CPU's
-// hwmon sensor. Click: btop.
+// hwmon sensor. Lives on the Hardware page of the telemetry strip (Strip.qml),
+// which handles left clicks; right click: btop.
 //   zen:   CPU ⟋⟍ 12%   (micro-label, sparkline; temperature hidden below warn)
 //   sport: SYS//▮▯▯▯▯06%  MEM::▮▮▯▯▯26%  THM//▮▮▯▯▯36°  (segmented gauges)
 // Structure tone throughout; temperature turns warning at warnC, error at hotC.
@@ -15,17 +16,20 @@ Rectangle {
     property real tempC: 0
     property var prevCpu: null                    // [busy, total] of the last sample
     readonly property int history: 30
-    readonly property bool hovered: mouse.containsMouse
     readonly property int warnC: 75
     readonly property int hotC: 85
     readonly property bool hot: tempC >= hotC
     readonly property bool warm: tempC >= warnC
+    // shown on an explicit page: every stat, even the nominal temperature
+    property bool showAll: false
+    // abnormal: bubbles up to the strip's anchor when this page isn't shown
+    readonly property bool alert: warm || last(cpu) >= 0.9 || last(mem) >= 0.9
+    readonly property string alertText: warm ? `${Math.round(tempC)}°`
+        : last(cpu) >= 0.9 ? `CPU ${Math.round(last(cpu) * 100)}%` : last(mem) >= 0.9 ? `MEM ${Math.round(last(mem) * 100)}%` : ""
 
     implicitWidth: row.implicitWidth + Theme.sm * 2
     implicitHeight: Theme.barHeight - Theme.xs * 2
-    radius: Theme.radiusSm
-    color: hovered ? Theme.surfaceHi : "transparent"
-    Behavior on color { ColorAnimation { duration: Theme.fast } }
+    color: "transparent"
 
     function push(list, v) { const l = list.concat([v]); return l.length > history ? l.slice(-history) : l }
     function last(list) { return list.length ? list[list.length - 1] : 0 }
@@ -116,7 +120,7 @@ Rectangle {
         }
         Stat {
             prefix: Theme.sport ? "THM//" : "TMP"
-            visible: !Theme.hideIdle || root.warm           // nominal: hidden in zen
+            visible: root.showAll || !Theme.hideIdle || root.warm   // nominal: hidden in zen
             alert: root.warm
             tone: root.hot ? Theme.error : root.warm ? Theme.warning : Theme.fgMuted
             values: root.temp; now: root.tempC / 100
@@ -125,16 +129,8 @@ Rectangle {
     }
 
     MouseArea {
-        id: mouse
         anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
+        acceptedButtons: Qt.RightButton
         onClicked: Quickshell.execDetached(["kitty", "--class", "btop", "-e", "btop"])
-    }
-
-    Tooltip {
-        target: root
-        shown: root.hovered
-        text: `CPU ${Math.round(root.last(root.cpu) * 100)}%  ·  memory ${Math.round(root.last(root.mem) * 100)}%  ·  ${root.tempC.toFixed(1)} °C\nclick: btop`
     }
 }

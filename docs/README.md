@@ -91,16 +91,30 @@ On machines without this keyboard, the step does nothing.
 
 ## The bar
 
-Click the clock for a calendar (right-click for the full date), scroll on
-workspaces to cycle, scroll on the night-light for ±100K (double-click resets to 6500K),
-scroll on volume for ±1%.
+Everything happens inside the bar (the calendar is the one popup).
 
-Media (left, any media player: Spotify, browsers, …; hover for the track): click to
-play/pause, scroll for next/previous track, right-click to switch between
-players; the visualizer next to it moves with the audio (needs `cava`).
-CPU / memory / temperature (left, next to media): click to open btop; the
-temperature appears in zen only from 75 °C (warning colour), red from 85 °C.
-In zen the network hides while connected and Bluetooth while idle.
+**Left — clock · media · telemetry strip**
+- Clock: click for the calendar, right-click for the full date.
+- Media (any player: Spotify, browsers, …; hover for the track): click to
+  play/pause, scroll for next/previous, right-click to switch players. The
+  visualizer moves with the audio (needs `cava`).
+- Telemetry strip: one footprint, three pages. Click to cycle **Idle → Hardware
+  (CPU, memory, temperature) → Connectivity (network, Bluetooth)**; right-click
+  for btop / nmtui / bluetoothctl. Idle is a single `◇ SYS` anchor that turns
+  into an accent `◆` with the reason when something on another page is off
+  (CPU ≥ 75 °C, CPU or memory ≥ 90%, network down).
+  Also `quickshell ipc call strip next` / `strip page N`.
+
+**Centre — workspaces**: zen shows dashes (· empty, ─ occupied, ━━ active;
+hover for the number), sport shows `[01] ▶03◀`. Scroll to cycle.
+
+**Right — contextual slot · battery**
+- At rest: night light (`CCT`) and volume. Scroll them to adjust (±100K, ±1%);
+  double-click the night light to reset to 6500K, click volume for
+  pavucontrol, right-click to mute.
+- Any change to volume, output device, brightness or night light takes over the
+  same slot for 1.5 s with a live readout and gauge, then fades back.
+  (Brightness keys ping it: `quickshell ipc call slot brightness`.)
 
 ## What you edit vs what is generated
 
