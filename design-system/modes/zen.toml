@@ -17,11 +17,13 @@ prompt          = "glyph"     # shell: `dir ›`, the glyph turns red when a com
 prompt_glyph    = "›"
 launcher_prompt = "›"         # rofi input prompt
 notify_label    = "%a"        # mako: dim app-name line above the summary
+icon_cap         = "round"     # exported icons (lockscreen): Lucide's round strokes
 lock_date        = "%A  %d %B"
 lock_placeholder = "password"
 lock_fail        = "try again"
-lock_status      = ""          # sport-only readouts on the lockscreen
-lock_power       = ""
+lock_status      = ""          # sport-only readout on the lockscreen
+lock_power       = "cmd[update:30000] printf '%d%%' $(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1)"
+lock_power_x     = -72         # battery icon, left of the charge readout
 
 [shape]
 radius_sm = 4             # chips, hover highlights

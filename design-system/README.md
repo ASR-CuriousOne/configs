@@ -93,6 +93,7 @@ checks this).
 | rofi | `~/.config/rofi/theme.rasi` | next launch |
 | mako | `~/.config/mako/config` | `makoctl reload` |
 | hyprlock | `~/.config/hypr/hyprlock.conf` | read each time it locks |
+| icons | `~/.local/share/ds/icons/*.svg`: theme-coloured Lucide icons for apps that can't draw them (the lockscreen) | `hooks/icons.py` writes them |
 | wlogout | `~/.config/wlogout/style.css` | next launch |
 | nvim-colors / -lualine / -tokens | `~/.config/nvim/colors/ds.lua`, lualine theme, `lua/ds.lua` | `hooks/nvim.sh` (all open Neovims) |
 | btop | `~/.config/btop/themes/ds.theme` + options | `hooks/btop.sh` |

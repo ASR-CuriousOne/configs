@@ -83,5 +83,9 @@ element selected normal, element selected active {
     text-color:       @fg;
 }
 
-element-icon { size: 1em; vertical-align: 0.5; }
-element-text { text-color: inherit; }
+element-icon { size: 1.35em; vertical-align: 0.5; }
+element-text {
+    text-color:   inherit;
+    vertical-align: 0.5;
+    highlight:    bold {{ color.icon_media }};   /* typed letters, in the wallpaper's hue */
+}

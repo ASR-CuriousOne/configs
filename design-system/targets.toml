@@ -53,6 +53,13 @@ output   = "~/.config/mako/config"
 reload   = "makoctl reload"
 
 [[target]]
+name     = "icons"
+template = "icons.json"
+output   = "~/.local/share/ds/icons/spec.json"   # icons.py writes the SVGs next to it
+reload   = "\"{{ meta.root }}/hooks/icons.py\" ~/.local/share/ds/icons/spec.json"
+always_reload = true
+
+[[target]]
 name     = "hyprlock"
 template = "hyprlock.conf"
 output   = "~/.config/hypr/hyprlock.conf"      # read each time hyprlock starts

@@ -15,11 +15,13 @@ prompt          = "telemetry" # shell: `[dir] // 2.31s // E127 ▶` (time ≥ 0.
 prompt_glyph    = "▶"
 launcher_prompt = "RUN//"
 notify_label    = "%a //"
+icon_cap         = "square"    # exported icons: square caps, mitred joins
 lock_date        = "T//  %Y.%m.%d"
 lock_placeholder = "AUTH//"
 lock_fail        = "AUTH//DENIED  $ATTEMPTS"
 lock_status      = "SYS//LOCKED"
 lock_power       = "cmd[update:30000] printf 'PWR[%03d]' $(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1)"
+lock_power_x     = -104
 
 [shape]
 radius_sm  = 0

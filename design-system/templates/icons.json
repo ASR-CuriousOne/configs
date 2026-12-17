@@ -1,0 +1,14 @@
+{
+  "_": "ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/icons.json. hooks/icons.py turns this into ~/.local/share/ds/icons/*.svg",
+  "cap": "{{ mode.icon_cap }}",
+  "size": 96,
+  "icons": {
+    "lock":           ["lock-keyhole",     "{{ color.accent }}"],
+    "battery-full":   ["battery-full",     "{{ color.icon_power }}"],
+    "battery-medium": ["battery-medium",   "{{ color.icon_power }}"],
+    "battery-low":    ["battery-low",      "{{ color.warning }}"],
+    "battery-crit":   ["battery-low",      "{{ color.error }}"],
+    "battery-charge": ["battery-charging", "{{ color.icon_power }}"],
+    "keyboard":       ["keyboard",         "{{ color.fg_faint }}"]
+  }
+}
