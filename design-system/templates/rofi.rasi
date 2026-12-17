@@ -1,17 +1,19 @@
 /* ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/rofi.rasi
    Palette: {{ meta.name }}. Change tokens.toml and run `ds`. */
+/* Launcher: one column, structure-coloured frame; the accent only marks focus:
+   the prompt glyph and a thin bar on the left of the selected row.
+   Font and prompt come from the active mode (zen ›, sport RUN//). */
 * {
     bg:          {{ color.bg | hexa:effect.glass }};
     surface:     {{ color.surface }};
-    border-soft: {{ color.accent | hexa:effect.glow }};
+    border:      {{ color.border_strong }};
     accent:      {{ color.accent }};
-    accent-alt:  {{ color.accent_alt }};
-    on-accent:   {{ color.on_accent }};
     fg:          {{ color.fg }};
+    fg-muted:    {{ color.fg_muted }};
     fg-faint:    {{ color.fg_faint }};
     sel-bg:      {{ color.selection }};
 
-    font:             "{{ font.ui }} {{ font.size_lg }}";
+    font:             "{{ font.bar }} {{ font.size_lg }}";
     background-color: transparent;
     text-color:       @fg;
     margin:  0px;
@@ -23,8 +25,8 @@ window {
     location:         north;
     y-offset:         calc(50% - 176px);
     width:            480;
-    border:           {{ shape.border }}px;
-    border-color:     @border-soft;
+    border:           {{ shape.hairline }}px;
+    border-color:     @border;
     border-radius:    {{ shape.radius_lg }}px;
     background-color: @bg;
 }
@@ -33,15 +35,17 @@ mainbox { padding: {{ space.sm }}px; }
 
 inputbar {
     background-color: @surface;
-    border:           {{ shape.border }}px;
-    border-color:     @accent;
     border-radius:    {{ shape.radius_md }}px;
     padding:          {{ space.sm }}px {{ space.lg }}px;
     spacing:          {{ space.sm }}px;
-    children:         [ prompt, entry ];
+    children:         [ textbox-prompt-colon, entry ];
 }
 
-prompt { text-color: @accent-alt; }
+textbox-prompt-colon {
+    expand:     false;
+    str:        "{{ mode.launcher_prompt }}";
+    text-color: @accent;
+}
 
 entry {
     placeholder:       "Search";
@@ -62,19 +66,24 @@ listview {
     columns:      1;
     spacing:      {{ space.xs }}px;
     fixed-height: false;
+    scrollbar:    false;
 }
 
 element {
     padding:       {{ space.sm }}px {{ space.lg }}px;
     spacing:       {{ space.sm }}px;
-    border-radius: {{ shape.radius_md }}px;
+    border:        0 0 0 2px;            /* the focus bar: only coloured when selected */
+    border-color:  transparent;
+    border-radius: 0 {{ shape.radius_md }}px {{ shape.radius_md }}px 0;
+    text-color:    @fg-muted;
 }
 
-element normal active, element alternate active { text-color: @accent; }
+element normal active, element alternate active { text-color: @fg; }
 
 element selected normal, element selected active {
-    background-color: @accent;
-    text-color:       @on-accent;
+    background-color: @sel-bg;
+    border-color:     @accent;
+    text-color:       @fg;
 }
 
 element-icon { size: 1em; vertical-align: 0.5; }

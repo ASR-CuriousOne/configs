@@ -83,6 +83,7 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + Escape` | power menu (wlogout) |
 | `SUPER + W` | pick a wallpaper (switches the whole theme) |
 | `SUPER + SHIFT + M` | switch mode: zen (touring) ↔ sport (HUD) |
+| `SUPER + L` | lock the screen (hyprlock) |
 | `SUPER + SHIFT + W` | restart the bar |
 | `SUPER + SHIFT + C` | colour picker |
 | `PRINT` / `SUPER + PRINT` / `SUPER + SHIFT + PRINT` | screenshot: screen / window / region |
@@ -128,6 +129,7 @@ hover for the number), sport shows `[01] ▶03◀`. Scroll to cycle.
 | rofi | `apps/rofi/config.rasi` | `~/.config/rofi/theme.rasi` |
 | wlogout | `apps/wlogout/layout` | `~/.config/wlogout/style.css` |
 | mako | — | `~/.config/mako/config` |
+| hyprlock | — | `~/.config/hypr/hyprlock.conf` |
 | btop | — (btop owns `btop.conf`) | `themes/ds.theme` + 3 patched options |
 | bash | `apps/bash/bashrc` | `~/.config/bash/ds-theme.sh` (prompt + ble.sh) |
 | yazi | — | `~/.config/yazi/theme.toml` |

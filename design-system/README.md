@@ -50,6 +50,9 @@ written unless all of them succeed (an unknown token fails the build).
 | workspaces | `1 2 3`, accent line under the active one | `[01] ·02· ▶03◀` |
 | nominal status | hidden: network connected, temperature < 75 °C, Bluetooth idle, battery full | always shown |
 | corners | 4–6px | square (`radius_* = 0`); bar surfaces get 45° cuts on two opposite corners (`chamfer_sm` 3px, `chamfer_lg` 8px) |
+| prompt | `configs ›` (the glyph turns red on failure) | `[configs] // 2.31s // E127 ▶`: run time and exit code |
+| launcher / notifications | `›` prompt, app name above each notification | `RUN//` prompt, `app //` |
+| lockscreen | clock, date, password | adds `SYS//LOCKED`, `T//` date, `PWR[045]`; `AUTH//` input |
 | windows | all at full brightness | unfocused windows dim slightly (`effect.dim_inactive`) |
 | motion | calm (bar 180–500ms, Hyprland ×1.2) | taut (bar 120–250ms, Hyprland ×0.7) |
 
@@ -86,6 +89,7 @@ checks this).
 | quickshell | `~/.config/quickshell/Theme.qml` (tokens) + `theme.json` (colours) | colours fade in place (the bar watches `theme.json`); `hooks/quickshell.sh` restarts it only when `Theme.qml` changes |
 | rofi | `~/.config/rofi/theme.rasi` | next launch |
 | mako | `~/.config/mako/config` | `makoctl reload` |
+| hyprlock | `~/.config/hypr/hyprlock.conf` | read each time it locks |
 | wlogout | `~/.config/wlogout/style.css` | next launch |
 | nvim-colors / -lualine / -tokens | `~/.config/nvim/colors/ds.lua`, lualine theme, `lua/ds.lua` | `hooks/nvim.sh` (all open Neovims) |
 | btop | `~/.config/btop/themes/ds.theme` + options | `hooks/btop.sh` |

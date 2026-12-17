@@ -19,6 +19,8 @@ for _ble in /usr/share/blesh/ble.sh "$HOME/.local/share/blesh/ble.sh"; do
     [[ -f $_ble ]] && { source "$_ble"; break; }
 done
 unset _ble
+# the prompt already marks failed commands; drop ble.sh's own "[ble: exit N]" line
+[[ ${BLE_VERSION-} ]] && bleopt exec_errexit_mark=
 
 # ── language toolchains ──────────────────────────────────────────────────────
 [[ -f /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh   # node (nvm)
@@ -51,7 +53,15 @@ _ds_theme_reload() {
     source "$_ds_theme"
 }
 _ds_theme_reload
-PROMPT_COMMAND="_ds_theme_reload${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+# before each prompt: keep the last exit status (the prompt shows failures),
+# pick up theme changes, rebuild the prompt
+_ds_precmd() {
+    _ds_status=$?
+    _ds_theme_reload
+    declare -F _ds_prompt >/dev/null && _ds_prompt
+    return 0
+}
+PROMPT_COMMAND="_ds_precmd${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 # ── machine-local additions (untracked) ──────────────────────────────────────
 [[ -f "$HOME/.bashrc.local" ]] && source "$HOME/.bashrc.local"

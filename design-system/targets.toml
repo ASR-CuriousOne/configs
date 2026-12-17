@@ -53,6 +53,11 @@ output   = "~/.config/mako/config"
 reload   = "makoctl reload"
 
 [[target]]
+name     = "hyprlock"
+template = "hyprlock.conf"
+output   = "~/.config/hypr/hyprlock.conf"      # read each time hyprlock starts
+
+[[target]]
 name     = "wlogout"
 template = "wlogout.css"
 output   = "~/.config/wlogout/style.css"

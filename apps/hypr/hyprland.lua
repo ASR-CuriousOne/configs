@@ -108,6 +108,7 @@ hl.config({
 	misc = {
 		force_default_wallpaper = 1,
 		disable_hyprland_logo = true,
+		allow_session_lock_restore = true,   -- if hyprlock ever crashes, it can be restarted
 		mouse_move_enables_dpms = true,
     key_press_enables_dpms = true
 	},
@@ -196,6 +197,7 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -x quickshell; quickshell -d"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/ds pick")) -- wallpaper + theme picker
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.local/bin/ds mode toggle")) -- telemetry <-> HUD
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))   -- lock the screen
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 3 -c 24 -r 24"))
 
 -- Move the focused window

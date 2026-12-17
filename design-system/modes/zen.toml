@@ -12,6 +12,16 @@ gauge       = "line"      # CPU / MEM / temperature: sparkline
 hide_idle   = true        # hidden while nominal: network connected, temperature
                           # below warn, Bluetooth idle, battery full on AC
 easing      = "OutCubic"  # bar animations (Qt easing name)
+# secondary surfaces
+prompt          = "glyph"     # shell: `dir ›`, the glyph turns red when a command fails
+prompt_glyph    = "›"
+launcher_prompt = "›"         # rofi input prompt
+notify_label    = "%a"        # mako: dim app-name line above the summary
+lock_date        = "%A  %d %B"
+lock_placeholder = "password"
+lock_fail        = "try again"
+lock_status      = ""          # sport-only readouts on the lockscreen
+lock_power       = ""
 
 [shape]
 radius_sm = 4             # chips, hover highlights

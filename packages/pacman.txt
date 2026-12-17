@@ -8,6 +8,7 @@ cava                # audio visualizer in the bar (hidden without it)
 awww                # wallpaper daemon
 rofi                # launcher
 mako                # notifications
+hyprlock            # lockscreen (SUPER + L)
 libnotify           # notify-send
 hyprshot            # screenshots
 hyprpicker          # colour picker (SUPER + SHIFT + C)

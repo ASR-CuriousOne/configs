@@ -2,9 +2,42 @@
 # Palette: {{ meta.name }}. Sourced by ~/.bashrc; open shells re-load it at the
 # next prompt whenever `ds` regenerates it.
 
-# ── prompt: [user@host dir]$  (same layout as before, theme colours) ─────────
-#   brackets/user@host = muted, directory = accent, $ = secondary accent
-PS1='\[\e[38;2;{{ color.fg_faint | sgr }}m\][\[\e[38;2;{{ color.fg_muted | sgr }}m\]\u@\h \[\e[1;38;2;{{ color.accent | sgr }}m\]\W\[\e[0;38;2;{{ color.fg_faint | sgr }}m\]]\[\e[38;2;{{ color.accent_alt | sgr }}m\]\$\[\e[0m\] '
+# ── prompt ({{ mode.prompt }} style, from the active mode) ─────────────────────
+#   zen:    configs ›                       the glyph is the one accent;
+#   sport:  [configs] // 2.31s // E127 ▶    it turns red when a command fails
+#   sport adds execution telemetry: run time (from 0.5s) and a non-zero exit
+#   code. user@host only appears over SSH. Built at each prompt by _ds_prompt,
+#   which ~/.bashrc calls with the last exit status in _ds_status.
+_ds_p_dim='\[\e[0;38;2;{{ color.fg_faint | sgr }}m\]'
+_ds_p_mut='\[\e[0;38;2;{{ color.fg_muted | sgr }}m\]'
+_ds_p_dir='\[\e[0;38;2;{{ color.fg | sgr }}m\]'
+_ds_p_acc='\[\e[1;38;2;{{ color.accent | sgr }}m\]'
+_ds_p_err='\[\e[1;38;2;{{ color.error | sgr }}m\]'
+_ds_p_off='\[\e[0m\]'
+_ds_p_style='{{ mode.prompt }}'
+_ds_p_glyph='{{ mode.prompt_glyph }}'
+
+# start a timer as each command runs: PS0 is expanded right before execution;
+# this assigns _ds_t0 (µs) and prints nothing
+PS0='${PS1:$((_ds_t0=${EPOCHREALTIME/./}, 0)):0}'
+
+_ds_prompt() {
+    local st=${_ds_status:-0} host='' tel='' glyph=$_ds_p_acc
+    [[ -n $SSH_CONNECTION ]] && host="${_ds_p_mut}\u@\h "
+    (( st )) && glyph=$_ds_p_err
+    if [[ $_ds_p_style == telemetry ]]; then
+        if [[ -n $_ds_t0 ]]; then
+            local us=$(( ${EPOCHREALTIME/./} - _ds_t0 ))
+            (( us >= 500000 )) && tel+="${_ds_p_dim} // ${_ds_p_mut}$(printf '%d.%02ds' $((us / 1000000)) $((us % 1000000 / 10000)))"
+        fi
+        (( st )) && tel+="${_ds_p_dim} // ${_ds_p_err}E$(printf '%03d' "$st")"
+        PS1="${host}${_ds_p_dim}[${_ds_p_dir}\W${_ds_p_dim}]${tel} ${glyph}${_ds_p_glyph}${_ds_p_off} "
+    else
+        PS1="${host}${_ds_p_dir}\W ${glyph}${_ds_p_glyph}${_ds_p_off} "
+    fi
+    unset _ds_t0
+}
+_ds_prompt
 
 # ── ls / tree colours: the same file-type colours as Yazi ───────────────────
 #   folders = accent, links = hint, programs = success, images/media/archives/

@@ -10,6 +10,16 @@ description = "HUD: square corners, protocol readouts, segmented gauges, fast mo
 gauge       = "blocks"    # ▮▮▮▯▯
 hide_idle   = false       # every readout stays on screen
 easing      = "OutQuart"  # taut, no overshoot
+# secondary surfaces
+prompt          = "telemetry" # shell: `[dir] // 2.31s // E127 ▶` (time ≥ 0.5s, exit code ≠ 0)
+prompt_glyph    = "▶"
+launcher_prompt = "RUN//"
+notify_label    = "%a //"
+lock_date        = "T//  %Y.%m.%d"
+lock_placeholder = "AUTH//"
+lock_fail        = "AUTH//DENIED  $ATTEMPTS"
+lock_status      = "SYS//LOCKED"
+lock_power       = "cmd[update:30000] printf 'PWR[%03d]' $(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1)"
 
 [shape]
 radius_sm  = 0
