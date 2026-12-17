@@ -12,9 +12,18 @@ hide_idle   = false       # every readout stays on screen
 easing      = "OutQuart"  # taut, no overshoot
 
 [shape]
-radius_sm = 0
-radius_md = 0
-radius_lg = 0
+radius_sm  = 0
+radius_md  = 0
+radius_lg  = 0
+chamfer_sm = 3            # 45° cuts: hover plates, workspace tags
+chamfer_lg = 8            # the bar, tooltips, the calendar
+
+# inactive windows dim slightly: the focused one reads first;
+# the bar gets a hairline so its chamfered silhouette reads
+[effect]
+bar_outline  = true
+dim_inactive = true
+dim_strength = 0.12
 
 [font]
 bar = "Chakra Petch"

@@ -10,6 +10,8 @@ return {
 	gaps_out        = {{ space.gap_outer }},
 	-- mode ({{ mode.name }}): animation durations multiplier (zen calmer, sport crisper)
 	anim_scale      = {{ motion.anim_scale }},
+	dim_inactive    = {{ effect.dim_inactive | lua }},
+	dim_strength    = {{ effect.dim_strength }},
 	-- focus is the accent alone (it marks focus everywhere: workspace, row, cursor)
 	active_border   = "{{ color.accent | hypr:0.93 }}",
 	inactive_border = "{{ color.border | hypr:0.67 }}",

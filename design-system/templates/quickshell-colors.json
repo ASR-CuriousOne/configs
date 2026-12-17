@@ -12,6 +12,8 @@
   "radiusSm": {{ shape.radius_sm }},
   "radiusMd": {{ shape.radius_md }},
   "radiusLg": {{ shape.radius_lg }},
+  "chamferSm": {{ shape.chamfer_sm }},
+  "chamferLg": {{ shape.chamfer_lg }},
   "barOutline": {{ effect.bar_outline | lua }},
   "bg": "{{ color.bg }}",
   "bgAlt": "{{ color.bg_alt }}",

@@ -66,6 +66,8 @@ border       = 2     # focus/window borders, px
 hairline     = 1     # outlines of floating surfaces, separators, px
 term_border  = "single"   # box-drawing style in TUIs (nvim floats): "single" | "rounded"
 term_rounded = false      # btop rounded_corners
+chamfer_sm   = 0          # 45° corner cuts (px) on small bar surfaces; 0 = none
+chamfer_lg   = 0          # … on the bar, tooltips, the calendar (sport sets these)
 
 # ── Spacing (4px grid) ───────────────────────────────────────────────────────
 [space]
@@ -108,6 +110,8 @@ blur_noise    = 0.02
 blur_vibrancy = 0.17
 shadow_range  = 10
 nvim_transparent = true   # let the terminal glass show through Neovim
+dim_inactive  = false     # Hyprland: dim unfocused windows (sport turns it on)
+dim_strength  = 0.0
 
 # ── Motion ───────────────────────────────────────────────────────────────────
 [motion]

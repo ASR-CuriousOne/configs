@@ -17,9 +17,14 @@ Rectangle {
     visible: player !== null
     implicitWidth: content.implicitWidth + Theme.sm * 2
     implicitHeight: Theme.barHeight - Theme.xs * 2
-    radius: Theme.radiusSm
-    color: hovered ? Theme.surfaceHi : "transparent"
-    Behavior on color { ColorAnimation { duration: Theme.fast } }
+    color: "transparent"
+
+    Panel {                                    // hover plate (rounded / chamfered)
+        anchors.fill: parent
+        fill: root.hovered ? Theme.surfaceHi : "transparent"
+        radius: Theme.radiusSm
+        chamfer: Theme.chamferSm
+    }
 
     Row {
         id: content

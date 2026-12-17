@@ -43,6 +43,8 @@ Singleton {
     readonly property int radiusSm: c.radiusSm ?? 0
     readonly property int radiusMd: c.radiusMd ?? 0
     readonly property int radiusLg: c.radiusLg ?? 0
+    readonly property int chamferSm: c.chamferSm ?? 0          // sport: 45° cuts
+    readonly property int chamferLg: c.chamferLg ?? 0
 
     // segmented gauge: gauge(0.6, 5) -> "▮▮▮▯▯"
     function gauge(frac, n) {

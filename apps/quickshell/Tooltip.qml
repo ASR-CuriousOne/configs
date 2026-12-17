@@ -18,12 +18,16 @@ PopupWindow {
     implicitWidth: body.implicitWidth + Theme.md * 2
     implicitHeight: body.implicitHeight + Theme.sm * 2
 
-    Rectangle {
+    Item {
         anchors.fill: parent
-        color: Theme.popupBg
-        radius: Theme.radiusLg
-        border.width: Theme.hairline
-        border.color: Theme.borderStrong
+        Panel {
+            anchors.fill: parent
+            fill: Theme.popupBg
+            radius: Theme.radiusLg
+            chamfer: Theme.chamferLg
+            strokeWidth: Theme.hairline
+            stroke: Theme.borderStrong
+        }
         Text {
             id: body
             anchors.centerIn: parent

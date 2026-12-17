@@ -93,6 +93,8 @@ hl.config({
 		rounding = ds.rounding,
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
+		dim_inactive = ds.dim_inactive or false,   -- the mode decides (sport: on)
+		dim_strength = ds.dim_strength or 0,
 		shadow = ds.shadow,
 		blur = ds.blur,
 	},

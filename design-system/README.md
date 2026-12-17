@@ -49,7 +49,8 @@ written unless all of them succeed (an unknown token fails the build).
 | gauges | sparklines | drawn segmented gauges (top 20% in the accent) |
 | workspaces | `1 2 3`, accent line under the active one | `[01] ·02· ▶03◀` |
 | nominal status | hidden: network connected, temperature < 75 °C, Bluetooth idle, battery full | always shown |
-| corners | 4–6px | square (`radius_* = 0`) |
+| corners | 4–6px | square (`radius_* = 0`); bar surfaces get 45° cuts on two opposite corners (`chamfer_sm` 3px, `chamfer_lg` 8px) |
+| windows | all at full brightness | unfocused windows dim slightly (`effect.dim_inactive`) |
 | motion | calm (bar 180–500ms, Hyprland ×1.2) | taut (bar 120–250ms, Hyprland ×0.7) |
 
 Both modes follow the same rules: values in the full foreground at the data

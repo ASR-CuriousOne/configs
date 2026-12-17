@@ -15,12 +15,17 @@ PanelWindow {
     implicitHeight: Theme.barHeight
     color: "transparent"
 
-    Rectangle {
+    Item {
         anchors.fill: parent
-        color: Theme.barBg
-        radius: Theme.radiusLg
-        border.width: Theme.barOutline ? Theme.hairline : 0
-        border.color: Theme.borderStrong
+
+        Panel {
+            anchors.fill: parent
+            fill: Theme.barBg
+            radius: Theme.radiusLg
+            chamfer: Theme.chamferLg
+            strokeWidth: Theme.barOutline ? Theme.hairline : 0
+            stroke: Theme.borderStrong
+        }
 
         Row {
             anchors { left: parent.left; leftMargin: Theme.xs; verticalCenter: parent.verticalCenter }

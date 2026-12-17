@@ -27,10 +27,14 @@ Row {
 
             width: Theme.sport ? num.implicitWidth + Theme.sm * 2 : 30
             height: Theme.barHeight - Theme.sm
-            radius: Theme.radiusSm
-            color: hover.containsMouse ? Theme.surfaceHi : "transparent"
+            color: "transparent"
             Behavior on width { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
-            Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
+            Panel {
+                anchors.fill: parent
+                fill: hover.containsMouse ? Theme.surfaceHi : "transparent"
+                radius: Theme.radiusSm
+                chamfer: Theme.chamferSm
+            }
 
             // sport: bracketed tag
             Text {
