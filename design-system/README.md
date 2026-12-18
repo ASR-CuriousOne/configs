@@ -56,6 +56,7 @@ written unless all of them succeed (an unknown token fails the build).
 | workspaces | `1 2 3`, accent line under the active one | `[01] ·02· ▶03◀` |
 | nominal status | hidden: network connected, temperature < 75 °C, Bluetooth idle, battery full | always shown |
 | extra stats | — | a Performance page: GPU, fan rpm, power draw |
+| window layout | `scrolling`: windows sit side by side on a strip and keep their size | `dwindle`: windows split the screen, all visible |
 | focus border | accent → a neighbouring hue, as a gradient (`color.focus_end`) | solid accent |
 | window shadows | soft and wide | none: flat |
 | corners | 4–6px | square (`radius_* = 0`); bar surfaces get 45° cuts on two opposite corners (`chamfer_sm` 3px, `chamfer_lg` 8px) |

@@ -9,6 +9,7 @@
 description = "HUD: square corners, protocol readouts, segmented gauges, fast motion"
 gauge       = "blocks"    # ▮▮▮▯▯
 hide_idle   = false       # every readout stays on screen
+layout      = "dwindle"   # Hyprland: windows split the screen, all visible
 notify_hold = false       # notifications show at once (and any zen held)
 easing      = "OutQuart"  # taut, no overshoot
 # secondary surfaces

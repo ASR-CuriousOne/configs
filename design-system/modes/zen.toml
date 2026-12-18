@@ -11,6 +11,7 @@ description = "touring: calm, soft corners, micro-labels, nominal status hidden"
 gauge       = "line"      # CPU / MEM / temperature: sparkline
 hide_idle   = true        # hidden while nominal: network connected, temperature
                           # below warn, Bluetooth idle, battery full on AC
+layout      = "scrolling"  # Hyprland: windows on a sideways strip, none shrink
 notify_hold = true        # notifications wait behind the bar's bell; critical ones show
 easing      = "OutCubic"  # bar animations (Qt easing name)
 # secondary surfaces

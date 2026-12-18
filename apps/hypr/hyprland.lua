@@ -75,17 +75,25 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 --- LOOK AND FEEL ---
+-- The scrolling layout adds the inner gap at both ends of the strip too; take it
+-- off the sides, so windows still line up with the bar and the notifications.
+local gaps_out = ds.gaps_out
+if ds.layout == "scrolling" then
+	local side = math.max(0, ds.gaps_out - ds.gaps_in)
+	gaps_out = { top = ds.gaps_out, right = side, bottom = ds.gaps_out, left = side }
+end
+
 -- Anything visual reads from `ds` (design tokens); behaviour stays literal.
 hl.config({
 	general = {
 		gaps_in = ds.gaps_in,
-		gaps_out = ds.gaps_out,
+		gaps_out = gaps_out,
 		border_size = ds.border_size,
 		["col.active_border"] = ds.active_border,
 		["col.inactive_border"] = ds.inactive_border,
 		resize_on_border = false,
 		allow_tearing = false,
-		layout = "dwindle",
+		layout = ds.layout or "dwindle",   -- the mode decides (zen: scrolling, sport: dwindle)
 	},
 
 	-- window groups (tabbed stacks): colours and the tab bar from the design system
@@ -187,7 +195,7 @@ animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almo
 hl.window_rule({
 	name = "suppress fullscreen",
 	match = {
-		class = "*",
+		class = ".*",
 	},
 	suppress_event = "maximize"
 }
@@ -221,6 +229,11 @@ hl.bind(mainMod .. " + left", hl.dsp.window.move({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.window.move({ direction = "down" }))
+
+-- Move the focus (in zen's scrolling layout this also scrolls the strip)
+for _, direction in ipairs({ "left", "right", "up", "down" }) do
+	hl.bind(mainMod .. " + ALT + " .. direction, hl.dsp.focus({ direction = direction }))
+end
 
 -- Workspaces (1-9)
 for i = 1, 9 do
