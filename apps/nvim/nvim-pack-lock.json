@@ -24,6 +24,10 @@
       "rev": "d5b97d247528be308b6b69d96b5950a30e470f3d",
       "src": "https://github.com/xzbdmw/colorful-menu.nvim"
     },
+    "gitsigns.nvim": {
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
     "lualine.nvim": {
       "rev": "b8c23159c0161f4b89196f74ee3a6d02cdc3a955",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
@@ -39,6 +43,10 @@
     "mason.nvim": {
       "rev": "b3689a41dd77e5294498dba9757fb22cc80cbebd",
       "src": "https://github.com/mason-org/mason.nvim"
+    },
+    "mini.pairs": {
+      "rev": "e332261859814c307e72458222070f84b6d6f4e8",
+      "src": "https://github.com/nvim-mini/mini.pairs"
     },
     "nvim-cmp": {
       "rev": "b5311ab3ed9c846b585c0c15b7559be131ec4be9",
@@ -71,6 +79,10 @@
     "typst-preview.nvim": {
       "rev": "e544812bba84b4f7976590f2b6c0dfbd099e1893",
       "src": "https://github.com/chomosuke/typst-preview.nvim"
+    },
+    "which-key.nvim": {
+      "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
+      "src": "https://github.com/folke/which-key.nvim"
     }
   }
 }
