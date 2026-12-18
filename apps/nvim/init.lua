@@ -5,7 +5,7 @@
 --   add a plugin                the plugins/ file it fits, or a new one listed here
 --   add a language              a new file in languages/, listed here, and its
 --                               parser in plugins/treesitter.lua
---   how C++ is built and run   tools/cpp.lua
+--   building, running           tools/build.lua, and one file per language there
 --   change colours              not here: the desktop design system makes them
 --                               (~/.config/design-system, then run `ds`)
 --

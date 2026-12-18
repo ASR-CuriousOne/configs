@@ -1,5 +1,5 @@
 -- Debugging: breakpoints, stepping, variables.
--- How each language starts its debugger is in languages/ (now: C and C++).
+-- How each language starts its debugger is in languages/ (now: C, C++ and Rust).
 --
 -- F5 start / go on   F10 next line   F11 into the function   F12 out of it
 vim.pack.add({ { src = "https://github.com/mfussenegger/nvim-dap" } })

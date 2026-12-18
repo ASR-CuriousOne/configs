@@ -1,0 +1,153 @@
+-- Building, running and debugging, for every language that has a target below.
+--
+-- A target is a function that builds what the current file belongs to:
+--     targets.rust = function(done, want) … end
+--   want    what to build: { program = true }, { test = true }, { release = true }
+--   done    called after a good build, with the program to start:
+--           { path, dir = folder to run in, args = {…} (optional), key = name (optional) }
+-- The targets are in tools/cpp.lua and tools/rust.lua.
+local M = { targets = {} }
+
+local arguments = {} -- program -> its arguments, until Neovim closes
+local building = false
+
+-- ── running commands ────────────────────────────────────────────────────────
+
+-- Put errors in the quickfix list (]q / [q go through it) and go to the first
+local function show_errors(items, output, dir)
+    if #items == 0 then -- not parsed by the language: let Neovim find them
+        local lines = vim.split(output, "\n", { trimempty = true })
+        -- tells Neovim which folder relative file names belong to
+        table.insert(lines, 1, ("make[1]: Entering directory '%s'"):format(dir))
+        vim.fn.setqflist({}, " ", { title = "Build", lines = lines })
+        items = vim.tbl_filter(function(i) return i.valid == 1 and i.bufnr > 0 end, vim.fn.getqflist())
+    end
+    if #items > 0 then vim.fn.setqflist({}, " ", { title = "Build", items = items }) end
+    vim.cmd("botright copen")
+    if #items > 0 then vim.cmd.cfirst() end
+end
+
+-- Run commands one after the other, then done(output of the last one).
+-- The first failure stops it; parse(output) may turn it into quickfix items.
+function M.steps(steps, dir, done, parse)
+    if building then return vim.notify("Still building") end
+    building = true
+    vim.notify("Building …")
+    local function step(i, output)
+        if not steps[i] then
+            building = false
+            vim.cmd.cclose()
+            vim.notify("Built")
+            return done(output)
+        end
+        local ok, err = pcall(vim.system, steps[i], { cwd = dir, text = true }, vim.schedule_wrap(function(r)
+            if r.code == 0 then return step(i + 1, r.stdout) end
+            building = false
+            vim.notify("Build failed", vim.log.levels.ERROR)
+            local items = parse and parse(r.stdout) or {}
+            show_errors(items, parse and r.stderr or r.stdout .. r.stderr, dir)
+        end))
+        if not ok then
+            building = false
+            vim.notify("Can't run " .. steps[i][1] .. ": " .. err, vim.log.levels.ERROR)
+        end
+    end
+    step(1)
+end
+
+-- One program: take it. Several: ask. list = { { name = … }, … }
+function M.pick(list, done)
+    if #list == 0 then return vim.notify("This project has no program to run", vim.log.levels.WARN) end
+    if #list == 1 then return done(list[1]) end
+    vim.ui.select(list, { prompt = "Run which?", format_item = function(p) return p.name end }, function(p)
+        if p then done(p) end
+    end)
+end
+
+local function build(want, done)
+    local target = M.targets[vim.bo.filetype]
+    if not target then return vim.notify("Don't know how to build this file", vim.log.levels.WARN) end
+    vim.cmd("silent! wall")
+    target(function(program)
+        program.key = program.key or program.path
+        program.args = program.args or arguments[program.key] or {}
+        done(program)
+    end, want)
+end
+
+-- ── the program's window ────────────────────────────────────────────────────
+
+local window, buffer
+
+-- Start a command in the terminal at the bottom, replacing the last one
+function M.terminal(command, dir)
+    if buffer and vim.api.nvim_buf_is_valid(buffer) then vim.api.nvim_buf_delete(buffer, { force = true }) end
+    if window and vim.api.nvim_win_is_valid(window) then vim.api.nvim_win_close(window, true) end
+    vim.cmd("botright 14new")
+    window, buffer = vim.api.nvim_get_current_win(), vim.api.nvim_get_current_buf()
+    return vim.fn.jobstart(command, { term = true, cwd = dir })
+end
+
+-- ── for the keys ────────────────────────────────────────────────────────────
+
+function M.build() build({}, function() end) end
+
+-- want: {} or nil for the program, { test = true }, { release = true }
+function M.run(want)
+    build(vim.tbl_extend("force", { program = true }, want or {}), function(program)
+        M.terminal(vim.list_extend({ program.path }, program.args), program.dir)
+        vim.cmd.startinsert() -- ready for input
+    end)
+end
+
+function M.set_args()
+    build({ program = true }, function(program)
+        vim.ui.input({
+            prompt = "Arguments: ", default = table.concat(program.args, " "), completion = "file",
+        }, function(text)
+            if text then arguments[program.key] = require("dap.utils").splitstr(text) end
+        end)
+    end)
+end
+
+-- ── debugging ───────────────────────────────────────────────────────────────
+
+-- A debugger for nvim-dap. `gdb` is the command: gdb, or rust-gdb.
+-- gdb gives the program no input of its own, so it gets the terminal below.
+function M.debug_adapter(gdb)
+    return function(start, config)
+        build({ program = true, test = config.test }, function(program)
+            local code = vim.api.nvim_get_current_win()
+            local job = M.terminal({ "sh", "-c", "trap '' INT QUIT TSTP; exec sleep infinity" }, program.dir)
+            local tty = vim.api.nvim_get_chan_info(job).pty
+            vim.cmd("normal! G") -- follow the output
+            vim.api.nvim_set_current_win(code)
+
+            local dap = require("dap")
+            local function finish() vim.fn.jobstop(job) end
+            dap.listeners.after.event_terminated["tools.build"] = finish
+            dap.listeners.after.disconnect["tools.build"] = finish
+
+            local no_breakpoints = next(require("dap.breakpoints").get()) == nil
+            if no_breakpoints and config.test then
+                vim.notify("No breakpoint set: the test will just run", vim.log.levels.WARN)
+            end
+            start({
+                type = "executable",
+                command = gdb,
+                args = { "-q", "-iex", "set inferior-tty " .. tty, "-i", "dap" },
+                enrich_config = function(c, go)
+                    go(vim.tbl_extend("force", c, {
+                        program = program.path,
+                        cwd = program.dir,
+                        args = program.args,
+                        -- no breakpoints: stop at main() instead of running through
+                        stopAtBeginningOfMainSubprogram = no_breakpoints and not config.test,
+                    }))
+                end,
+            })
+        end)
+    end
+end
+
+return M

@@ -3,7 +3,7 @@ vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter" } })
 
 -- One parser per language; missing ones are downloaded at startup
 require("nvim-treesitter").install({
-    "lua", "vim", "vimdoc", "cpp", "c", "cmake", "python", "rust", "bash", "go", "glsl", "vhdl",
+    "lua", "vim", "vimdoc", "cpp", "c", "cmake", "python", "rust", "toml", "bash", "go", "glsl", "vhdl",
     "markdown", "markdown_inline", "html",
 })
 
