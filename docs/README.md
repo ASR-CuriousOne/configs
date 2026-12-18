@@ -152,6 +152,7 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
 | wlogout | `apps/wlogout/layout` | `~/.config/wlogout/style.css` |
 | fastfetch | — | `~/.config/fastfetch/config.jsonc` |
 | hyprlock | — | `~/.config/hypr/hyprlock.conf` (+ icons in `~/.local/share/ds/icons/`) |
+| login screen (SDDM) | `apps/sddm/Main.qml`, `theme.conf` (header text); then `make login` | `~/.local/state/ds/sddm.conf`, copied to `/var/lib/ds-sddm/` |
 | btop | — (btop owns `btop.conf`) | `themes/ds.theme` + 3 patched options |
 | bash | `apps/bash/bashrc` | `~/.config/bash/ds-theme.sh` (prompt + ble.sh) |
 | yazi | — | `~/.config/yazi/theme.toml` |

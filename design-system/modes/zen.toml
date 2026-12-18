@@ -38,6 +38,10 @@ fetch_gpu       = " 󰢮"
 fetch_memory    = " 󰍛"
 fetch_disk      = " 󰋊"
 fetch_battery   = " 󰁹"
+# login screen (SDDM; Qt date format)
+login_date       = "dddd  dd MMMM"
+login_fail       = "try again"
+login_status     = ""
 lock_placeholder = "password"
 lock_fail        = "try again"
 lock_status      = ""          # sport-only readout on the lockscreen

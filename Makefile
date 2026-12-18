@@ -1,5 +1,5 @@
 # Common tasks. Run `make` (or `make help`) to list them.
-.PHONY: help install deps dry-run test check driver driver-remove power
+.PHONY: help install deps dry-run test check driver driver-remove power login
 
 help:           ## list tasks
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -28,3 +28,6 @@ driver-remove:  ## uninstall the OMEN keyboard driver
 
 power:          ## let `ds` set the power profile (udev rule, needs sudo)
 	sudo packages/power-access.sh
+
+login:          ## install the matching SDDM login screen (needs sudo)
+	sudo packages/sddm-theme.sh

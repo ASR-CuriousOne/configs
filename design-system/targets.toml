@@ -66,6 +66,15 @@ template = "hyprlock.conf"
 output   = "~/.config/hypr/hyprlock.conf"      # read each time hyprlock starts
 
 [[target]]
+name     = "sddm"
+template = "sddm.conf"
+output   = "~/.local/state/ds/sddm.conf"
+# the login screen can't read $HOME: copied to where its theme looks, if
+# packages/sddm-theme.sh has been run
+always_reload = true
+reload   = "f=/var/lib/ds-sddm/theme.conf.user; [ -w $f ] && cat ~/.local/state/ds/sddm.conf > $f"
+
+[[target]]
 name     = "wlogout"
 template = "wlogout.css"
 output   = "~/.config/wlogout/style.css"

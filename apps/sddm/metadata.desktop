@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=ds
+Description=Login screen of the design system: the lock screen's layout
+Type=sddm-theme
+Version=1.0
+License=MIT
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=ds
+Theme-API=2.0
+QtVersion=6

@@ -29,6 +29,8 @@ ICONS = [
     "gamepad-2", "image", "play", "app-window", "settings", "pen-tool",
     # lockscreen
     "lock", "lock-keyhole", "keyboard",
+    # login screen
+    "moon", "rotate-cw", "power",
 ]
 URL = "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/{}.svg"
 OUT = Path(__file__).resolve().parent.parent / "LucideIcons.js"
