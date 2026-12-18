@@ -130,7 +130,8 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
   `quickshell ipc call notify release|clear|status`. The bell hides when empty.
 - At rest: night light (`CCT`) and volume. Scroll them to adjust (±100K, ±1%);
   double-click the night light to reset to 6500K, click volume for
-  pavucontrol, right-click to mute.
+  pavucontrol, right-click to mute. Volume goes up to 150%: past 100% a small
+  `MAX` appears and the gauge refills in the warning colour.
 - Any change to volume, output device, brightness or night light takes over the
   same slot for 1.5 s with a live readout and gauge, then fades back.
   (Brightness keys ping it: `quickshell ipc call slot brightness`.)

@@ -244,7 +244,7 @@ hl.bind(mainMod .. " + SHIFT + PRINT",
 	hl.dsp.exec_cmd("hyprshot -m region --output-folder " .. save_folder .. " --freeze"))
 
 -- Media & Brightness (repeating = true/locked = true handles 'bindel' behavior)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
 	{ repeating = true, locked = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
 	{ repeating = true, locked = true })

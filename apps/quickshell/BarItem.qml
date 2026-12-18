@@ -14,6 +14,7 @@ Rectangle {
     property color prefixColor: Theme.fgFaint
     property string text: ""
     property real gauge: -1          // 0..1 shows a segmented gauge before the value
+    property real over: 0            // 0..1 past full: MAX after the value, the gauge refills
     property color textColor: Theme.fg
     property bool bold: false
     property string tooltip: ""
@@ -65,6 +66,7 @@ Rectangle {
             visible: root.gauge >= 0
             anchors.verticalCenter: parent.verticalCenter
             value: root.gauge
+            over: root.over
             alert: root.textColor === Theme.error ? Theme.error : "transparent"
         }
         Readout {
@@ -76,6 +78,7 @@ Rectangle {
             font.weight: root.bold ? Font.Bold : Font.DemiBold
             Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
         }
+        MaxTag { on: root.over > 0; anchors.verticalCenter: parent.verticalCenter }
     }
 
     MouseArea {

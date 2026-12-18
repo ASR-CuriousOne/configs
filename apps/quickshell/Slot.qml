@@ -14,6 +14,7 @@ Item {
     property string label: ""
     property string value: ""
     property real frac: -1                     // gauge 0..1, -1 = text only
+    property real over: 0                      // 0..1 past full (volume above 100%)
     property bool active: false
     property bool ready: false                 // ignore the values read at start
     readonly property int hold: 1500
@@ -26,9 +27,9 @@ Item {
     property string icon: ""
     property color iconColor: Theme.fgMuted
 
-    function show(l, v, f, ic, tone) {
+    function show(l, v, f, ic, tone, past) {
         if (!ready) return
-        label = l; value = v; frac = f; active = true
+        label = l; value = v; frac = f; over = past ?? 0; active = true
         icon = ic; iconColor = tone
         holdTimer.restart()
     }
@@ -44,7 +45,7 @@ Item {
         Behavior on opacity { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
         Bell {}                                // only while notifications are held
         Gamma { id: gamma; onReport: (l, v, f) => root.show(l, v, f, gamma.icon, gamma.iconColor) }
-        Volume { id: volume; onReport: (l, v, f) => root.show(l, v, f, volume.icon, volume.iconColor) }
+        Volume { id: volume; onReport: (l, v, f) => root.show(l, v, f, volume.icon, volume.iconColor, f < 0 ? 0 : volume.over) }
     }
 
     // ── live readout (no mouse area: the wheel goes through to the anchors)
@@ -74,6 +75,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             segments: 10
             value: root.frac
+            over: root.over
         }
         Readout {
             anchors.verticalCenter: parent.verticalCenter
@@ -82,6 +84,7 @@ Item {
             font.family: Theme.fontBar; font.pointSize: Theme.fontData
             font.weight: Font.DemiBold
         }
+        MaxTag { on: root.over > 0; anchors.verticalCenter: parent.verticalCenter }
     }
 
     // ── brightness: the brightness keys run `quickshell ipc call slot brightness`
