@@ -256,6 +256,12 @@ hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output --output-folder " .. save_f
 hl.bind(mainMod .. " + SHIFT + PRINT",
 	hl.dsp.exec_cmd("hyprshot -m region --output-folder " .. save_folder .. " --freeze"))
 
+-- Screen recordings: a screenshot key + CTRL. The same key again stops it.
+local record = "~/.config/hypr/record.sh "
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd(record .. "screen"))
+hl.bind(mainMod .. " + CTRL + PRINT", hl.dsp.exec_cmd(record .. "window"))
+hl.bind(mainMod .. " + CTRL + SHIFT + PRINT", hl.dsp.exec_cmd(record .. "region"))
+
 -- Media & Brightness (repeating = true/locked = true handles 'bindel' behavior)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
 	{ repeating = true, locked = true })

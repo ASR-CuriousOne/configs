@@ -12,6 +12,10 @@ hyprsunset          # night light; the bar shows/adjusts it (scroll the CCT read
 fastfetch           # system info, themed by the design system
 libnotify           # notify-send
 hyprshot            # screenshots
+wf-recorder         # screen recordings (apps/hypr/record.sh)
+ffmpeg
+jq
+libpulse            # pactl: which speakers to record
 hyprpicker          # colour picker (SUPER + SHIFT + C)
 grim
 slurp

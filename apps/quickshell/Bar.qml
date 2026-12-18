@@ -40,6 +40,7 @@ PanelWindow {
         Row {
             anchors { right: parent.right; rightMargin: Theme.xs; verticalCenter: parent.verticalCenter }
             spacing: Theme.xs
+            Record {}        // only while recording the screen
             Slot {}          // held notifications, night light, volume; takes over on any change
             Battery {}
         }

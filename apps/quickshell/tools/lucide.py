@@ -31,6 +31,8 @@ ICONS = [
     "lock", "lock-keyhole", "keyboard",
     # login screen
     "moon", "rotate-cw", "power",
+    # screen recording
+    "circle-dot",
 ]
 URL = "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/{}.svg"
 OUT = Path(__file__).resolve().parent.parent / "LucideIcons.js"

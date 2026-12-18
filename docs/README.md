@@ -89,6 +89,7 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + SHIFT + W` | restart the bar |
 | `SUPER + SHIFT + C` | colour picker |
 | `PRINT` / `SUPER + PRINT` / `SUPER + SHIFT + PRINT` | screenshot: screen / window / region |
+| the same + `CTRL` | screen recording, with sound; any of them again stops it. Saved in `~/Videos/Recordings` and copied, ready to paste |
 | `SUPER + O` | screen off |
 | `SUPER + CTRL + SHIFT + Q` | exit Hyprland (or use the power menu) |
 
@@ -126,7 +127,8 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
 `[01] ▶03◀`. Scroll to cycle. App → icon rules: `appIcons` in
 `apps/quickshell/Workspaces.qml`.
 
-**Right — bell · contextual slot · battery**
+**Right — recording · bell · contextual slot · battery**
+- Recording: a red dot and the running time while the screen is being recorded; click to stop.
 - Bell: zen holds notifications (critical ones still show) and counts them
   here; hover for the apps. Click or `SUPER + N` shows them, oldest first, three
   at a time; right-click clears them. Switching to sport shows them too. Also

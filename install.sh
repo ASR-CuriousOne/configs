@@ -31,6 +31,7 @@ LINKS=(
     "apps/clangd/config.yaml:.config/clangd/config.yaml" # C++ hints
     "apps/hypr/hyprland.lua:.config/hypr/hyprland.lua"
     "apps/hypr/themeSwitcher.sh:.config/hypr/themeSwitcher.sh"
+    "apps/hypr/record.sh:.config/hypr/record.sh"        # screen recording
     "apps/kitty/kitty.conf:.config/kitty/kitty.conf"
     "apps/rofi/config.rasi:.config/rofi/config.rasi"
     "apps/wlogout/layout:.config/wlogout/layout"
