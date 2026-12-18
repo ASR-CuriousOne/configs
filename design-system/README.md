@@ -55,6 +55,7 @@ written unless all of them succeed (an unknown token fails the build).
 | gauges | sparklines | drawn segmented gauges (top 20% in the accent) |
 | workspaces | `1 2 3`, accent line under the active one | `[01] ·02· ▶03◀` |
 | nominal status | hidden: network connected, temperature < 75 °C, Bluetooth idle, battery full | always shown |
+| extra stats | — | a Performance page: GPU, fan rpm, power draw |
 | focus border | accent → a neighbouring hue, as a gradient (`color.focus_end`) | solid accent |
 | window shadows | soft and wide | none: flat |
 | corners | 4–6px | square (`radius_* = 0`); bar surfaces get 45° cuts on two opposite corners (`chamfer_sm` 3px, `chamfer_lg` 8px) |

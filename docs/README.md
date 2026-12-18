@@ -106,12 +106,16 @@ label (`AUD 065`). To add one: put its name in
 - Media (any player: Spotify, browsers, …; hover for the track): click to
   play/pause, scroll for next/previous, right-click to switch players. The
   visualizer moves with the audio (needs `cava`).
-- Telemetry strip: one footprint, three pages. Click to cycle **Idle → Hardware
-  (CPU, memory, temperature) → Connectivity (network, Bluetooth)**; right-click
+- Telemetry strip: one footprint, three pages (four in sport). Click to cycle **Idle → Hardware
+  (CPU, memory, temperature) → Connectivity (network, Bluetooth)**, and in sport
+  **→ Performance (GPU load and temperature, fastest fan in rpm, power draw)**; right-click
   for btop / nmtui / bluetoothctl. Idle is a single `◇ SYS` anchor that turns
   into an accent `◆` with the reason when something on another page is off
   (CPU ≥ 75 °C, CPU or memory ≥ 90%, network down).
   Also `quickshell ipc call strip next` / `strip page N`.
+  On Performance, `BAT` is what the whole laptop draws on battery and `CHP` the
+  processor plus GPU when plugged in. A sleeping NVIDIA card is never woken
+  (`GPU//SLEEP`), and nothing is sampled while the page isn't showing.
 
 **Centre — workspaces**: zen shows the apps on each workspace as icons
 (terminal, browser, editor, files…; an empty one is a dot) and the active one

@@ -74,7 +74,7 @@ Rectangle {
         property string icon
         property color iconColor: Theme.fgMuted
         property string value
-        property var values
+        property var values: []
         property real now: 0                      // 0..1, for the HUD gauge
         property color tone: Theme.fgMuted
         property bool alert: false

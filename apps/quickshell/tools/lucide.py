@@ -23,7 +23,7 @@ ICONS = [
     "battery-charging", "plug-zap", "wifi", "wifi-low",
     "wifi-high", "wifi-zero", "wifi-off", "ethernet-port", "bluetooth",
     "bluetooth-connected", "bluetooth-off", "cpu", "memory-stick", "thermometer",
-    "activity", "gauge", "calendar", "clock",
+    "gpu", "fan", "zap", "activity", "gauge", "calendar", "clock",
     # workspace app icons
     "square-terminal", "globe", "code", "folder", "file-text", "message-circle",
     "gamepad-2", "image", "play", "app-window", "settings", "pen-tool",

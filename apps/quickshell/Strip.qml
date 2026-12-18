@@ -2,16 +2,18 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// Telemetry strip (left of the bar): one fixed footprint, three pages, like
+// Telemetry strip (left of the bar): one fixed footprint, three pages (four in sport), like
 // the display pages on a race car's steering wheel.
-//   click:       cycle  Idle -> Hardware -> Connectivity
-//   right click: btop on Hardware; nmtui / bluetoothctl on their readouts
+//   click:       cycle  Idle -> Hardware -> Connectivity (-> Performance, sport)
+//   right click: btop on Hardware and Performance; nmtui / bluetoothctl on their readouts
 // Alert bubbling: the Idle anchor is a hollow ◇ while everything is nominal and
 // becomes a solid accent ◆ with the reason when something on a page you're not
 // looking at is abnormal (hot CPU, CPU or memory ≥ 90%, network down).
 Rectangle {
     id: root
     property int page: 0
+    readonly property int pages: Theme.sport ? 4 : 3
+    onPagesChanged: if (page >= pages) page = 0
     readonly property bool hwAlert: hw.alert
     readonly property bool netAlert: !(net.wired || net.wifi)
     readonly property bool alert: (page !== 1 && hwAlert) || (page !== 2 && netAlert)
@@ -19,7 +21,8 @@ Rectangle {
         : page !== 2 && netAlert ? (Theme.sport ? "NET[--]" : "NET DOWN") : ""
     readonly property bool hovered: mouse.containsMouse
 
-    implicitWidth: Math.max(idlePage.implicitWidth, hw.implicitWidth, connPage.implicitWidth) + Theme.sm * 2
+    implicitWidth: Math.max(idlePage.implicitWidth, hw.implicitWidth, connPage.implicitWidth,
+                            Theme.sport ? perf.implicitWidth : 0) + ticks.width + Theme.sm * 2   // the ticks get their own space
     implicitHeight: Theme.barHeight - Theme.xs * 2
     color: "transparent"
 
@@ -96,12 +99,21 @@ Rectangle {
         }
     }
 
+    // ── 3: Performance (sport only): GPU, fans, power draw
+    Page {
+        index: 3
+        implicitWidth: perf.implicitWidth
+        implicitHeight: perf.implicitHeight
+        PerfStats { id: perf; active: root.page === 3; anchors.verticalCenter: parent.verticalCenter; x: -Theme.sm }
+    }
+
     // page ticks along the bottom edge: which page is showing
     Row {
+        id: ticks
         anchors { right: parent.right; rightMargin: Theme.sm; bottom: parent.bottom; bottomMargin: 1 }
         spacing: 3
         Repeater {
-            model: 3
+            model: root.pages
             Rectangle {
                 required property int index
                 width: index === root.page ? 10 : 4
@@ -118,8 +130,8 @@ Rectangle {
     // `quickshell ipc call strip next` (keybindable), `... strip page 1`
     IpcHandler {
         target: "strip"
-        function next(): void { root.page = (root.page + 1) % 3 }
-        function page(n: int): void { root.page = Math.max(0, Math.min(2, n)) }
+        function next(): void { root.page = (root.page + 1) % root.pages }
+        function page(n: int): void { root.page = Math.max(0, Math.min(root.pages - 1, n)) }
     }
 
     // left click cycles; other buttons fall through to the readouts below
@@ -129,6 +141,6 @@ Rectangle {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.page = (root.page + 1) % 3
+        onClicked: root.page = (root.page + 1) % root.pages
     }
 }
