@@ -4,6 +4,7 @@
   "mode": "{{ mode.name }}",
   "gauge": "{{ mode.gauge }}",
   "hideIdle": {{ mode.hide_idle | lua }},
+  "notifyHold": {{ mode.notify_hold | lua }},
   "easing": "{{ mode.easing }}",
   "fast": {{ motion.fast | ms }},
   "normal": {{ motion.normal | ms }},

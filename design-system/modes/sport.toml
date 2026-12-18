@@ -9,6 +9,7 @@
 description = "HUD: square corners, protocol readouts, segmented gauges, fast motion"
 gauge       = "blocks"    # ▮▮▮▯▯
 hide_idle   = false       # every readout stays on screen
+notify_hold = false       # notifications show at once (and any zen held)
 easing      = "OutQuart"  # taut, no overshoot
 # secondary surfaces
 prompt          = "telemetry" # shell: `[dir] // 2.31s // E127 ▶` (time ≥ 0.5s, exit code ≠ 0)

@@ -3,7 +3,7 @@ import Quickshell.Io
 import QtQuick
 
 // Contextual slot (right side of the bar). Fixed width, zero layout shift.
-//   idle:   quiet anchors: night light (CCT) and volume
+//   idle:   quiet anchors: held notifications (Bell), night light (CCT), volume
 //   change: when the volume, output device, brightness or night light changes,
 //           the slot crossfades into a live readout + gauge for `hold` ms,
 //           then fades back. Scrolling an anchor scrubs it inline (the readout
@@ -42,6 +42,7 @@ Item {
         spacing: Theme.xs
         opacity: root.active ? 0 : 1
         Behavior on opacity { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
+        Bell {}                                // only while notifications are held
         Gamma { id: gamma; onReport: (l, v, f) => root.show(l, v, f, gamma.icon, gamma.iconColor) }
         Volume { id: volume; onReport: (l, v, f) => root.show(l, v, f, volume.icon, volume.iconColor) }
     }

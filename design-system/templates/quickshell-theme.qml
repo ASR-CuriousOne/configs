@@ -33,6 +33,7 @@ Singleton {
     readonly property bool sport: mode === "sport"          // the HUD readouts
     readonly property bool blocks: (c.gauge ?? "") === "blocks"
     readonly property bool hideIdle: c.hideIdle ?? false
+    readonly property bool notifyHold: c.notifyHold ?? false     // zen: hold notifications (Notify.qml)
     // motion (ms), per mode: calm in zen, taut in sport; never overshoots
     readonly property int fast: c.fast ?? 150
     readonly property int normal: c.normal ?? 250

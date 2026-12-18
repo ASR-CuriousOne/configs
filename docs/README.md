@@ -83,6 +83,7 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + Escape` | power menu (wlogout) |
 | `SUPER + W` | pick a wallpaper (switches the whole theme) |
 | `SUPER + SHIFT + M` | switch mode: zen (touring) ↔ sport (HUD); also the power profile |
+| `SUPER + N` | show the notifications zen is holding |
 | `SUPER + L` | lock the screen (hyprlock) |
 | `SUPER + SHIFT + W` | restart the bar |
 | `SUPER + SHIFT + C` | colour picker |
@@ -118,7 +119,11 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
 `[01] ▶03◀`. Scroll to cycle. App → icon rules: `appIcons` in
 `apps/quickshell/Workspaces.qml`.
 
-**Right — contextual slot · battery**
+**Right — bell · contextual slot · battery**
+- Bell: zen holds notifications (critical ones still show) and counts them
+  here; hover for the apps. Click or `SUPER + N` shows them, oldest first, three
+  at a time; right-click clears them. Switching to sport shows them too. Also
+  `quickshell ipc call notify release|clear|status`. The bell hides when empty.
 - At rest: night light (`CCT`) and volume. Scroll them to adjust (±100K, ±1%);
   double-click the night light to reset to 6500K, click volume for
   pavucontrol, right-click to mute.

@@ -40,7 +40,7 @@ PanelWindow {
         Row {
             anchors { right: parent.right; rightMargin: Theme.xs; verticalCenter: parent.verticalCenter }
             spacing: Theme.xs
-            Slot {}          // night light + volume; takes over on any change
+            Slot {}          // held notifications, night light, volume; takes over on any change
             Battery {}
         }
     }

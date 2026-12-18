@@ -1,4 +1,5 @@
 """Modes: a style layer over the palette (ds mode)."""
+import json
 import unittest
 
 from dskit import modes
@@ -21,6 +22,11 @@ class ModesTest(unittest.TestCase):
         self.assertLess(sport["motion.anim_scale"], zen["motion.anim_scale"])
         self.assertEqual(zen["color.accent"], sport["color.accent"])  # colours: palette's
         self.assertEqual(sport["mode.name"], "sport")
+
+    def test_only_zen_holds_notifications(self):
+        bar = next(t for t in load_targets() if t.name == "quickshell-colors")
+        held = {m: json.loads(produce(bar, load_tokens("fuji", m)))["notifyHold"] for m in ("zen", "sport")}
+        self.assertEqual(held, {"zen": True, "sport": False})
 
     def test_bar_theme_file_is_mode_independent(self):
         # the bar restarts when Theme.qml changes: a mode switch must only

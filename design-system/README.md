@@ -60,6 +60,7 @@ written unless all of them succeed (an unknown token fails the build).
 | corners | 4–6px | square (`radius_* = 0`); bar surfaces get 45° cuts on two opposite corners (`chamfer_sm` 3px, `chamfer_lg` 8px) |
 | prompt | `configs ›` (the glyph turns red on failure) | `[configs] // 2.31s // E127 ▶`: run time and exit code |
 | launcher / notifications | `›` prompt, app name above each notification | `RUN//` prompt, `app //` |
+| notifications | held silently behind a bell and count in the bar; critical ones still show | shown at once, with any that zen held |
 | lockscreen | clock, date, password | adds `SYS//LOCKED`, `T//` date, `PWR[045]`; `AUTH//` input |
 | windows | all at full brightness | unfocused windows dim slightly (`effect.dim_inactive`) |
 | motion | calm (bar 180–500ms, Hyprland ×1.2) | taut (bar 120–250ms, Hyprland ×0.7) |

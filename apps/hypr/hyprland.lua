@@ -212,6 +212,7 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -x quickshell; quickshell -d"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/ds pick")) -- wallpaper + theme picker
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.local/bin/ds mode toggle")) -- telemetry <-> HUD
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("quickshell ipc call notify release")) -- what zen is holding
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))   -- lock the screen
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 3 -c 24 -r 24"))
 

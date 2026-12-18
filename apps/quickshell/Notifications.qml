@@ -1,10 +1,10 @@
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
-import Quickshell.Services.Notifications
 import QtQuick
 
-// Notifications (the desktop's notification server; replaces mako).
+// Notification cards. What is shown, and when, is decided in Notify.qml (the
+// server and its queue: zen holds all but critical ones).
 // Cards of the terminal's own glass (Theme.notifyBg = bg at kitty's opacity,
 // blurred behind by the Hyprland layer rule), set apart by a light rim and a faint wash of the app's hue behind the header row (icon · app
 // · time), then a bright title and a softer body. They slide in under the bar.
@@ -17,34 +17,6 @@ PanelWindow {
 
     readonly property int cardWidth: 380
     readonly property int timeout: 5000          // ms; critical ones stay
-    readonly property int maxVisible: 3
-
-    NotificationServer {
-        id: server
-        keepOnReload: false
-        bodyMarkupSupported: true
-        bodyHyperlinksSupported: false
-        actionsSupported: true
-        imageSupported: true
-        persistenceSupported: false
-        onNotification: n => {
-            n.tracked = true
-            win.live++
-            n.closed.connect(() => win.live--)
-            const all = server.trackedNotifications.values
-            for (let i = 0; i < all.length - win.maxVisible; i++) all[i].expire()
-        }
-    }
-
-    // app name -> the bar's category hue (media, browsers, chat, power, network, system)
-    function hue(app) {
-        const a = (app ?? "").toLowerCase()
-        if (/spotify|mpv|vlc|celluloid|music|player/.test(a)) return Theme.iconMedia
-        if (/firefox|zen|chrom|brave|networkmanager|nm-applet|blueman|bluetooth/.test(a)) return Theme.iconNet
-        if (/discord|vesktop|telegram|signal|slack|whatsapp|element/.test(a)) return Theme.iconBt
-        if (/battery|upower|power/.test(a)) return Theme.iconPower
-        return Theme.iconCpu
-    }
 
     screen: Quickshell.screens[0]
     WlrLayershell.namespace: "quickshell-notifications"
@@ -52,10 +24,9 @@ PanelWindow {
     exclusiveZone: 0                              // sits below the bar's zone, reserves nothing
     anchors { top: true; right: true }
     color: "transparent"
-    // mapped only while there are cards (a count kept here: ListView.count
-    // doesn't re-evaluate a window's visibility while it's unmapped)
-    property int live: 0
-    visible: live > 0
+    // mapped only while there are cards (not ListView.count: it doesn't
+    // re-evaluate a window's visibility while it's unmapped)
+    visible: Notify.cards.length > 0
     // inset by the window gap plus the border width: a card sits just inside a
     // window's frame, so the frame's border stays unbroken around it
     readonly property int inset: Theme.gapOuter + Theme.borderWidth
@@ -70,7 +41,7 @@ PanelWindow {
         height: contentHeight
         interactive: false
         spacing: Theme.sm
-        model: server.trackedNotifications
+        model: ScriptModel { values: Notify.cards }
         verticalLayoutDirection: ListView.BottomToTop     // newest on top
 
         add: Transition {
@@ -94,8 +65,8 @@ PanelWindow {
             id: card
             required property var modelData
             readonly property var n: modelData
-            readonly property bool critical: n?.urgency === NotificationUrgency.Critical
-            readonly property color tone: critical ? Theme.error : win.hue(n?.appName)
+            readonly property bool critical: Notify.critical(n)
+            readonly property color tone: critical ? Theme.error : Notify.hue(n?.appName)
             readonly property var defaultAction: (n?.actions ?? []).find(a => a.identifier === "default")
             readonly property var buttons: (n?.actions ?? []).filter(a => a.identifier !== "default")
             // an app icon sent as the picture (notify-send -i) is an icon, not a picture
@@ -106,18 +77,20 @@ PanelWindow {
                 : iconName.startsWith("/") ? "file://" + iconName
                 : iconName.includes("://") ? iconName
                 : Quickshell.iconPath(iconName, true)
-            readonly property date born: new Date()
+            readonly property date born: Notify.arrived[n?.id] ?? new Date()   // a held one is older than its card
             property string age: "now"
+            function tick() {
+                const m = Math.floor((Date.now() - born.getTime()) / 60000)
+                age = m < 1 ? "now" : m < 60 ? m + "m" : Math.floor(m / 60) + "h"
+            }
+            Component.onCompleted: tick()
 
             width: list.width
             height: content.implicitHeight + Theme.md * 2
 
             Timer {
                 interval: 30000; repeat: true; running: true
-                onTriggered: {
-                    const m = Math.floor((Date.now() - card.born.getTime()) / 60000)
-                    card.age = m < 1 ? "now" : m + "m"
-                }
+                onTriggered: card.tick()
             }
             Timer {
                 id: life

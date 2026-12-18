@@ -7,6 +7,6 @@ ShellRoot {
         model: Quickshell.screens
         Bar {}
     }
-    Notifications {}          // the notification server and its cards (replaces mako)
+    Notifications {}          // notification cards; the server is Notify.qml (replaces mako)
     Power {}                  // power profile follows the charger
 }
