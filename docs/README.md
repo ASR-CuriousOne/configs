@@ -111,12 +111,14 @@ label (`AUD 065`). To add one: put its name in
   (CPU, memory, temperature) → Connectivity (network, Bluetooth)**, and in sport
   **→ Performance (GPU load and temperature, fastest fan in rpm, power draw)**; right-click
   for btop / nmtui / bluetoothctl. Idle is a single `◇ SYS` anchor that turns
-  into an accent `◆` with the reason when something on another page is off
-  (CPU ≥ 75 °C, CPU or memory ≥ 90%, network down).
-  Also `quickshell ipc call strip next` / `strip page N`.
+  into `◆` with the most serious alert, and `+N` if there are more. Hover lists
+  them all, click jumps to the page it is on, right-click dismisses them until
+  they clear or get worse. Alerts: CPU ≥ 75 °C, GPU ≥ 80 °C, CPU or memory
+  ≥ 90%, network down, each for 10 s; red from 85 °C, 87 °C and 96% memory. On the other pages, the tick of a page with an alert is coloured.
+  Also `quickshell ipc call strip next` / `strip page N` / `strip alerts` / `strip dismiss`.
   On Performance, `BAT` is what the whole laptop draws on battery and `CHP` the
   processor plus GPU when plugged in. A sleeping NVIDIA card is never woken
-  (`GPU//SLEEP`), and nothing is sampled while the page isn't showing.
+  (`GPU//SLEEP`), and while the page isn't showing it is only checked every 30 s.
 
 **Centre — workspaces**: zen shows the apps on each workspace as icons
 (terminal, browser, editor, files…; an empty one is a dot) and the active one

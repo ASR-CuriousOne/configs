@@ -22,10 +22,6 @@ Rectangle {
     readonly property bool warm: tempC >= warnC
     // shown on an explicit page: every stat, even the nominal temperature
     property bool showAll: false
-    // abnormal: bubbles up to the strip's anchor when this page isn't shown
-    readonly property bool alert: warm || last(cpu) >= 0.9 || last(mem) >= 0.9
-    readonly property string alertText: warm ? `${Math.round(tempC)}°`
-        : last(cpu) >= 0.9 ? `CPU ${Math.round(last(cpu) * 100)}%` : last(mem) >= 0.9 ? `MEM ${Math.round(last(mem) * 100)}%` : ""
 
     implicitWidth: row.implicitWidth + Theme.sm * 2
     implicitHeight: Theme.barHeight - Theme.xs * 2

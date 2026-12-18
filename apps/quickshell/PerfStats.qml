@@ -3,7 +3,8 @@ import Quickshell.Io
 import QtQuick
 
 // GPU, fans and power draw: sport's extra page of the telemetry strip
-// (Strip.qml). Sampled every 2 s, only while the page is showing.
+// (Strip.qml). Sampled every 2 s while the page is showing, and every `idleGap`
+// otherwise, for the strip's GPU temperature alert.
 //   GPU//▮▯▯▯▯12% 48°  FAN//▮▮▯▯▯2400  BAT//▮▯▯▯▯018W
 // GPU: the NVIDIA card. Asking nvidia-smi wakes it and keeps it up for ~20 s,
 //   so it is only asked when it is awake already, and while it's idle only
@@ -84,17 +85,19 @@ Rectangle {
         id: sampler
         stdout: StdioCollector { onStreamFinished: root.read(this.text) }
     }
+    function sample() {
+        if (sampler.running) return
+        const ask = gpuLoad > 0 || Date.now() - gpuAsked >= idleGap
+        sampler.command = ["sh", "-c", script, "sh", ask ? "1" : "0"]
+        sampler.running = true
+    }
+    onActiveChanged: if (active) sample()
     Timer {
-        interval: 2000
-        running: root.active
+        interval: root.active ? 2000 : root.idleGap
+        running: true
         repeat: true
         triggeredOnStart: true
-        onTriggered: {
-            if (sampler.running) return
-            const ask = root.gpuLoad > 0 || Date.now() - root.gpuAsked >= root.idleGap
-            sampler.command = ["sh", "-c", root.script, "sh", ask ? "1" : "0"]
-            sampler.running = true
-        }
+        onTriggered: root.sample()
     }
 
     Row {

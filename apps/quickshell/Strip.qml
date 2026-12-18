@@ -6,19 +6,62 @@ import QtQuick
 // the display pages on a race car's steering wheel.
 //   click:       cycle  Idle -> Hardware -> Connectivity (-> Performance, sport)
 //   right click: btop on Hardware and Performance; nmtui / bluetoothctl on their readouts
-// Alert bubbling: the Idle anchor is a hollow ◇ while everything is nominal and
-// becomes a solid accent ◆ with the reason when something on a page you're not
-// looking at is abnormal (hot CPU, CPU or memory ≥ 90%, network down).
+// Alerts: the Idle anchor is a hollow ◇ while all is well. Otherwise it is a
+// solid ◆ in the alert's tone with the most serious one only, and +N for the
+// others; what counts as an alert is in `alerts` below (see Alert.qml).
+//   hover: all of them · click: go to the page of the one shown
+//   right click on Idle: dismiss them until they clear or get worse
+// On the other pages, the tick of a page with an alert takes its tone.
 Rectangle {
     id: root
     property int page: 0
     readonly property int pages: Theme.sport ? 4 : 3
     onPagesChanged: if (page >= pages) page = 0
-    readonly property bool hwAlert: hw.alert
-    readonly property bool netAlert: !(net.wired || net.wifi)
-    readonly property bool alert: (page !== 1 && hwAlert) || (page !== 2 && netAlert)
-    readonly property string alertText: page !== 1 && hwAlert ? hw.alertText
-        : page !== 2 && netAlert ? (Theme.sport ? "NET[--]" : "NET DOWN") : ""
+
+    // ── alerts, most serious first (then in the order listed)
+    readonly property var alerts: [cpuTemp, gpuTemp, memory, network, cpuLoad]
+        .filter(a => a.shown).sort((a, b) => b.firing - a.firing)
+    readonly property var worst: alerts[0] ?? null
+    function tone(level) { return level === 2 ? Theme.error : Theme.warning }
+    function pageLevel(p) { return Math.max(0, ...alerts.filter(a => a.page === p).map(a => a.firing)) }
+    function next() { page = page === 0 && worst ? worst.page : (page + 1) % pages }
+    function dismiss() { for (const a of [...alerts]) a.dismiss() }
+
+    readonly property real cpuNow: hw.last(hw.cpu)
+    readonly property real memNow: hw.last(hw.mem)
+    Alert {
+        id: cpuTemp
+        level: hw.hot ? 2 : hw.warm ? 1 : 0
+        text: `CPU ${Math.round(hw.tempC)}°`
+        detail: `CPU temperature ${Math.round(hw.tempC)}°`
+    }
+    Alert {
+        id: gpuTemp
+        level: perf.gpuTemp >= perf.hotC ? 2 : perf.gpuTemp >= perf.warnC ? 1 : 0
+        text: `GPU ${Math.round(perf.gpuTemp)}°`
+        detail: `GPU temperature ${Math.round(perf.gpuTemp)}°`
+        page: root.pages > 3 ? 3 : 1
+    }
+    Alert {
+        id: memory
+        level: root.memNow >= 0.96 ? 2 : root.memNow >= 0.9 ? 1 : 0
+        text: `MEM ${Math.round(root.memNow * 100)}%`
+        detail: `Memory ${Math.round(root.memNow * 100)}% full`
+    }
+    Alert {
+        id: network
+        level: net.wired || net.wifi ? 0 : 1
+        text: Theme.sport ? "NET[--]" : "NET DOWN"
+        detail: "No network connection"
+        page: 2
+    }
+    Alert {
+        id: cpuLoad
+        level: root.cpuNow >= 0.9 ? 1 : 0
+        text: `CPU ${Math.round(root.cpuNow * 100)}%`
+        detail: `CPU busy at ${Math.round(root.cpuNow * 100)}%`
+    }
+
     readonly property bool hovered: mouse.containsMouse
 
     implicitWidth: Math.max(idlePage.implicitWidth, hw.implicitWidth, connPage.implicitWidth,
@@ -53,25 +96,33 @@ Rectangle {
             spacing: Theme.xs + 2
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.alert ? "◆" : "◇"
-                color: root.alert ? Theme.accent : Theme.fgFaint
+                text: root.worst ? "◆" : "◇"
+                color: root.worst ? root.tone(root.worst.firing) : Theme.fgFaint
                 font.family: Theme.fontBar; font.pointSize: Theme.fontData
                 Behavior on color { ColorAnimation { duration: Theme.fast; easing.type: Theme.easing } }
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: Theme.sport ? (root.alert ? "SYS//ALRT" : "SYS//NOM") : "SYS"
-                color: root.alert ? Theme.fg : Theme.fgFaint
+                text: Theme.sport ? (root.worst ? "SYS//ALRT" : "SYS//NOM") : "SYS"
+                color: root.worst ? Theme.fg : Theme.fgFaint
                 font.family: Theme.fontBar; font.pointSize: Theme.fontMicro
                 font.weight: Font.Medium; font.letterSpacing: Theme.microSpacing
             }
             Readout {
-                visible: root.alert
+                visible: root.worst !== null
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.alertText
-                color: Theme.accent
+                text: root.worst?.text ?? ""
+                color: root.worst ? root.tone(root.worst.firing) : Theme.fg
                 font.family: Theme.fontBar; font.pointSize: Theme.fontData
                 font.weight: Font.DemiBold
+            }
+            Text {                             // the others, as a count
+                visible: root.alerts.length > 1
+                anchors.verticalCenter: parent.verticalCenter
+                text: `+${root.alerts.length - 1}`
+                color: Theme.fgMuted
+                font.family: Theme.fontBar; font.pointSize: Theme.fontMicro
+                font.weight: Font.Medium
             }
         }
     }
@@ -116,10 +167,11 @@ Rectangle {
             model: root.pages
             Rectangle {
                 required property int index
+                readonly property int alertLevel: root.page !== 0 && index !== root.page ? root.pageLevel(index) : 0
                 width: index === root.page ? 10 : 4
                 height: 2
                 radius: Theme.radiusSm > 0 ? 1 : 0
-                color: index === root.page ? Theme.fg : Theme.fgFaint
+                color: alertLevel > 0 ? root.tone(alertLevel) : index === root.page ? Theme.fg : Theme.fgFaint
                 opacity: root.hovered || root.page !== 0 ? 1 : 0.0
                 Behavior on width { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
                 Behavior on opacity { NumberAnimation { duration: Theme.normal; easing.type: Theme.easing } }
@@ -127,20 +179,29 @@ Rectangle {
         }
     }
 
-    // `quickshell ipc call strip next` (keybindable), `... strip page 1`
+    // `quickshell ipc call strip next` (keybindable), `... strip page 1`,
+    // `... strip alerts` (what is raised), `... strip dismiss`
     IpcHandler {
         target: "strip"
-        function next(): void { root.page = (root.page + 1) % root.pages }
+        function next(): void { root.next() }
+        function alerts(): string { return root.alerts.map(a => `${a.firing === 2 ? "critical" : "warning"}: ${a.detail}`).join("\n") || "none" }
+        function dismiss(): void { root.dismiss() }
         function page(n: int): void { root.page = Math.max(0, Math.min(root.pages - 1, n)) }
     }
 
-    // left click cycles; other buttons fall through to the readouts below
+    // left click cycles; right click dismisses alerts on Idle, and falls through
+    // to the readouts on the other pages
     MouseArea {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
-        acceptedButtons: Qt.LeftButton
+        acceptedButtons: root.page === 0 ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.page = (root.page + 1) % root.pages
+        onClicked: m => m.button === Qt.RightButton ? root.dismiss() : root.next()
+    }
+    Tooltip {
+        target: root
+        text: root.alerts.map(a => a.detail).join("\n")
+        shown: root.hovered && root.page === 0 && root.worst !== null
     }
 }
