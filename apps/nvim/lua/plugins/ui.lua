@@ -23,6 +23,8 @@ require("which-key").setup({
     delay = 400,
     win = { border = ds.border },
     spec = { -- names for groups of keys
+        { "<leader>c", group = "code: build and run" },
+        { "<leader>d", group = "debug" },
         { "<leader>f", group = "find / forge" },
         { "<leader>h", group = "git changes", mode = { "n", "x" } },
         { "<leader>l", group = "language" },

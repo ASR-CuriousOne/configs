@@ -5,6 +5,7 @@
 --   add a plugin                the plugins/ file it fits, or a new one listed here
 --   add a language              a new file in languages/, listed here, and its
 --                               parser in plugins/treesitter.lua
+--   how C++ is built and run   tools/cpp.lua
 --   change colours              not here: the desktop design system makes them
 --                               (~/.config/design-system, then run `ds`)
 --
@@ -21,6 +22,7 @@ require("plugins.editing")    -- git changes, closing brackets
 require("plugins.treesitter") -- highlighting and folds
 require("plugins.completion") -- the completion menu
 require("plugins.lsp")        -- what all language servers share
+require("plugins.debug")      -- breakpoints, stepping, variables
 
 require("languages.c")
 require("languages.go")

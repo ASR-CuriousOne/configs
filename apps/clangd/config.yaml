@@ -1,0 +1,8 @@
+# clangd, the C / C++ language server. Applies to every project.
+Diagnostics:
+  ClangTidy:
+    Add: [bugprone-*]
+    Remove:
+      - bugprone-easily-swappable-parameters # any two ints next to each other
+      - bugprone-narrowing-conversions       # every int n = v.size()
+      - bugprone-exception-escape            # every main() that could throw

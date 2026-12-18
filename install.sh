@@ -28,6 +28,7 @@ LINKS=(
     "design-system:.config/design-system"          # tokens, palettes, templates, ds
     "apps/quickshell:.config/quickshell"                # top bar
     "apps/nvim:.config/nvim"                            # editor
+    "apps/clangd/config.yaml:.config/clangd/config.yaml" # C++ hints
     "apps/hypr/hyprland.lua:.config/hypr/hyprland.lua"
     "apps/hypr/themeSwitcher.sh:.config/hypr/themeSwitcher.sh"
     "apps/kitty/kitty.conf:.config/kitty/kitty.conf"

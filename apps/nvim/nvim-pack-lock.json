@@ -52,6 +52,10 @@
       "rev": "b5311ab3ed9c846b585c0c15b7559be131ec4be9",
       "src": "https://github.com/hrsh7th/nvim-cmp"
     },
+    "nvim-dap": {
+      "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
+      "src": "https://github.com/mfussenegger/nvim-dap"
+    },
     "nvim-lspconfig": {
       "rev": "a844e89ea0e0e4b207ec550c3b51fb6e471881a4",
       "src": "https://github.com/neovim/nvim-lspconfig"

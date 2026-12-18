@@ -145,7 +145,7 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
 |---|---|---|
 | Hyprland | `apps/hypr/hyprland.lua` | `~/.config/hypr/ds.lua` |
 | Quickshell bar | `apps/quickshell/*.qml` | `apps/quickshell/Theme.qml` + `theme.json` |
-| Neovim | `apps/nvim/init.lua` (the index), `apps/nvim/lua/{config,plugins,languages}/` | `apps/nvim/colors/ds.lua`, `apps/nvim/lua/ds.lua`, lualine theme |
+| Neovim | `apps/nvim/init.lua` (the index), `apps/nvim/lua/{config,plugins,languages,tools}/`, `apps/clangd/config.yaml` (C++ hints) | `apps/nvim/colors/ds.lua`, `apps/nvim/lua/ds.lua`, lualine theme |
 | kitty | `apps/kitty/kitty.conf` | `~/.config/kitty/ds-theme.conf` |
 | tmux | `apps/tmux/tmux.conf` | `~/.tmux/ds-theme.conf` |
 | rofi | `apps/rofi/config.rasi` | `~/.config/rofi/theme.rasi` |

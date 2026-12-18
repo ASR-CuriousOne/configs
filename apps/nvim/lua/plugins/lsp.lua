@@ -20,3 +20,6 @@ vim.lsp.config("*", { capabilities = require("blink-cmp").get_lsp_capabilities()
 vim.diagnostic.config({ virtual_lines = { current_line = true } })
 
 vim.keymap.set('n', "<leader>lf", vim.lsp.buf.format, { desc = "Format" })
+vim.keymap.set('n', "<leader>lh", function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Show / hide parameter names and types" })
