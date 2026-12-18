@@ -13,15 +13,22 @@ Singleton {
 
     // ── colours: theme.json, re-read on every change
     property var c: ({})
+    // the first read happens before the bar is drawn, and colours only fade after
+    // it: otherwise the bar starts in the fallback grey and fades from that
+    property bool ready: false
+    function load() {
+        try { c = JSON.parse(file.text()) }
+        catch (e) { console.warn("Theme: bad theme.json:", e) }
+        ready = true
+    }
+    Component.onCompleted: load()
     FileView {
+        id: file
         path: Quickshell.shellDir + "/theme.json"
         watchChanges: true
-        blockLoading: true            // first read is synchronous: no grey flash at start
+        blockLoading: true            // text() waits for the file
         onFileChanged: reload()
-        onLoaded: {
-            try { root.c = JSON.parse(text()) }
-            catch (e) { console.warn("Theme: bad theme.json:", e) }
-        }
+        onLoaded: root.load()
     }
     readonly property int colorFade: {{ motion.theme | ms }}   // ms, matches the wallpaper transition
 
@@ -91,41 +98,41 @@ Singleton {
     property color notifyBg: c.notifyBg ?? "#808080"
     property color accentLine: c.accentLine ?? "#808080"
 
-    Behavior on bg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on bgAlt { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on surface { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on surfaceHi { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on border { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on borderStrong { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on fg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on fgMuted { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on fgFaint { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on fgStrong { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on accent { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on accentSoft { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on accentAlt { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on textOnAccent { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on selection { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on info { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on success { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on warning { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on error { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on hint { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconLight { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconBright { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconAudio { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconMedia { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconBt { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconNet { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconPower { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconCpu { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconMem { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on iconTemp { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on glassBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on barBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on popupBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on notifyBg { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
-    Behavior on accentLine { ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on bg { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on bgAlt { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on surface { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on surfaceHi { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on border { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on borderStrong { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fg { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fgMuted { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fgFaint { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on fgStrong { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accent { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accentSoft { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accentAlt { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on textOnAccent { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on selection { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on info { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on success { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on warning { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on error { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on hint { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconLight { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconBright { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconAudio { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconMedia { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconBt { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconNet { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconPower { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconCpu { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconMem { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on iconTemp { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on glassBg { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on barBg { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on popupBg { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on notifyBg { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
+    Behavior on accentLine { enabled: root.ready; ColorAnimation { duration: root.colorFade; easing.type: Easing.OutCubic } }
 
     // ── shape
     readonly property int borderWidth: {{ shape.border }}
