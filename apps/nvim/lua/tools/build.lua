@@ -4,8 +4,11 @@
 --     targets.rust = function(done, want) … end
 --   want    what to build: { program = true }, { test = true }, { release = true }
 --   done    called after a good build, with the program to start:
---           { path, dir = folder to run in, args = {…} (optional), key = name (optional) }
--- The targets are in tools/cpp.lua and tools/rust.lua.
+--           { path, dir = folder to run in }, and if needed:
+--           args = {…}, key = name to remember the arguments by,
+--           command = {…} to start it with instead of path,
+--           errors = function(output) that finds quickfix items when it fails
+-- The targets are in tools/cpp.lua, tools/python.lua and tools/rust.lua.
 local M = { targets = {} }
 
 local arguments = {} -- program -> its arguments, until Neovim closes
@@ -64,7 +67,8 @@ function M.pick(list, done)
     end)
 end
 
-local function build(want, done)
+-- Build what the current file belongs to, then done(program)
+function M.prepare(want, done)
     local target = M.targets[vim.bo.filetype]
     if not target then return vim.notify("Don't know how to build this file", vim.log.levels.WARN) end
     vim.cmd("silent! wall")
@@ -77,31 +81,61 @@ end
 
 -- ── the program's window ────────────────────────────────────────────────────
 
-local window, buffer
+local buffer
 
--- Start a command in the terminal at the bottom, replacing the last one
-function M.terminal(command, dir)
-    if buffer and vim.api.nvim_buf_is_valid(buffer) then vim.api.nvim_buf_delete(buffer, { force = true }) end
-    if window and vim.api.nvim_win_is_valid(window) then vim.api.nvim_win_close(window, true) end
+-- An empty window at the bottom, replacing the last program's
+function M.window()
+    if buffer and vim.api.nvim_buf_is_valid(buffer) then
+        vim.api.nvim_buf_delete(buffer, { force = true }) -- closes its window too
+    end
     vim.cmd("botright 14new")
-    window, buffer = vim.api.nvim_get_current_win(), vim.api.nvim_get_current_buf()
-    return vim.fn.jobstart(command, { term = true, cwd = dir })
+    buffer = vim.api.nvim_get_current_buf()
+    return buffer, vim.api.nvim_get_current_win()
+end
+
+-- Start a command there. If it fails, errors(output) may find the lines to go to.
+function M.terminal(command, dir, errors)
+    local code = vim.api.nvim_get_current_win()
+    local buf, win = M.window()
+    local output = { "" }
+    return vim.fn.jobstart(command, {
+        term = true,
+        cwd = dir,
+        on_stdout = errors and function(_, data)
+            output[#output] = (output[#output] or "") .. data[1] -- the rest of the last line
+            vim.list_extend(output, data, 2)
+        end,
+        on_exit = errors and function(_, status)
+            if status == 0 or not vim.api.nvim_buf_is_valid(buf) then return end
+            local text = table.concat(output, "\n"):gsub("\27%[[%d;]*m", ""):gsub("\r", "") -- no colours
+            local items = errors(text)
+            if #items == 0 then return end
+            vim.fn.setqflist({}, " ", { title = "Run", items = items })
+            -- go there, unless you already moved on to something else
+            if vim.api.nvim_get_current_win() == win and vim.api.nvim_win_is_valid(code) then
+                vim.cmd.stopinsert()
+                vim.api.nvim_set_current_win(code)
+                vim.cmd.cfirst()
+            end
+        end,
+    })
 end
 
 -- ── for the keys ────────────────────────────────────────────────────────────
 
-function M.build() build({}, function() end) end
+function M.build() M.prepare({}, function() end) end
 
 -- want: {} or nil for the program, { test = true }, { release = true }
 function M.run(want)
-    build(vim.tbl_extend("force", { program = true }, want or {}), function(program)
-        M.terminal(vim.list_extend({ program.path }, program.args), program.dir)
+    M.prepare(vim.tbl_extend("force", { program = true }, want or {}), function(program)
+        local command = vim.list_extend({}, program.command or { program.path })
+        M.terminal(vim.list_extend(command, program.args), program.dir, program.errors)
         vim.cmd.startinsert() -- ready for input
     end)
 end
 
 function M.set_args()
-    build({ program = true }, function(program)
+    M.prepare({ program = true }, function(program)
         vim.ui.input({
             prompt = "Arguments: ", default = table.concat(program.args, " "), completion = "file",
         }, function(text)
@@ -112,11 +146,11 @@ end
 
 -- ── debugging ───────────────────────────────────────────────────────────────
 
--- A debugger for nvim-dap. `gdb` is the command: gdb, or rust-gdb.
+-- gdb as a debugger for nvim-dap. `gdb` is the command: gdb, or rust-gdb.
 -- gdb gives the program no input of its own, so it gets the terminal below.
 function M.debug_adapter(gdb)
     return function(start, config)
-        build({ program = true, test = config.test }, function(program)
+        M.prepare({ program = true, test = config.test }, function(program)
             local code = vim.api.nvim_get_current_win()
             local job = M.terminal({ "sh", "-c", "trap '' INT QUIT TSTP; exec sleep infinity" }, program.dir)
             local tty = vim.api.nvim_get_chan_info(job).pty

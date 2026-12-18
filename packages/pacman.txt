@@ -37,6 +37,7 @@ neovim              # editor (config: apps/nvim; needs >= 0.12 for vim.pack)
 clang               # C++: clangd (completion, errors) and clang-format
 cmake               # C++: builds (<leader>cr in Neovim)
 gdb                 # C++ and Rust: the debugger behind F5 in Neovim
+uv                  # Python: runs programs and tests, makes the .venv
 rustup              # Rust: then `rustup default stable`
 dolphin             # file manager (themed: qt6ct palette + KDE colour scheme)
 yazi                # terminal file manager (themed)
