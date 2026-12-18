@@ -2,13 +2,14 @@
 --
 -- A target is a function that builds what the current file belongs to:
 --     targets.rust = function(done, want) … end
---   want    what to build: { program = true }, { test = true }, { release = true }
+--   want    what to build: { program = true }, { test = true }, { release = true },
+--           { race = true }, { debug = true }
 --   done    called after a good build, with the program to start:
 --           { path, dir = folder to run in }, and if needed:
 --           args = {…}, key = name to remember the arguments by,
 --           command = {…} to start it with instead of path,
 --           errors = function(output) that finds quickfix items when it fails
--- The targets are in tools/cpp.lua, tools/python.lua and tools/rust.lua.
+-- The targets are in tools/cpp.lua, go.lua, python.lua and rust.lua.
 local M = { targets = {} }
 
 local arguments = {} -- program -> its arguments, until Neovim closes
@@ -125,7 +126,7 @@ end
 
 function M.build() M.prepare({}, function() end) end
 
--- want: {} or nil for the program, { test = true }, { release = true }
+-- want: nothing for the program, or one of the others at the top, like { test = true }
 function M.run(want)
     M.prepare(vim.tbl_extend("force", { program = true }, want or {}), function(program)
         local command = vim.list_extend({}, program.command or { program.path })
@@ -146,6 +147,14 @@ end
 
 -- ── debugging ───────────────────────────────────────────────────────────────
 
+-- No breakpoints: a program stops at its first line instead of running through.
+-- A test just runs, with a warning.
+function M.stop_at_start(config)
+    if next(require("dap.breakpoints").get()) then return false end
+    if config.test then vim.notify("No breakpoint set: the test will just run", vim.log.levels.WARN) end
+    return not config.test
+end
+
 -- gdb as a debugger for nvim-dap. `gdb` is the command: gdb, or rust-gdb.
 -- gdb gives the program no input of its own, so it gets the terminal below.
 function M.debug_adapter(gdb)
@@ -162,10 +171,7 @@ function M.debug_adapter(gdb)
             dap.listeners.after.event_terminated["tools.build"] = finish
             dap.listeners.after.disconnect["tools.build"] = finish
 
-            local no_breakpoints = next(require("dap.breakpoints").get()) == nil
-            if no_breakpoints and config.test then
-                vim.notify("No breakpoint set: the test will just run", vim.log.levels.WARN)
-            end
+            local stop_at_main = M.stop_at_start(config)
             start({
                 type = "executable",
                 command = gdb,
@@ -175,8 +181,7 @@ function M.debug_adapter(gdb)
                         program = program.path,
                         cwd = program.dir,
                         args = program.args,
-                        -- no breakpoints: stop at main() instead of running through
-                        stopAtBeginningOfMainSubprogram = no_breakpoints and not config.test,
+                        stopAtBeginningOfMainSubprogram = stop_at_main,
                     }))
                 end,
             })

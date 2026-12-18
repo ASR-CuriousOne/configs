@@ -105,10 +105,7 @@ end
 -- debugpy as a debugger for nvim-dap. It comes from Mason, so projects don't need it.
 function M.debug_adapter(start, config)
     build.prepare({ program = true, test = config.test }, function(program)
-        local no_breakpoints = next(require("dap.breakpoints").get()) == nil
-        if no_breakpoints and config.test then
-            vim.notify("No breakpoint set: the test will just run", vim.log.levels.WARN)
-        end
+        local stop_at_start = build.stop_at_start(config)
         start({
             type = "executable",
             command = "debugpy-adapter",
@@ -121,8 +118,7 @@ function M.debug_adapter(start, config)
                     args = program.args,
                     cwd = program.dir,
                     console = "integratedTerminal",
-                    -- no breakpoints: stop at the first line instead of running through
-                    stopOnEntry = no_breakpoints and not config.test,
+                    stopOnEntry = stop_at_start,
                 }))
             end,
         })
