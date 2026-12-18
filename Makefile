@@ -1,5 +1,5 @@
 # Common tasks. Run `make` (or `make help`) to list them.
-.PHONY: help install deps dry-run test check driver driver-remove
+.PHONY: help install deps dry-run test check driver driver-remove power
 
 help:           ## list tasks
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -25,3 +25,6 @@ driver:         ## install the OMEN keyboard driver (DKMS, needs sudo)
 
 driver-remove:  ## uninstall the OMEN keyboard driver
 	sudo omen-kbd/install.sh --remove
+
+power:          ## let `ds` set the power profile (udev rule, needs sudo)
+	sudo packages/power-access.sh

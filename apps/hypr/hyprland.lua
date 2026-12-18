@@ -122,6 +122,7 @@ hl.config({
 	misc = {
 		force_default_wallpaper = 1,
 		disable_hyprland_logo = true,
+		vrr = ds.vrr or 0,                   -- the mode decides (sport: fullscreen apps)
 		allow_session_lock_restore = true,   -- if hyprlock ever crashes, it can be restarted
 		mouse_move_enables_dpms = true,
     key_press_enables_dpms = true

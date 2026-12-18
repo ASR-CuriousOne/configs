@@ -9,7 +9,7 @@ import argparse
 import sys
 import tomllib
 
-from . import DSError, modes, palettes, switch, wallpapers
+from . import DSError, modes, palettes, power, switch, wallpapers
 from .build import BuildReport, build, render_all
 from .checks import contrast_report
 from .color import hex_to_rgb
@@ -34,6 +34,15 @@ def print_build(report: BuildReport) -> None:
         print(f"  ✓ {name:<16} {path}")
     if report.reloads:
         print(f"  ⟳ reloaded {len(report.reloads)} app(s)")
+
+
+def print_power(report: power.PowerReport) -> None:
+    parts = ["on AC" if report.on_ac else "on battery"]
+    if report.profile:
+        parts.append(report.profile)
+    print(f"  ⚡ {' · '.join(parts)}")
+    for note in report.notes:
+        print(f"  ! {note}")
 
 
 # ── commands ─────────────────────────────────────────────────────────────────
@@ -147,7 +156,13 @@ def cmd_mode(args) -> int:
     name = modes.toggle() if args.mode == "toggle" else args.mode
     modes.set_current(name)
     print(f"mode → {name}")
+    print_power(power.apply(load_tokens()))
     print_build(build())
+    return 0
+
+
+def cmd_power(args) -> int:
+    print_power(power.apply(load_tokens()))
     return 0
 
 
@@ -198,6 +213,7 @@ def parser() -> argparse.ArgumentParser:
                    help="regenerate generated palettes too (hand-made ones are never touched)")
     m = add("mode", cmd_mode, "switch the style mode (zen, sport, …), then build; no argument: list")
     m.add_argument("mode", nargs="?", help="a mode name, or 'toggle' for the next one")
+    add("power", cmd_power, "set the power profile for the mode and charger")
     r = add("rename", cmd_rename, "rename a palette (and its wallpaper file)")
     r.add_argument("old")
     r.add_argument("new", help="lowercase letters, digits and '-'")

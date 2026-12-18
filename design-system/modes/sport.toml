@@ -64,6 +64,12 @@ normal     = "0.18s"
 slow       = "0.25s"
 anim_scale = 0.7          # Hyprland animations ×0.7: crisp
 
+# full performance when plugged in (dskit/power.py)
+[power]
+profile_ac      = "performance"
+profile_battery = "balanced"
+vrr             = 2         # fullscreen apps (games, video)
+
 # phone: Material You style for the accent (hooks/android.py)
 [android]
 theme_style = "VIBRANT"   # vivid: stronger accent across the system

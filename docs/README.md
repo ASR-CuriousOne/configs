@@ -82,7 +82,7 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + arrows` | move window |
 | `SUPER + Escape` | power menu (wlogout) |
 | `SUPER + W` | pick a wallpaper (switches the whole theme) |
-| `SUPER + SHIFT + M` | switch mode: zen (touring) ↔ sport (HUD) |
+| `SUPER + SHIFT + M` | switch mode: zen (touring) ↔ sport (HUD); also the power profile |
 | `SUPER + L` | lock the screen (hyprlock) |
 | `SUPER + SHIFT + W` | restart the bar |
 | `SUPER + SHIFT + C` | colour picker |

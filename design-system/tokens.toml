@@ -143,6 +143,14 @@ slow   = "0.40s"
 theme  = "1.2s"    # colour fade on a theme switch (bar), alongside the wallpaper
 anim_scale = 1.0   # Hyprland animation durations multiplier (modes set it)
 
+# ── Power (dskit/power.py) ───────────────────────────────────────────────────
+# Platform profile (low-power | balanced | performance) on AC and on battery.
+# The modes set their own.
+[power]
+profile_ac      = "balanced"
+profile_battery = "balanced"
+vrr             = 0        # variable refresh: 0 off, 1 always, 2 fullscreen apps
+
 # ── Android (hooks/android.py, over adb) ─────────────────────────────────────
 # The phone follows the palette and mode whenever it is connected: dark mode,
 # the Material You accent, the wallpaper (one tap to confirm) and Termux.

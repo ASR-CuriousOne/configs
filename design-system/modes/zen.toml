@@ -65,6 +65,11 @@ normal     = "0.32s"
 slow       = "0.50s"
 anim_scale = 1.2          # Hyprland animation durations ×1.2: unhurried
 
+# quiet and long-lasting: slow fans when unplugged (dskit/power.py)
+[power]
+profile_ac      = "balanced"
+profile_battery = "low-power"
+
 # phone: Material You style for the accent (hooks/android.py)
 [android]
 theme_style = "TONAL_SPOT"   # calm: Monet's default, softer surfaces

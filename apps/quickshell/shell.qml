@@ -8,4 +8,5 @@ ShellRoot {
         Bar {}
     }
     Notifications {}          // the notification server and its cards (replaces mako)
+    Power {}                  // power profile follows the charger
 }

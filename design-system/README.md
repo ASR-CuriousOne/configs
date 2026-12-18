@@ -17,6 +17,7 @@ regenerated and running apps reload live.
 | `ds extract <image> [name]` | copy one image into `wallpapers/` and generate its palette |
 | `ds rename <old> <new>` | rename a palette and its wallpaper file (the active palette follows) |
 | `ds mode [name\|toggle]` | switch the style mode (`zen`, `sport`), then build; no argument lists them |
+| `ds power` | set the power profile for the active mode and charger (the bar runs it when the charger changes) |
 | `ds pick` | rofi thumbnail picker (`SUPER + W`) |
 | `ds next` / `ds prev` | cycle wallpapers/palettes |
 | `ds --help`, `ds <command> --help` | usage |
@@ -62,6 +63,14 @@ written unless all of them succeed (an unknown token fails the build).
 | lockscreen | clock, date, password | adds `SYS//LOCKED`, `T//` date, `PWR[045]`; `AUTH//` input |
 | windows | all at full brightness | unfocused windows dim slightly (`effect.dim_inactive`) |
 | motion | calm (bar 180–500ms, Hyprland ×1.2) | taut (bar 120–250ms, Hyprland ×0.7) |
+| power, plugged in | `balanced` | `performance` |
+| power, on battery | `low-power` | `balanced` |
+| variable refresh | off | fullscreen apps |
+
+Power is each mode's `[power]` table, applied by `ds power`
+(`dskit/power.py`): the platform profile (fans, power limits) and the CPU's energy
+preference. The refresh rate stays put, since changing it blanks the panel. Setting the profile needs write
+access once: `sudo packages/power-access.sh` (or `make power`).
 
 Both modes follow the same rules: values in the full foreground at the data
 tier (fixed-width digits, so readouts never shift), labels small, uppercase and

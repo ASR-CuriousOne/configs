@@ -8,7 +8,7 @@ Sections and where their values come from:
   palette.*  the palette's raw slots
   color.* syntax.*   roles in tokens.toml, each naming a palette slot (or #hex)
   ansi.*     the palette's [ansi] table (slot names or #hex)
-  shape.* space.* font.* effect.* motion.*   plain values from tokens.toml,
+  shape.* space.* font.* effect.* motion.* android.* power.*   plain values from tokens.toml,
              overridden by the active mode's file (modes/<name>.toml)
   mode.*     the mode's [mode] table (mode.name, labels, gauge style, ...)
 """
@@ -23,7 +23,7 @@ from .color import hex_to_oklch, hue_dist, is_hex, oklch_to_hex
 from .paths import ROOT, TOKENS_FILE, expand
 
 ROLE_SECTIONS = ("color", "syntax")
-VALUE_SECTIONS = ("shape", "space", "font", "effect", "motion", "android")
+VALUE_SECTIONS = ("shape", "space", "font", "effect", "motion", "android", "power")
 
 
 BAR_FAINT_MIN = 2.0         # the bar's faintest labels (fg_faint) reach this contrast …
