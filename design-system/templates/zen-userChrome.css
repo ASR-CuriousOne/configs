@@ -89,6 +89,31 @@
   box-shadow: 0 0 0 {{ shape.hairline }}px {{ color.border }} !important;
 }
 
+/* Glance (the link preview): its close / expand / split buttons. Zen makes them
+   light on a dark theme; here they are raised plates like the menus */
+:root {
+  --zen-glance-button-background-base: {{ color.surface }} !important;
+  --zen-glance-button-hover-background: {{ color.surface_hi }} !important;
+  --zen-glance-close-button-background: {{ color.error }} !important;
+  --zen-glance-button-shadow: 0 0 0 {{ shape.hairline }}px {{ color.border_strong }} !important;
+}
+.zen-glance-sidebar-container toolbarbutton {
+  background: {{ color.surface }} !important;
+  border-radius: {{ shape.radius_md }}px !important;
+  color: {{ color.fg }} !important;
+}
+.zen-glance-sidebar-container toolbarbutton:hover {
+  background: {{ color.surface_hi }} !important;
+  color: {{ color.accent }} !important;
+}
+/* close, asking "are you sure?" */
+.zen-glance-sidebar-container .zen-glance-sidebar-close[waitconfirmation],
+.zen-glance-sidebar-container .zen-glance-sidebar-close[waitconfirmation] label {
+  background: {{ color.error }} !important;
+  color: {{ color.on_accent }} !important;
+  fill: {{ color.on_accent }} !important;
+}
+
 /* url bar and its results */
 #urlbar[focused] #urlbar-background,
 #urlbar[open] #urlbar-background {
