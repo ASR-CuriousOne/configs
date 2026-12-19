@@ -19,7 +19,7 @@ regenerated and running apps reload live.
 | `ds mode [name\|toggle]` | switch the style mode (`zen`, `sport`), then build; no argument lists them |
 | `ds power` | set the power profile for the active mode and charger (the bar runs it when the charger changes) |
 | `ds pick` | rofi thumbnail picker (`SUPER + W`) |
-| `ds next` / `ds prev` | cycle wallpapers/palettes |
+| `ds next` / `ds prev` | cycle wallpapers/palettes (`SUPER + ]` / `[`) |
 | `ds --help`, `ds <command> --help` | usage |
 
 The active palette is stored per machine in `~/.local/state/ds/palette`;

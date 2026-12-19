@@ -219,6 +219,10 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -x quickshell; quickshell -d"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/ds pick")) -- wallpaper + theme picker
+-- next / previous wallpaper; flock: quick presses queue up instead of overlapping
+local switch = "flock -o \"$XDG_RUNTIME_DIR/ds-switch.lock\" ~/.local/bin/ds "
+hl.bind(mainMod .. " + bracketright", hl.dsp.exec_cmd(switch .. "next"))
+hl.bind(mainMod .. " + bracketleft", hl.dsp.exec_cmd(switch .. "prev"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.local/bin/ds mode toggle")) -- telemetry <-> HUD
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("quickshell ipc call notify release")) -- what zen is holding
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))   -- lock the screen

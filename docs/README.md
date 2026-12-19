@@ -45,7 +45,7 @@ wallpaper switches the whole theme.
 cp ~/Pictures/new.jpg ~/.config/design-system/wallpapers/
 ds sync       # generate palettes for any new images
 ds pick       # thumbnail picker (also SUPER + W)
-ds next/prev  # cycle
+ds next/prev  # cycle (also SUPER + ] / [)
 ```
 
 Generated palettes keep fuji's contrast levels and take only their hues from
@@ -83,6 +83,7 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + ALT + arrows` | move the focus (in zen this scrolls the strip) |
 | `SUPER + Escape` | power menu (wlogout) |
 | `SUPER + W` | pick a wallpaper (switches the whole theme) |
+| `SUPER + ]` / `[` | next / previous wallpaper |
 | `SUPER + SHIFT + M` | switch mode: zen (touring) ↔ sport (HUD); also the power profile |
 | `SUPER + N` | show the notifications zen is holding |
 | `SUPER + L` | lock the screen (hyprlock) |
