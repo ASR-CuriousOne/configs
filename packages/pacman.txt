@@ -26,6 +26,7 @@ playerctl
 
 # services the bar talks to
 pipewire
+pipewire-pulse      # sound for browsers, Spotify and most apps
 wireplumber
 pavucontrol
 networkmanager
