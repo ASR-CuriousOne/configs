@@ -141,6 +141,10 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
 - Any change to volume, output device, brightness or night light takes over the
   same slot for 1.5 s with a live readout and gauge, then fades back.
   (Brightness keys ping it: `quickshell ipc call slot brightness`.)
+- Battery: click for the time left. It turns red, with a notification in both modes, at
+  20% and 10%, and when the **voltage** drops under load (below 83% of the design
+  voltage). The last one is for a worn battery, which can cut out while it still
+  shows 30%. Plugging in clears them. Limits: top of `apps/quickshell/BatteryWatch.qml`.
 
 ## What you edit vs what is generated
 
