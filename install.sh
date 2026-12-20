@@ -36,6 +36,7 @@ LINKS=(
     "apps/rofi/config.rasi:.config/rofi/config.rasi"
     "apps/wlogout/layout:.config/wlogout/layout"
     "apps/tmux/tmux.conf:.tmux.conf"
+    "apps/tmux/bell.sh:.tmux/bell.sh"
     "apps/bash/bashrc:.bashrc"
     "apps/bash/bash_profile:.bash_profile"
     "apps/alacritty/alacritty.toml:.config/alacritty/alacritty.toml"

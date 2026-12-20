@@ -135,6 +135,8 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
   here; hover for the apps. Click or `SUPER + N` shows them, oldest first, three
   at a time; right-click clears them. Switching to sport shows them too. Also
   `quickshell ipc call notify release|clear|status`. The bell hides when empty.
+  Apps in tmux reach it too, from any window; one that only rings the terminal bell gets
+  a notification unless you are looking at it (`apps/tmux/bell.sh`).
 - At rest: night light (`CCT`) and volume. Scroll them to adjust (±100K, ±1%);
   double-click the night light to reset to 6500K, click volume for
   pavucontrol, right-click to mute. Volume goes up to 150%: past 100% a small
