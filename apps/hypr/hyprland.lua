@@ -126,6 +126,7 @@ hl.config({
 	},
 
 	dwindle = { preserve_split = true },
+	scrolling = { column_width = 1.0 },  -- zen: one window at a time, scroll to the next
 	master = { new_status = "master" },
 	misc = {
 		force_default_wallpaper = 1,
@@ -234,10 +235,41 @@ hl.bind(mainMod .. " + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.window.move({ direction = "down" }))
 
--- Move the focus (in zen's scrolling layout this also scrolls the strip)
-for _, direction in ipairs({ "left", "right", "up", "down" }) do
-	hl.bind(mainMod .. " + ALT + " .. direction, hl.dsp.focus({ direction = direction }))
+-- The focused window's column on zen's strip; nil if it floats, or in sport's layout
+local function strip_column()
+	local window = hl.get_active_window()
+	return window and window.layout and window.layout.column, window
 end
+
+-- Move the focus (arrows or wheel). In zen, left and right scroll the strip: the
+-- plain focus command can't reach a window that is completely off the screen.
+local function focus_side(direction)
+	return function()
+		hl.dispatch(strip_column() and hl.dsp.layout("focus " .. direction:sub(1, 1))
+			or hl.dsp.focus({ direction = direction }))
+	end
+end
+hl.bind(mainMod .. " + ALT + left", focus_side("left"))
+hl.bind(mainMod .. " + ALT + right", focus_side("right"))
+hl.bind(mainMod .. " + ALT + mouse_up", focus_side("left"))
+hl.bind(mainMod .. " + ALT + mouse_down", focus_side("right"))
+hl.bind(mainMod .. " + ALT + up", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + ALT + down", hl.dsp.focus({ direction = "down" }))
+
+-- zen: the focused window between full width and half (or the width it had
+-- before), e.g. to put two side by side
+local width_before = {}                     -- window -> column width
+hl.bind(mainMod .. " + Z", function()
+	local column, window = strip_column()
+	if not column then return end
+	local id, width = window.stable_id, 1.0
+	if column.width > 0.95 then
+		width, width_before[id] = width_before[id] or 0.5, nil
+	else
+		width_before[id] = column.width
+	end
+	hl.dispatch(hl.dsp.layout("colresize " .. width))
+end)
 
 -- Workspaces (1-9)
 for i = 1, 9 do

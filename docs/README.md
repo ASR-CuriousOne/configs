@@ -80,7 +80,8 @@ On machines without this keyboard, the step does nothing.
 | `SUPER + V` | toggle floating |
 | `SUPER + 1…0` | workspace · `+ SHIFT` move window there |
 | `SUPER + arrows` | move window |
-| `SUPER + ALT + arrows` | move the focus (in zen this scrolls the strip) |
+| `SUPER + ALT + arrows` / wheel | move the focus (in zen this scrolls the strip) |
+| `SUPER + Z` | zen: this window half width (for two side by side) / full width again |
 | `SUPER + Escape` | power menu (wlogout) |
 | `SUPER + W` | pick a wallpaper (switches the whole theme) |
 | `SUPER + ]` / `[` | next / previous wallpaper |
