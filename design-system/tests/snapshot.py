@@ -16,7 +16,7 @@ from pathlib import Path
 
 from dskit import modes, palettes
 from dskit.paths import ROOT, WALLPAPERS
-from dskit.targets import load_targets, produce
+from dskit.targets import all_targets, produce
 from dskit.tokens import load_tokens
 
 GOLDEN = Path(__file__).with_name("golden.json")
@@ -35,7 +35,7 @@ def render_snapshot() -> dict[str, str]:
     out = {}
     for pal in palettes.all_palettes():
         tok = load_tokens(pal.name, modes.DEFAULT)
-        for target in load_targets():
+        for target in all_targets():          # switched-off ones too, so they stay checked
             if target.mode != "file":
                 continue                    # region targets depend on a local file
             out[f"render/{pal.name}/{target.name}"] = _digest(produce(target, tok))
@@ -46,7 +46,7 @@ def render_snapshot() -> dict[str, str]:
         if mode == modes.DEFAULT:
             continue
         tok = load_tokens("fuji", mode)
-        for target in load_targets():
+        for target in all_targets():          # switched-off ones too, so they stay checked
             if target.mode == "file":
                 out[f"render@{mode}/{target.name}"] = _digest(produce(target, tok))
     return out

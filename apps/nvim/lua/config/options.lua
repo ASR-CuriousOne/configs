@@ -8,6 +8,7 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "yes"
 vim.o.cursorline = true
+vim.o.cursorlineopt = "number" -- only the line number marks the current line, no bar
 vim.o.scrolloff = 6 -- keep a few lines around the cursor
 
 -- Long lines
