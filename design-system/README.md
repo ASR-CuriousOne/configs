@@ -114,7 +114,7 @@ checks this).
 | hyprlock | `~/.config/hypr/hyprlock.conf` | read each time it locks |
 | fastfetch | `~/.config/fastfetch/config.jsonc`: keys in the bar's module hues; zen glyphs, sport `KRN//` labels | read each run |
 | sddm | the login screen (`apps/sddm`): colours and strings in `theme.conf.user` | at the next login; needs `packages/sddm-theme.sh` once |
-| android | the phone over adb (`hooks/android.py`): dark mode, Material You accent, wallpaper (2 taps), Termux | in the background whenever the phone is connected; see [Android](#android) |
+| android (off) | the phone over adb (`hooks/android.py`): dark mode, Material You accent, wallpaper (2 taps), Termux | in the background whenever the phone is connected; see [Android](#android) |
 | icons | `~/.local/share/ds/icons/*.svg`: theme-coloured Lucide icons for apps that can't draw them (the lockscreen) | `hooks/icons.py` writes them |
 | wlogout | `~/.config/wlogout/style.css` | next launch |
 | nvim-colors / -lualine / -tokens | `~/.config/nvim/colors/ds.lua`, lualine theme, `lua/ds.lua` | `hooks/nvim.sh` (all open Neovims) |
@@ -130,6 +130,9 @@ checks this).
 | waybar-* | *(disabled; old bar kept as a fallback)* | SIGUSR2 |
 
 ## Android
+
+**Off at the moment**: every target below has `enabled = false` in `targets.toml`.
+Remove those lines to turn it back on.
 
 The phone (realme Narzo 60, Android 15) follows the palette and mode like the
 desktop: `ds`, `ds use`, `ds pick`, `ds mode` re-theme it **whenever it is

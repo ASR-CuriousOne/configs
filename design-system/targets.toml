@@ -189,12 +189,15 @@ template = "cava.conf"
 output   = "~/.config/cava/config"             # live-config: open cava reloads itself
 
 # ── Android ──────────────────────────────────────────────────────────────────
+# Off: the phone keeps its own look. To theme it again, remove `enabled = false`
+# from every target that runs hooks/android.py.
 # Rendered into a local staging folder; hooks/android.py (in the background, so
 # `ds` never waits on the phone) applies the settings over adb and pushes the
 # Termux bundle when the phone is connected, and skips quietly when it isn't.
 # Log: ~/.local/state/ds/android.log
 [[target]]
 name     = "android"
+enabled  = false
 template = "android.json"
 output   = "~/.local/share/ds/android/settings.json"   # dark mode, accent, wallpaper
 always_reload = true
@@ -203,6 +206,7 @@ early    = true
 
 [[target]]
 name     = "termux-colors"
+enabled  = false
 template = "termux-colors.properties"
 output   = "~/.local/share/ds/android/termux/.termux/colors.properties"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -210,6 +214,7 @@ early    = true
 
 [[target]]
 name     = "termux-sync"
+enabled  = false
 template = "termux-sync.sh"
 output   = "~/.local/share/ds/android/termux/.config/ds/sync.sh"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -217,6 +222,7 @@ early    = true
 
 [[target]]
 name     = "termux-bash"
+enabled  = false
 template = "bash-theme.sh"
 output   = "~/.local/share/ds/android/termux/.config/bash/ds-theme.sh"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -224,6 +230,7 @@ early    = true
 
 [[target]]
 name     = "termux-fastfetch"
+enabled  = false
 template = "fastfetch.jsonc"
 output   = "~/.local/share/ds/android/termux/.config/fastfetch/config.jsonc"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -231,6 +238,7 @@ early    = true
 
 [[target]]
 name     = "termux-btop"
+enabled  = false
 template = "btop.theme"
 output   = "~/.local/share/ds/android/termux/.config/btop/themes/ds.theme"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -238,6 +246,7 @@ early    = true
 
 [[target]]
 name     = "termux-yazi"
+enabled  = false
 template = "yazi.toml"
 output   = "~/.local/share/ds/android/termux/.config/yazi/theme.toml"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -245,6 +254,7 @@ early    = true
 
 [[target]]
 name     = "termux-nvim-colors"
+enabled  = false
 template = "nvim-colors.lua"
 output   = "~/.local/share/ds/android/termux/.config/nvim/colors/ds.lua"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -252,6 +262,7 @@ early    = true
 
 [[target]]
 name     = "termux-nvim-lualine"
+enabled  = false
 template = "nvim-lualine.lua"
 output   = "~/.local/share/ds/android/termux/.config/nvim/lua/lualine/themes/ds.lua"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
@@ -259,6 +270,7 @@ early    = true
 
 [[target]]
 name     = "termux-nvim-tokens"
+enabled  = false
 template = "nvim-ds.lua"
 output   = "~/.local/share/ds/android/termux/.config/nvim/lua/ds.lua"
 reload   = "\"{{ meta.root }}/hooks/android.py\" ~/.local/share/ds/android"
