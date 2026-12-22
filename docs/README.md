@@ -74,6 +74,7 @@ On machines without this keyboard, the step does nothing.
 |---|---|
 | `SUPER + Return` | terminal (kitty) |
 | `SUPER + R` | launcher (rofi) |
+| `SUPER + SHIFT + V` | clipboard history: `Enter` copies it again, `Shift + Delete` forgets it. `cliphist wipe` forgets everything |
 | `SUPER + B` / `F` | browser / file manager |
 | `SUPER + X` | close window |
 | `SUPER + M` | fullscreen |
@@ -138,7 +139,7 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
   Apps in tmux reach it too, from any window; one that only rings the terminal bell gets
   a notification unless you are looking at it (`apps/tmux/bell.sh`).
 - At rest: night light (`CCT`) and volume. Scroll them to adjust (±100K, ±1%);
-  double-click the night light to reset to 6500K, click volume for
+  click the night light to turn it on or off, click volume for
   pavucontrol, right-click to mute. Volume goes up to 150%: past 100% a small
   `MAX` appears and the gauge refills in the warning colour.
 - Any change to volume, output device, brightness or night light takes over the
@@ -148,6 +149,16 @@ on an accent pill that glides as you switch; hover for the number. Sport shows
   20% and 10%, and when the **voltage** drops under load (below 83% of the design
   voltage). The last one is for a worn battery, which can cut out while it still
   shows 30%. Plugging in clears them. Limits: top of `apps/quickshell/BatteryWatch.qml`.
+
+**Night light**: the screen warms up slowly from 19:00 to 20:00 (4000K) and goes back from
+6:30 to 7:00. Click it in the bar or press `SUPER + SHIFT + N` to turn it on or off until
+the schedule next changes it; scroll for the warmth, which is remembered. A tint takes light away,
+so the backlight goes up to make up for it, as far as it can: at full brightness there is no
+room left. Times and limits: top of `apps/quickshell/Night.qml`.
+
+**Dimming**: after 5 minutes without input (2 on battery) the screen fades to 15%; any
+key or mouse move brings the brightness back. A playing video holds it off. It never
+locks or turns the screen off. Times and level: top of `apps/quickshell/Idle.qml`.
 
 **Mouse pointer**: drawn from the theme by `ds` (`design-system/hooks/cursor.py`),
 so it changes with the palette and mode. It hides as soon as you type and after 3 s

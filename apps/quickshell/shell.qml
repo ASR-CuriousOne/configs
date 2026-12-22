@@ -9,4 +9,5 @@ ShellRoot {
     }
     Notifications {}          // notification cards; the server is Notify.qml (replaces mako)
     Power {}                  // power profile follows the charger
+    Idle {}                   // dims the screen when nobody is there
 }

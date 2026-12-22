@@ -56,7 +56,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("~/.config/hypr/themeSwitcher.sh '" .. ds.wallpaper .. "'")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")  -- clipboard history: text
 	hl.exec_cmd("wl-paste --type image --watch cliphist store") -- clipboard history: images
-	hl.exec_cmd("hyprsunset -t 6500")                          -- night light (Hyprland's own); the bar shows/adjusts it
+	hl.exec_cmd("hyprsunset -t 6500")                          -- night light; apps/quickshell/Night.qml sets it
 	hl.exec_cmd("quickshell -d")                                -- top bar and notifications (~/.config/quickshell)
 
 	-- Bluetooth auto-connect: `bluetooth_autoconnect` in machine.lua (one MAC or a list)
@@ -226,6 +226,7 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("pkill -x rofi || ~/.config/hypr/clipboard.sh")) -- clipboard history
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -x quickshell; quickshell -d"))
@@ -236,6 +237,7 @@ hl.bind(mainMod .. " + bracketright", hl.dsp.exec_cmd(switch .. "next"))
 hl.bind(mainMod .. " + bracketleft", hl.dsp.exec_cmd(switch .. "prev"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.local/bin/ds mode toggle")) -- telemetry <-> HUD
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("quickshell ipc call notify release")) -- what zen is holding
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("quickshell ipc call night toggle")) -- night light on / off
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))   -- lock the screen
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 3 -c 24 -r 24"))
 

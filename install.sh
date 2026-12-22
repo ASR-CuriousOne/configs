@@ -32,6 +32,9 @@ LINKS=(
     "apps/hypr/hyprland.lua:.config/hypr/hyprland.lua"
     "apps/hypr/themeSwitcher.sh:.config/hypr/themeSwitcher.sh"
     "apps/hypr/record.sh:.config/hypr/record.sh"        # screen recording
+    "apps/hypr/clipboard.sh:.config/hypr/clipboard.sh"  # clipboard history
+    "apps/hypr/night.sh:.config/hypr/night.sh"          # night light
+    "apps/hypr/dim.sh:.config/hypr/dim.sh"              # dims the screen when idle
     "apps/kitty/kitty.conf:.config/kitty/kitty.conf"
     "apps/rofi/config.rasi:.config/rofi/config.rasi"
     "apps/wlogout/layout:.config/wlogout/layout"
