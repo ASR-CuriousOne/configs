@@ -49,6 +49,12 @@ template = "rofi.rasi"
 output   = "~/.config/rofi/theme.rasi"
 
 [[target]]
+name     = "cursor"
+template = "cursor.json"
+output   = "~/.local/share/ds/cursor/spec.json"     # cursor.py builds ~/.local/share/icons/ds-cursors
+reload   = "\"{{ meta.root }}/hooks/cursor.py\" ~/.local/share/ds/cursor/spec.json"
+
+[[target]]
 name     = "icons"
 template = "icons.json"
 output   = "~/.local/share/ds/icons/spec.json"   # icons.py writes the SVGs next to it

@@ -72,6 +72,9 @@ end)
 --- ENVIRONMENT VARIABLES ---
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+-- the pointer theme `ds` builds from the palette and mode (design-system/hooks/cursor.py)
+hl.env("XCURSOR_THEME", "ds-cursors")
+hl.env("HYPRCURSOR_THEME", "ds-cursors")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 --- LOOK AND FEEL ---
@@ -135,6 +138,13 @@ hl.config({
 		allow_session_lock_restore = true,   -- if hyprlock ever crashes, it can be restarted
 		mouse_move_enables_dpms = true,
     key_press_enables_dpms = true
+	},
+
+	-- the pointer stays out of the way: gone as soon as you type, and after 3 s
+	-- without moving; moving the mouse brings it back
+	cursor = {
+		hide_on_key_press = true,
+		inactive_timeout = 3,
 	},
 
 	--- INPUT ---

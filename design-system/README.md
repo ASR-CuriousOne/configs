@@ -115,6 +115,7 @@ checks this).
 | fastfetch | `~/.config/fastfetch/config.jsonc`: keys in the bar's module hues; zen glyphs, sport `KRN//` labels | read each run |
 | sddm | the login screen (`apps/sddm`): colours and strings in `theme.conf.user` | at the next login; needs `packages/sddm-theme.sh` once |
 | android (off) | the phone over adb (`hooks/android.py`): dark mode, Material You accent, wallpaper (2 taps), Termux | in the background whenever the phone is connected; see [Android](#android) |
+| cursor | the pointer theme `ds-cursors` in `~/.local/share/icons/` (Hyprland's own format + XCursor): small and quiet. Zen: Lucide icons (`assets/cursor-lucide/`; arrow, pointing hand, open/closed hand, …) in the soft grey `fg_muted` on a dark halo, no accent. Sport: a sharp notched dart with a thin accent outline, filled with the accent over links | `hooks/cursor.py` builds it, `hyprctl setcursor` shows it at once |
 | icons | `~/.local/share/ds/icons/*.svg`: theme-coloured Lucide icons for apps that can't draw them (the lockscreen) | `hooks/icons.py` writes them |
 | wlogout | `~/.config/wlogout/style.css` | next launch |
 | nvim-colors / -lualine / -tokens | `~/.config/nvim/colors/ds.lua`, lualine theme, `lua/ds.lua` | `hooks/nvim.sh` (all open Neovims) |

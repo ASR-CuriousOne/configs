@@ -9,6 +9,8 @@ awww                # wallpaper daemon
 rofi                # launcher
 hyprlock            # lockscreen (SUPER + L)
 hyprsunset          # night light; the bar shows/adjusts it (scroll the CCT readout)
+hyprcursor          # the pointer theme `ds` draws (hyprcursor-util packs it)
+librsvg             # rsvg-convert: the same pointer for older apps
 fastfetch           # system info, themed by the design system
 libnotify           # notify-send
 hyprshot            # screenshots

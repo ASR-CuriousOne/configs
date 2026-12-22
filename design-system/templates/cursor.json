@@ -1,0 +1,12 @@
+{
+  "_": "ds:generated — DO NOT EDIT. Source: ~/.config/design-system/templates/cursor.json. hooks/cursor.py builds the pointer theme from it",
+  "style": "{{ mode.icon_cap }}",
+  "size": 24,
+  "body": 0.8,
+  "bg": "{{ color.bg }}",
+  "border": "{{ color.border }}",
+  "line": "{{ color.fg_muted }}",
+  "accent": "{{ color.accent }}",
+  "accent_end": "{{ color.focus_end }}",
+  "error": "{{ color.error }}"
+}
