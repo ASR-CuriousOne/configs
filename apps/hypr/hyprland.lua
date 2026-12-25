@@ -209,9 +209,16 @@ hl.window_rule({
 		class = ".*",
 	},
 	suppress_event = "maximize"
-}
+})
 
-)
+-- Any fullscreen window (videos, games, presentations) inhibits idle dimming.
+hl.window_rule({
+	name = "fullscreen-no-idle",
+	match = {
+		class = ".*",
+	},
+	idle_inhibit = "fullscreen",
+})
 
 --- KEYBINDINGS ---
 local mainMod = "SUPER"
